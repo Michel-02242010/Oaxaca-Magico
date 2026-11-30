@@ -37,26 +37,15 @@ $nombre_alumno = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] 
             <p style="color: #FFFBF2; line-height: 1.6;">Aquí va el texto completo y detallado del mito de la Princesa Donají...</p>
         </div>
     </div>
-<<<<<<< HEAD
-
-
-=======
             <!-- PESTAÑA 2: MAPA INTERACTIVO ACOMODADO -->
->>>>>>> aa02e2aeef8880520be2ab6f9337fce563e1a80f
 <div id="mapa" class="view">
     <iframe src="OaxacaM%C3%A1gico1/index.html" 
             style="width: 100%; height: 80vh; border: none; border-radius: 20px;">
     </iframe>
 </div>
-<<<<<<< HEAD
-<!-- ========================================== -->
-    <!-- 🎮 PESTAÑA 3: SECCIÓN DE JUEGOS             -->
-    <!-- ========================================== -->
-=======
 
 
     <!-- PESTAÑA 3: JUEGOS -->
->>>>>>> aa02e2aeef8880520be2ab6f9337fce563e1a80f
     <div id="juegos" class="view">
         <div class="contenedor-principal">
             <!-- Rompecabezas -->

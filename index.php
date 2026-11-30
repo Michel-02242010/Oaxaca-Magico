@@ -2,7 +2,6 @@
 session_start();
 if (file_exists("conexion.php")) include("conexion.php");
 $error = "";
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $u = trim($_POST['usuario']);
     $g = isset($_POST['Grupo']) ? trim($_POST['Grupo']) : '';
@@ -47,7 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8"><title>Oaxaca Mágico!</title>
+    <meta charset="UTF-8"><title>Ocho Susurros</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         
@@ -118,17 +117,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         cursor: pointer; 
         width: 100%; 
         margin-top: 10px; 
-        letter-spacing: 2px; }
-        
-        
-        
-        
+        letter-spacing: 2px; 
+        }
         p{font-family:"texto"; font-size:18px; text-align: center; color:white;}
-        .pointer-particles {position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1; pointer-events: none; }
-     
-        .btn-jugar { font-family: 'Quicksand', sans-serif; background: linear-gradient(135deg, #E6A341, #8C0902); color: #fff; border: none; padding: 16px; font-size: 19px; font-weight: 700; border-radius: 16px; cursor: pointer; width: 100%; margin-top: 10px; }
-        .contenedor-casilla { display: flex; align-items: center; gap: 10px; margin: 5px 0 15px 4px; color: #FFFBF2; font-size: 14px; font-weight: bold; text-align: left; cursor: pointer; }
-        .contenedor-casilla input { width: auto; margin: 0; accent-color: #E6A341; cursor: pointer; }
+        .pointer-particles {position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1; pointer-events: none; 
+        }
+        .btn-jugar { font-family: 'Quicksand', sans-serif; background: linear-gradient(135deg, #E6A341, #8C0902); color: #fff; border: none; padding: 16px; font-size: 19px; font-weight: 700; border-radius: 16px; cursor: pointer; width: 100%; margin-top: 10px; 
+        }
+        .contenedor-casilla { display: flex; align-items: center; gap: 10px; margin: 5px 0 15px 4px; color: #FFFBF2; font-size: 14px; font-weight: bold; text-align: left; cursor: pointer; 
+        }
+        .contenedor-casilla input { width: auto; margin: 0; accent-color: #E6A341; cursor: pointer; 
+        }
 
     </style>
 </head>
@@ -152,7 +151,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="chispa" style="left: 40%; width: 6px; height: 6px; animation-duration: 6s;"></div>
 
     <div id="introScreen" class="intro-screen" <?php echo !empty($error) ? 'style="transform: translateY(-100%);"' : ''; ?>>
-        <h1 class="title-main">OAXACA MÁGICO</h1>
+        <h1 class="title-main">Ocho Susurros</h1>
         <h2 class="subtitle-sub">Mitos y Leyendas de Oaxaca</h2>
      <button type="button" id="btnEmpezar" class="btn-empezar">¡EMPEZAR AVENTURA!</button>
     

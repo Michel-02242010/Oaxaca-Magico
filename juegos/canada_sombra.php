@@ -6,385 +6,292 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>La Sombra Guardada - Edición Definitiva</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    
+    <title>La Sombra Guardada - Oaxaca Mágico</title>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        body { 
-            background: #020408; 
-            color: #00ffff; 
-            font-family: 'Press Start 2P', sans-serif; 
-            font-size: 11px;
-            text-align: center; 
-            margin: 0; padding: 15px;
-            overflow-x: hidden;
-            user-select: none;
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: radial-gradient(circle at top, #4a154b 0%, #240b36 45%, #12071f 100%);
+            color: #fff8eb; font-family: 'Poppins', sans-serif;
+            text-align: center; padding: 15px; min-height: 100vh; user-select: none;
         }
-
-        /* 📺 PANTALLA DE INICIO OVERLAY */
-        .overlay-gamer {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(3, 5, 10, 0.99);
-            display: flex; justify-content: center; align-items: center;
-            z-index: 9999;
-            transition: all 0.5s cubic-bezier(0.74, 0.12, 0.29, 0.95);
+        /* OVERLAYS Y PERGAMINOS */
+        .overlay {
+            position: fixed; inset: 0; background: rgba(24, 8, 38, 0.92); backdrop-filter: blur(8px);
+            display: flex; justify-content: center; align-items: center; z-index: 99; padding: 15px; transition: 0.4s;
         }
-
-        .contenedor-instrucciones {
-            background: #070b12;
-            border: 3px solid #ff3c00;
-            box-shadow: 0 0 40px #ff3c00, inset 0 0 25px rgba(255, 60, 0, 0.3);
-            padding: 50px 40px; border-radius: 20px;
-            max-width: 850px; width: 95%; text-align: center;
-            box-sizing: border-box;
-            animation: flotar 4s ease-in-out infinite;
+        .oculto { opacity: 0; pointer-events: none; transform: scale(0.95); }
+        .pergamino {
+            background: linear-gradient(155deg, #fffdf9 0%, #f7e4c1 100%); color: #2b1408;
+            border: 3px solid #e09f3e; border-radius: 18px; padding: 30px 35px; max-width: 720px; width: 100%;
+            box-shadow: 0 0 40px rgba(224, 159, 62, 0.5), 0 0 0 5px #3d123f;
         }
-
-        @keyframes flotar {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+        .badge {
+            display: inline-block; background: #9e1946; color: #ffd166; font-family: 'Cinzel', serif;
+            font-size: 11px; font-weight: 700; letter-spacing: 2px; padding: 4px 14px; border-radius: 20px; margin-bottom: 8px;
         }
-
-        .titulo-arcade {
-            color: #ff3c00;
-            text-transform: uppercase;
-            text-shadow: 0 0 15px #ff3c00, 0 0 5px #fff;
-            font-size: 20px; margin-bottom: 12px; letter-spacing: 1px;
-            line-height: 1.4;
+        h1, h2 { font-family: 'Cinzel', serif; color: #8f143b; font-weight: 900; }
+        .pasos {
+            text-align: left; background: rgba(224, 159, 62, 0.16); padding: 16px 22px;
+            border-left: 5px solid #9e1946; border-radius: 10px; margin: 18px 0; font-size: 14px; line-height: 1.6;
         }
-
-        .subtitulo-arcade {
-            color: #00ffff;
-            text-shadow: 0 0 10px #00ffff;
-            font-size: 11px; margin-bottom: 35px;
+        /* CONTROLES Y BOTONES */
+        .container { max-width: 820px; margin: 0 auto; }
+        .titulo-top {
+            color: #ffd166; font-size: 24px; margin-bottom: 12px;
+            text-shadow: 0 0 18px rgba(255, 209, 102, 0.7), 0 3px 6px rgba(0,0,0,0.6);
         }
-
-        .bloque-pasos {
-            text-align: left;
-            background: rgba(0, 255, 255, 0.02);
-            padding: 30px; border-radius: 12px;
-            border-left: 6px solid #00ffff; margin-bottom: 35px;
-            box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.05);
+        .panel {
+            background: linear-gradient(160deg, #fffdf9 0%, #f5e1bc 100%); color: #2b1408;
+            border: 3px solid #e09f3e; border-radius: 16px; padding: 16px 22px; margin-bottom: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
         }
-
-        .bloque-pasos h3 { color: #ffaa66; font-size: 11px; margin-top: 0; margin-bottom: 20px; letter-spacing: 1px; }
-        .bloque-pasos li { margin-bottom: 20px; line-height: 2; font-size: 11px; color: #e0e5ed; }
-        .bloque-pasos li:last-child { margin-bottom: 0; }
-
-        .btn-comenzar {
-            background: #ffcc00; color: #000; border: none;
-            padding: 20px 45px; font-family: 'Press Start 2P', sans-serif;
-            font-size: 13px; font-weight: bold; border-radius: 8px;
-            cursor: pointer; box-shadow: 0 6px 0 #cc9900, 0 0 25px rgba(255, 204, 0, 0.5);
-            transition: all 0.1s ease;
-            letter-spacing: 1px;
+        .pregunta-box {
+            background: rgba(158, 25, 70, 0.08); border: 1px solid rgba(158, 25, 70, 0.25);
+            border-radius: 10px; padding: 10px 15px; font-weight: 700; font-size: 15px; margin-bottom: 12px; min-height: 48px;
+            display: flex; align-items: center; justify-content: center;
         }
-
-        .btn-comenzar:hover { transform: scale(1.05); box-shadow: 0 6px 0 #cc9900, 0 0 35px #ffcc00; }
-        .btn-comenzar:active { transform: translateY(6px); box-shadow: 0 0px 0 #cc9900; }
-        .ocultar-pantalla { opacity: 0; transform: scale(0.9) rotate(-1deg); pointer-events: none; }
-
-        /* 🎮 INTERFAZ PRINCIPAL EXPANDIDA */
-        .container { max-width: 1000px; margin: 0 auto; position: relative; padding-bottom: 20px; }
-        
-        h2 { 
-            color: #ff3c00; text-shadow: 0 0 10px #ff3c00, 0 0 20px #ff7700; 
-            font-size: 18px; margin-top: 10px; margin-bottom: 25px;
+        .fila-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
+        button {
+            font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; padding: 11px 22px;
+            border-radius: 10px; border: 2px solid #ffd166; cursor: pointer; transition: 0.2s;
+            background: linear-gradient(180deg, #b5174b 0%, #780c30 100%); color: #fff;
+            box-shadow: 0 4px 12px rgba(120, 12, 48, 0.4);
         }
-        
-        .panel-control { 
-            background: linear-gradient(135deg, #070b12 0%, #0d1424 100%);
-            border: 2px solid #00ffff;
-            box-shadow: 0 0 25px rgba(0,255,255,0.25), inset 0 0 15px rgba(0,255,255,0.1);
-            padding: 30px; margin-bottom: 25px; border-radius: 12px; 
+        button:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 6px 18px rgba(255, 209, 102, 0.5); }
+        button.luz-btn { background: linear-gradient(180deg, #3b185f 0%, #210b38 100%); color: #ffd166; }
+        /* CANVAS MÁGICO */
+        canvas {
+            width: 100%; max-width: 800px; height: auto; border: 4px solid #e09f3e; border-radius: 16px;
+            box-shadow: 0 0 35px rgba(224, 159, 62, 0.4); display: block; margin: 0 auto;
         }
-
-        /* Caja contenedora para la pregunta de tamaño fijo */
-        .contenedor-pregunta {
-            min-height: 50px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 25px;
-        }
-
-        .pregunta { 
-            color: #FFF; 
-            font-size: 12px; 
-            line-height: 2; 
-            text-shadow: 0 0 5px rgba(255,255,255,0.2); 
-            margin: 0;
-        }
-        
-        .controles-linterna {
-            margin: 20px 0; padding: 15px;
-            background: rgba(0, 255, 255, 0.03);
-            border: 1px dashed rgba(0, 255, 255, 0.2); border-radius: 8px;
-        }
-        
-        button { 
-            padding: 14px 28px; font-family: 'Press Start 2P', sans-serif; font-size: 10px;
-            font-weight: bold; background: #04060a; color: #ff3c00; 
-            border: 2px solid #ff3c00; border-radius: 6px; cursor: pointer; margin: 8px;
-            box-shadow: 0 4px 0 #992400, 0 0 10px rgba(255, 60, 0, 0.3);
-            transition: all 0.1s ease;
-        }
-        button:hover { background: #ff3c00; color: #000; box-shadow: 0 4px 0 #771b00, 0 0 20px #ff3c00; transform: translateY(-2px); }
-        button:active { transform: translateY(4px); box-shadow: 0 0px 0 #992400; }
-        
-        button.btn-azul { color: #00ffff; border-color: #00ffff; box-shadow: 0 4px 0 #009999, 0 0 10px rgba(0, 255, 255, 0.3); }
-        button.btn-azul:hover { background: #00ffff; color: #000; box-shadow: 0 4px 0 #007777, 0 0 20px #00ffff; }
-        button.btn-azul:active { box-shadow: 0 0px 0 #009999; }
-
-        /* 🖥️ CANVAS GRANDE */
-        canvas { 
-            background: #030508; border: 4px solid #ff3c00; border-radius: 16px; 
-            box-shadow: 0 0 45px rgba(255, 60, 0, 0.3); display: block; margin: 0 auto;
-        }
-
-        /* 🚨 EFECTO FLASH DAÑO */
-        .glitch-flash { animation: flashRed 0.3s ease-out 2; }
-        @keyframes flashRed {
-            0%, 100% { background: #020408; }
-            50% { background: #400a0a; filter: hue-rotate(90deg) contrast(1.5); }
-        }
-
-        /* 🏆 NOTIFICACIONES DE JUEGO ADAPTADAS */
-        .game-notification {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(2, 4, 8, 0.95); z-index: 10000;
-            display: flex; justify-content: center; align-items: center;
-            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
-        }
-        .game-notification.active { opacity: 1; pointer-events: auto; }
-        .noti-box {
-            padding: 40px; border-radius: 16px; max-width: 600px; width: 90%;
-            text-align: center; border: 3px solid #fff; box-shadow: 0 0 30px rgba(255,255,255,0.2);
-        }
-        .noti-box.success { border-color: #00ff66; box-shadow: 0 0 35px #00ff66; color: #00ff66; }
-        .noti-box.fail { border-color: #ff3c00; box-shadow: 0 0 35px #ff3c00; color: #ff3c00; }
-        .noti-box p { color: #fff; font-size: 11px; line-height: 2; margin: 25px 0; }
+        .flash-dano { animation: sacudir 0.35s ease 2; }
+        @keyframes sacudir { 50% { filter: hue-rotate(-40deg) saturate(2); transform: translateX(4px); } }
     </style>
 </head>
 <body>
 
-<!-- 🕹️ PANTALLA DE BIENVENIDA -->
-<div id="pantalla-inicio" class="overlay-gamer">
-    <div class="contenedor-instrucciones">
-        <h1 class="titulo-arcade">🍄 NIVEL 3: La Sombra Guardada</h1>
-        <h2 class="subtitulo-arcade">Mecánica de Sigilo • Jugador: <?php echo htmlspecialchars($nombre); ?></h2>
-        
-        <div class="bloque-pasos">
-            <h3>📖 INSTRUCCIONES DE SUPERVIVENCIA:</h3>
-            <ul>
-                <li><span style="color:#ffcc00">1.</span> Controla tu linterna con las teclas <span style="color:#00ffff">⬅️ IZQ / DER ➡️</span> o presiona los mandos mecánicos azules.</li>
-                <li><span style="color:#ffcc00">2.</span> Al mover el reflector, proyectarás de forma gigante la silueta del <span style="color:#ff3c00">Chikón Tokosho</span> oculto tras la roca.</li>
-                <li><span style="color:#ffcc00">3.</span> <span style="color:#ffcc00; font-weight:bold;">MISIÓN CRÍTICA:</span> Alinea la sombra de la criatura para que se oculte por completo dentro de la zona de penumbra absoluta (franja derecha).</li>
-                <li><span style="color:#ffcc00">4.</span> Cuando esté a salvo en la oscuridad, pulsa tu respuesta mitológica para neutralizar su avance.</li>
-            </ul>
+<!-- PANTALLA INICIAL -->
+<div id="p-inicio" class="overlay">
+    <div class="pergamino">
+        <span class="badge">Sierra Mazateca • Oaxaca Mágico</span>
+        <h1 style="font-size:25px;">🕯️ NIVEL 3: La Sombra Guardada</h1>
+        <p style="color:#784212; font-weight:600; margin-top:4px;">Ritual de Sigilo • Explorador: <?= htmlspecialchars($nombre) ?></p>
+        <div class="pasos">
+            <p><strong>1.</strong> Mueve tu <strong>Antorcha de Copal 🔥</strong> con las flechas <strong>⬅️ / ➡️</strong> o los botones.</p>
+            <p><strong>2.</strong> Proyecta la sombra del <strong>Chikón Tokosho</strong> detrás del monolito sagrado.</p>
+            <p><strong>3.</strong> <strong>MISIÓN:</strong> Oculta su silueta dentro del <strong>Santuario Místico</strong> (franja derecha) y responde el enigma ancestral.</p>
         </div>
-        <button id="btn-comenzar" class="btn-comenzar">¡INICIAR PARTIDA!</button>
+        <button id="btn-start" style="font-size:15px; padding:14px 36px;">✨ ENCENDER ANTORCHA MÁGICA</button>
     </div>
 </div>
 
-<!-- 🏆 POPUP GAMER -->
-<div id="popup-juego" class="game-notification">
-    <div id="popup-contenido" class="noti-box">
-        <h2 id="popup-titulo" style="font-size: 18px; margin: 0;"></h2>
-        <p id="popup-mensaje"></p>
-        <button class="btn-azul" onclick="cerrarNotificacion()" style="margin-top: 15px; border-color: inherit; color: #fff; background: #000; padding: 12px 25px;">ENTENDIDO</button>
+<!-- POPUP RESULTADO -->
+<div id="p-noti" class="overlay oculto">
+    <div class="pergamino" style="max-width:500px;">
+        <h2 id="noti-tit" style="font-size:22px; margin-bottom:10px;"></h2>
+        <p id="noti-msg" style="font-size:15px; line-height:1.6; margin-bottom:20px;"></p>
+        <button onclick="cerrarNoti()">CONTINUAR RITUAL</button>
     </div>
 </div>
 
-<div class="container" id="gameContainer">
-    <h2>🍄La Sombra Guardada</h2>
-
-    <div class="panel-control">
-        <!-- Contenedor dinámico de la pregunta actual -->
-        <div class="contenedor-pregunta">
-            <span id="textoPregunta" class="pregunta">Cargando desafío mitológico...</span>
+<div class="container">
+    <h2 class="titulo-top">⛰️ LA SOMBRA GUARDADA DEL CHIKÓN</h2>
+    <div class="panel">
+        <div class="pregunta-box" id="txt-pregunta">Invocando sabiduría del cerro...</div>
+        <div class="fila-botones">
+            <button class="luz-btn" onclick="moverLuz(-20)">⬅️ Mover Luz</button>
+            <button class="luz-btn" onclick="moverLuz(20)">Mover Luz ➡️</button>
+            <span style="color:#b88328; font-weight:bold;">|</span>
+            <button onclick="evaluar(true)">✨ VERDADERO</button>
+            <button onclick="evaluar(false)">🍂 FALSO</button>
         </div>
-        
-        <div class="controles-linterna">
-            <span style="font-size:10px; color:#00ffff; margin-bottom:12px; display:inline-block; letter-spacing: 1px;">AJUSTE REFLECTOR</span><br>
-            <button class="btn-azul" onclick="moverLinterna(-20)">⬅️ Mover Izq</button>
-            <button class="btn-azul" onclick="moverLinterna(20)">Mover Der ➡️</button>
-        </div>
-
-        <button onclick="protegerSombra(true)">VERDADERO 👍</button>
-        <button onclick="protegerSombra(false)">FALSO 👎</button>
     </div>
-    
-    <canvas id="canvasSombra" width="800" height="550"></canvas>
+    <canvas id="canvasSombra" width="800" height="450"></canvas>
 </div>
 
 <script>
-    const cvs = document.getElementById("canvasSombra"), ctx = cvs.getContext("2d");
-let linternaX = 200, chikonAlerta = false, puntosProgreso = 0;
-const roca = { x: 400, y: 280, r: 40 };
-const zonaLimiteX = 640;
-// 📜 BANCO DE PREGUNTAS AUTOMATIZADO SOBRE EL CHIKÓN
-const bancoPreguntas = [
-{ q: "¿El Chikón Tokosho es representado comúnmente como un jinete rubio montado en un imponente caballo blanco?", a: true },
-{ q: "¿El Chikón Tokosho vive felizmente en las profundidades costeras del océano Pacífico?", a: false },
-{ q: "¿Los guardianes y policías que cuidan la entrada de la cueva del Chikón son feroces coyotes?", a: true },
-{ q: "¿El Chikón Tokosho es considerado por la cultura mazateca como el padre y protector de la agricultura?", a: true },
-{ q: "¿Esta deidad ancestral odia el maíz y destruye las cosechas de los agricultores de Huautla?", a: false },
-{ q: "¿El Chikón es un espíritu de la naturaleza que protege los cerros de los cazadores ambiciosos?", a: true },
-{ q: "¿Los curanderos o yerberos usan hongos sagrados para comunicarse con el gran Chikón Tokosho?", a: true }
+const cvs = document.getElementById("canvasSombra"), ctx = cvs.getContext("2d");
+let luzX = 190, alerta = false, xp = 0, t = 0, qAct = {};
+const roca = { x: 400, y: 260, r: 40 }, limiteX = 635;
+
+const preguntas = [
+    { q: "¿El Chikón Tokosho es representado como un jinete rubio montado en un imponente caballo blanco?", a: true },
+    { q: "¿El Chikón Tokosho vive en las profundidades costeras del océano Pacífico?", a: false },
+    { q: "¿Los guardianes que cuidan la entrada de la cueva del Chikón son feroces coyotes?", a: true },
+    { q: "¿El Chikón Tokosho es considerado por la cultura mazateca como protector de la agricultura?", a: true },
+    { q: "¿Esta deidad ancestral odia el maíz y destruye las cosechas de Huautla?", a: false },
+    { q: "¿El Chikón es un espíritu de la naturaleza que protege los cerros de los cazadores ambiciosos?", a: true },
+    { q: "¿Los curanderos usan hongos sagrados para comunicarse con el gran Chikón Tokosho?", a: true }
 ];
-let preguntaActual = {};
-// Función para seleccionar una pregunta aleatoria sin repetir la anterior
-function cambiarPregunta() {
-let indice = Math.floor(Math.random() * bancoPreguntas.length);
-preguntaActual = bancoPreguntas[indice];
-document.getElementById('textoPregunta').innerText = preguntaActual.q;
+
+const destellos = Array.from({length: 55}, () => ({
+    x: Math.random() * 800, y: Math.random() * 450,
+    r: Math.random() * 2.5 + 1, vx: (Math.random() - 0.5) * 0.6, vy: -Math.random() * 0.5 - 0.15,
+    color: Math.random() > 0.4 ? "#ffd166" : "#ff758f", fase: Math.random() * 6
+}));
+
+function nuevaPregunta() {
+    qAct = preguntas[Math.floor(Math.random() * preguntas.length)];
+    document.getElementById("txt-pregunta").innerText = qAct.q;
 }
-// Generador de partículas ambientales
-let particulas = [];
-for (let i = 0; i < 40; i++) {
-particulas.push({
-x: Math.random() * cvs.width,
-y: Math.random() * cvs.height,
-r: Math.random() * 2.5 + 1,
-vX: Math.random() * 0.4 - 0.2,
-vY: Math.random() * -0.6 - 0.1
-});
-}
-document.getElementById('btn-comenzar').addEventListener('click', function() {
-document.getElementById('pantalla-inicio').classList.add('ocultar-pantalla');
-cambiarPregunta(); // Inicia la primera pregunta del juego
-});
-window.onkeydown = (e) => {
-if (e.key === "ArrowLeft") moverLinterna(-20);
-if (e.key === "ArrowRight") moverLinterna(20);
+
+document.getElementById("btn-start").onclick = () => {
+    document.getElementById("p-inicio").classList.add("oculto");
+    nuevaPregunta();
 };
-function moverLinterna(delta) {
-let nuevaX = linternaX + delta;
-if (nuevaX >= 60 && nuevaX <= 340) linternaX = nuevaX;
+
+window.onkeydown = e => {
+    if (e.key === "ArrowLeft") moverLuz(-20);
+    if (e.key === "ArrowRight") moverLuz(20);
+};
+
+function moverLuz(d) {
+    if (luzX + d >= 60 && luzX + d <= 340) luzX += d;
 }
-function lanzarNotificacion(titulo, mensaje, tipo) {
-const popup = document.getElementById('popup-juego');
-const contenido = document.getElementById('popup-contenido');
-document.getElementById('popup-titulo').innerText = titulo;
-document.getElementById('popup-mensaje').innerText = mensaje;
-contenido.className = "noti-box " + (tipo === 'success' ? 'success' : 'fail');
-popup.classList.add('active');
+
+function mostrarNoti(tit, msg, ok) {
+    const el = document.getElementById("noti-tit");
+    el.innerText = tit;
+    el.style.color = ok ? "#1b7a3d" : "#9e1946";
+    document.getElementById("noti-msg").innerText = msg;
+    document.getElementById("p-noti").classList.remove("oculto");
 }
-function cerrarNotificacion() {
-document.getElementById('popup-juego').classList.remove('active');
-// Si ya completó los 100 XP, reiniciamos o podemos disparar un evento de victoria
-if (puntosProgreso >= 100) {
-lanzarNotificacion("👑 ¡VICTORIA TOTAL! 👑", "¡Has completado el Nivel 3 con éxito y dominas el conocimiento del Cerro de la Adoración! Puntuación máxima obtenida.", "success");
-puntosProgreso = 0;
+
+function cerrarNoti() {
+    document.getElementById("p-noti").classList.add("oculto");
+    if (xp >= 100) {
+        mostrarNoti("👑 ¡BENDICIÓN DEL CERRO! 👑", "¡Has completado los 100 XP de sabiduría oaxaqueña! El Chikón Tokosho protege tu camino.", true);
+        xp = 0;
+    }
+    nuevaPregunta();
 }
-cambiarPregunta(); // Cambia de pregunta automáticamente al cerrar el diálogo
+
+function evaluar(ans) {
+    if (ans === qAct.a) {
+        alerta = true;
+        setTimeout(() => {
+            let sx = roca.x + (roca.x - luzX) * 1.5;
+            if (sx > limiteX) {
+                xp += 50;
+                mostrarNoti("🏆 ¡MAGIA ANCESTRAL! 🏆", "¡Perfecto! Resguardaste la silueta del Chikón dentro del santuario de penumbra. (+50 XP)", true);
+            } else {
+                document.body.classList.add("flash-dano");
+                setTimeout(() => document.body.classList.remove("flash-dano"), 600);
+                mostrarNoti("🚨 ¡SOMBRA EXPUESTA! 🚨", "La respuesta es correcta, pero la luz dejó al Chikón fuera de la zona segura. ¡Mueve la luz más a la izquierda!", false);
+            }
+            alerta = false; luzX = 190;
+        }, 750);
+    } else {
+        document.body.classList.add("flash-dano");
+        setTimeout(() => document.body.classList.remove("flash-dano"), 600);
+        mostrarNoti("🕯️ NIEBLA MÍSTICA 🕯️", "La leyenda dice lo contrario y el guardián detectó tu antorcha. ¡Inténtalo de nuevo!", false);
+        luzX = 190;
+    }
 }
-function protegerSombra(ans) {
-// Compara la elección del niño con la respuesta correcta de la pregunta actual
-if (ans === preguntaActual.a) {
-chikonAlerta = true;
-setTimeout(() => {
-let dx = roca.x - linternaX;
-let SombraCalculadaX = roca.x + dx * 1.5;
-if (SombraCalculadaX > zonaLimiteX) {
-puntosProgreso += 50;
-lanzarNotificacion("🏆 ¡INCREÍBLE! 🏆", "¡Sabiduría Perfecta! Escondiste la silueta del Chikón perfectamente dentro de la penumbra del cerro. ¡Sumas +50 XP!", "success");
-} else {
-document.body.classList.add('glitch-flash');
-setTimeout(() => document.body.classList.remove('glitch-flash'), 600);
-lanzarNotificacion("🚨 ¡DETECTADO! 🚨", "Respondiste bien, pero tu linterna dejó la silueta de la criatura expuesta ante los ojos del guardián. ¡Ajusta tu posición!", "fail");
-}
-chikonAlerta = false;
-linternaX = 200;
-}, 850);
-} else {
-document.body.classList.add('glitch-flash');
-setTimeout(() => document.body.classList.remove('glitch-flash'), 600);
-lanzarNotificacion("❌ ERROR CRÍTICO ❌", "¡La mitología te confunde! Perdiste el enfoque estratégico y el Chikón Tokosho te ha descubierto en la claridad.", "fail");
-linternaX = 200;
-}
-}
-function dibujarSiluetaChikon(x, y, radio) {
-ctx.save();
-ctx.fillStyle = chikonAlerta ? "rgba(255, 30, 0, 0.85)" : "rgba(12, 17, 26, 0.95)";
-if (chikonAlerta) {
-ctx.shadowBlur = 30;
-ctx.shadowColor = "#ff3c00";
-}
-ctx.beginPath();
-ctx.arc(x, y + 20, radio * 1.2, 0, Math.PI * 2);
-ctx.arc(x, y - radio * 0.5, radio * 0.8, 0, Math.PI * 2);
-ctx.fill();
-ctx.beginPath();
-ctx.moveTo(x - radio * 0.5, y - radio * 1.1);
-ctx.lineTo(x - radio * 1.0, y - radio * 2.0);
-ctx.lineTo(x - radio * 0.1, y - radio * 1.3);
-ctx.moveTo(x + radio * 0.5, y - radio * 1.1);
-ctx.lineTo(x + radio * 1.0, y - radio * 2.0);
-ctx.lineTo(x + radio * 0.1, y - radio * 1.3);
-ctx.fill();
-ctx.fillStyle = "#ff3c00";
-ctx.beginPath();
-ctx.arc(x - 12, y - 22, 4, 0, Math.PI * 2);
-ctx.arc(x + 12, y - 22, 4, 0, Math.PI * 2);
-ctx.fill();
+
+function dibujarEscena() {
+    t++;
+    // 1. Cielo Crepuscular Mágico de Oaxaca (Morado, Magenta y Ámbar)
+    let cielo = ctx.createLinearGradient(0, 0, 0, cvs.height);
+    cielo.addColorStop(0, "#2b0f4c");
+    cielo.addColorStop(0.55, "#6b1d5c");
+    cielo.addColorStop(0.88, "#b84a39");
+    cielo.addColorStop(1, "#3b1224");
+    ctx.fillStyle = cielo;
+    ctx.fillRect(0, 0, cvs.width, cvs.height);
+
+    // 2. Luna Mística con Halo Dorado
+    ctx.save();
+
+ctx.shadowBlur = 45; ctx.shadowColor = "#ffd166";
+ctx.fillStyle = "#fff3cc";
+ctx.beginPath(); ctx.arc(125, 90, 34, 0, Math.PI * 2); ctx.fill();
 ctx.restore();
-}
-function loopGraphic() {
-ctx.clearRect(0, 0, cvs.width, cvs.height);
-// Fondo Rejilla Cyberpunk
-ctx.strokeStyle = "rgba(0, 255, 255, 0.02)";
-ctx.lineWidth = 1;
-for(let i=0; i<cvs.width; i+=40) { ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,cvs.height); ctx.stroke(); }
-for(let j=0; j<cvs.height; j+=40) { ctx.beginPath(); ctx.moveTo(0,j); ctx.lineTo(cvs.width,j); ctx.stroke(); }
-// Niebla flotante
-ctx.fillStyle = "rgba(0, 255, 255, 0.12)";
-particulas.forEach(p => {
-p.y += p.vY; p.x += p.vX;
+// 3. Montañas de la Sierra Mazateca en capas de color
+ctx.fillStyle = "#3d1347";
+ctx.beginPath();
+ctx.moveTo(0, 340); ctx.lineTo(150, 190); ctx.lineTo(330, 300); ctx.lineTo(500, 175); ctx.lineTo(680, 290); ctx.lineTo(800, 210); ctx.lineTo(800, 450); ctx.lineTo(0, 450);
+ctx.fill();
+ctx.fillStyle = "#240a30";
+ctx.beginPath();
+ctx.moveTo(0, 370); ctx.lineTo(220, 250); ctx.lineTo(420, 350); ctx.lineTo(610, 230); ctx.lineTo(800, 330); ctx.lineTo(800, 450); ctx.lineTo(0, 450);
+ctx.fill();
+// Suelo ceremonial
+ctx.fillStyle = "#180621";
+ctx.fillRect(0, 395, cvs.width, 55);
+// 4. Zona Segura Derecha (Santuario Violeta Profundo)
+ctx.fillStyle = "rgba(18, 5, 30, 0.72)";
+ctx.fillRect(limiteX, 0, cvs.width - limiteX, cvs.height);
+ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);
+ctx.beginPath(); ctx.moveTo(limiteX, 0); ctx.lineTo(limiteX, cvs.height); ctx.stroke();
+ctx.setLineDash([]);
+ctx.fillStyle = "#ffd166"; ctx.font = "bold 11px 'Cinzel', serif";
+ctx.fillText("SANTUARIO DE", limiteX + 32, 420);
+ctx.fillText("PENUMBRA", limiteX + 44, 435);
+// 5. Haz de Luz Cálida de Cempasúchil
+let haz = ctx.createLinearGradient(luzX, roca.y, roca.x + 80, roca.y);
+haz.addColorStop(0, "rgba(255, 209, 102, 0.42)");
+haz.addColorStop(1, "rgba(255, 117, 143, 0.03)");
+ctx.fillStyle = haz;
+ctx.beginPath();
+ctx.moveTo(luzX, roca.y);
+ctx.lineTo(roca.x + 50, roca.y - roca.r * 2.6);
+ctx.lineTo(roca.x + 50, roca.y + roca.r * 2.6);
+ctx.fill();
+// 6. Monolito Tallado
+ctx.save();
+ctx.shadowBlur = 20; ctx.shadowColor = "#ffd166";
+ctx.fillStyle = "#361947"; ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 3;
+ctx.beginPath(); ctx.arc(roca.x, roca.y, roca.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+ctx.beginPath(); ctx.arc(roca.x, roca.y, roca.r * 0.5, 0, Math.PI * 2); ctx.stroke();
+ctx.restore();
+// 7. Silueta Mágica del Chikón
+let sx = roca.x + (roca.x - luzX) * 1.5;
+let r = roca.r * 1.3;
+ctx.save();
+ctx.fillStyle = alerta ? "rgba(230, 57, 70, 0.9)" : "rgba(22, 6, 36, 0.92)";
+ctx.shadowBlur = 25; ctx.shadowColor = alerta ? "#ff4d6d" : "#ffd166";
+ctx.beginPath();
+ctx.arc(sx, roca.y + 18, r * 1.15, 0, Math.PI * 2);
+ctx.arc(sx, roca.y - r * 0.5, r * 0.78, 0, Math.PI * 2);
+ctx.fill();
+ctx.beginPath();
+ctx.moveTo(sx - r * 0.5, roca.y - r * 1.1); ctx.lineTo(sx - r, roca.y - r * 2); ctx.lineTo(sx - r * 0.1, roca.y - r * 1.3);
+ctx.moveTo(sx + r * 0.5, roca.y - r * 1.1); ctx.lineTo(sx + r, roca.y - r * 2); ctx.lineTo(sx + r * 0.1, roca.y - r * 1.3);
+ctx.fill();
+ctx.fillStyle = alerta ? "#fff" : "#ffd166";
+ctx.beginPath(); ctx.arc(sx - 12, roca.y - 20, 4, 0, Math.PI * 2); ctx.arc(sx + 12, roca.y - 20, 4, 0, Math.PI * 2); ctx.fill();
+ctx.restore();
+// 8. Antorcha de Fuego
+ctx.save();
+ctx.shadowBlur = 20 + Math.sin(t * 0.2) * 6; ctx.shadowColor = "#ff9f1c";
+ctx.fillStyle = "#e09f3e";
+ctx.beginPath(); ctx.arc(luzX, roca.y, 19, 0, Math.PI * 2); ctx.fill();
+ctx.restore();
+ctx.font = "20px sans-serif";
+ctx.fillText("🔥", luzX - 10, roca.y + 7);
+// 9. Destellos Mágicos y Luciérnagas de Cempasúchil
+destellos.forEach(p => {
+p.x += p.vx; p.y += p.vy;
 if (p.y < 0) p.y = cvs.height;
-if (p.x < 0 || p.x > cvs.width) p.x = Math.random() * cvs.width;
+if (p.x < 0 || p.x > cvs.width) p.vx *= -1;
+ctx.globalAlpha = 0.45 + Math.sin(t * 0.08 + p.fase) * 0.45;
+ctx.fillStyle = p.color;
 ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
 });
-// Zona Segura Derecha
-ctx.fillStyle = "#020407"; ctx.fillRect(zonaLimiteX, 0, cvs.width - zonaLimiteX, cvs.height);
-ctx.strokeStyle = "#ff3c00"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(zonaLimiteX, 0); ctx.lineTo(zonaLimiteX, cvs.height); ctx.stroke();
-// Dibujar la Gran Roca de Obstáculo
-ctx.save();
-ctx.shadowBlur = 20; ctx.shadowColor = "#00ffff";
-ctx.fillStyle = "#0f1b26"; ctx.strokeStyle = "#00ffff"; ctx.lineWidth = 3;
-ctx.beginPath(); ctx.arc(roca.x, roca.y, roca.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-ctx.restore();
-// Proyección de la sombra monstruosa CORREGIDA (Línea 331 solventada con roca.r * 2.5)
-let dx = roca.x - linternaX;
-let sx = roca.x + dx * 1.5;
-dibujarSiluetaChikon(sx, roca.y, roca.r * 1.3);
-// Foco de Linterna
-ctx.save();
-ctx.shadowBlur = 25; ctx.shadowColor = "#ff3c00";
-ctx.fillStyle = "#ff3c00"; ctx.beginPath(); ctx.arc(linternaX, roca.y, 20, 0, Math.PI * 2); ctx.fill();
-ctx.restore();
-ctx.fillStyle = "#000"; ctx.font = "20px sans-serif"; ctx.fillText("🔦", linternaX - 10, roca.y + 7);
-// Haz de Luz proyectado amplio (¡Solución matemática perfecta!)
-ctx.fillStyle = "rgba(255, 60, 0, 0.06)";
-ctx.beginPath();
-ctx.moveTo(linternaX, roca.y);
-ctx.lineTo(roca.x, roca.y - roca.r * 2.5);
-ctx.lineTo(roca.x, roca.y + roca.r * 2.5);
-ctx.closePath();
-ctx.fill();
-// HUD Superior
-ctx.fillStyle = "#00ffff"; ctx.font = "9px 'Press Start 2P'";
-ctx.fillText("SCORE: " + puntosProgreso + "/100 XP", 30, 40);
-ctx.fillStyle = "#ffcc00";
-ctx.fillText("LINTERNA_POS: " + linternaX + "M", cvs.width - 240, 40);
-requestAnimationFrame(loopGraphic);
+ctx.globalAlpha = 1;
+// 10. HUD Flotante
+ctx.fillStyle = "rgba(33, 11, 56, 0.85)"; ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 1.5;
+ctx.fillRect(18, 15, 210, 32); ctx.strokeRect(18, 15, 210, 32);
+ctx.fillRect(cvs.width - 218, 15, 200, 32); ctx.strokeRect(cvs.width - 218, 15, 200, 32);
+ctx.fillStyle = "#ffd166"; ctx.font = "bold 12px 'Cinzel', serif";
+ctx.fillText("✨ SABIDURÍA: " + xp + " / 100 XP", 28, 36);
+ctx.fillStyle = "#fff8eb";
+ctx.fillText("🔥 ANTORCHA: " + luzX + "M", cvs.width - 205, 36);
+requestAnimationFrame(dibujarEscena);
 }
-loopGraphic();
-
+dibujarEscena();
 </script>
 </body>
 </html>
