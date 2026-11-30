@@ -1,18 +1,18 @@
-
 const visor      = document.getElementById("visor");
 const pergamino  = document.getElementById("pergamino");
-const btnVer     = document.getElementById("btn-ver-mito");
+const btnAlto    = document.getElementById("btn-alto");
 const elTitulo   = document.getElementById("titulo-mito");
 const elTexto    = document.getElementById("texto-mito");
 const videoFondo = document.getElementById("video-fondo");
 
-let mitoActual = null, audio = null, palabras = [], tiempos = [], raf = null;
+let mitoActual = null, regionActual = "mixteca", audio = null, palabras = [], tiempos = [], raf = null;
+let pausado = false, timerInicio = null;
 
-/* ---------- ABRIR EL VISOR ---------- */
+/* ---------- ABRIR EL VISOR Y ARRANCAR AUTOMÁTICAMENTE ---------- */
 function abrirVisor(id) {
+  regionActual = id;
   mitoActual = MITOS[id];
 
-  // Si hacen clic en una región que aún no agregas a mito.js
   if (!mitoActual) {
     alert("La leyenda de esta región aún está en construcción.");
     window.location.href = "../OaxacaMagico/index.html";
@@ -21,11 +21,9 @@ function abrirVisor(id) {
 
   detener();
 
-  // Cambia el título de la pestaña y el video de fondo según la región
   document.title = mitoActual.nombre;
   videoFondo.src = mitoActual.video;
   videoFondo.load();
-  
 
   elTitulo.innerHTML = "";
   elTexto.innerHTML = "";
@@ -44,14 +42,46 @@ function abrirVisor(id) {
   });
 
   pergamino.classList.remove("abierto");
-  btnVer.hidden = false;
   visor.classList.remove("oculto");
+  pausado = false;
+  btnAlto.textContent = "Alto";
+
+  // Pequeña pausa de 150ms para que se vea el pergamino cerrado y luego se desenrolle solo
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      videoFondo.play().catch(() => {});
+      pergamino.classList.add("abierto");
+      timerInicio = setTimeout(iniciarNarracion, 1400);
+    }, 150);
+  });
 }
 
-/* ---------- DETENER / VOLVER AL MAPA ---------- */
+/* ---------- PAUSAR / REANUDAR TODO (BOTÓN ALTO) ---------- */
+function alternarAlto() {
+  if (!pausado) {
+    pausado = true;
+    btnAlto.textContent = "Continuar";
+    cancelAnimationFrame(raf);
+    clearTimeout(timerInicio);
+    if (videoFondo) videoFondo.pause();
+    if (audio) audio.pause();
+  } else {
+    pausado = false;
+    btnAlto.textContent = "Alto";
+    if (videoFondo) videoFondo.play().catch(() => {});
+    if (audio) {
+      audio.play().then(seguir).catch(() => {});
+    } else {
+      // Si pausó justo mientras se desenrollaba el pergamino antes de empezar el audio
+      iniciarNarracion();
+    }
+  }
+}
 
+/* ---------- DETENER / NAVEGACIÓN ---------- */
 function detener() {
   cancelAnimationFrame(raf);
+  clearTimeout(timerInicio);
   if (videoFondo) videoFondo.pause();
   if (audio) { audio.pause(); audio = null; }
 }
@@ -61,24 +91,20 @@ function cerrarVisor() {
   window.location.href = "../OaxacaMagico/index.html";
 }
 
-/* ---------- BOTONES ---------- */
+function irAJuegos() {
+  detener();
+  window.location.href = `juegos.html?region=${encodeURIComponent(regionActual)}`;
+}
+
+/* ---------- EVENTOS DE LOS 3 BOTONES ---------- */
 document.addEventListener("click", e => {
   const boton = e.target.closest("button");
   if (!boton) return;
 
-  if (boton.id === "btn-volver")   cerrarVisor();
-  if (boton.id === "btn-ver-mito") verMito();
+  if (boton.id === "btn-volver") cerrarVisor();
+  if (boton.id === "btn-alto")   alternarAlto();
+  if (boton.id === "btn-jugar")  irAJuegos();
 });
-
-function verMito() {
-  btnVer.hidden = true;
-  videoFondo.play();                     // <-- El video inicia aquí al dar clic
-  pergamino.classList.add("abierto");
-  setTimeout(iniciarNarracion, 1400);
-}
-
-  
-
 
 /* ---------- SINCRONIZACIÓN ---------- */
 function calcularTiempos(duracion) {
@@ -100,14 +126,13 @@ function calcularTiempos(duracion) {
 function revelarHasta(i) {
   palabras.forEach((w, k) => w.classList.toggle("on", k <= i));
   const w = palabras[i];
-  // Solo se desplaza la narración (el título queda fijo)
   if (w && w.parentElement === elTexto) {
     elTexto.scrollTo({ top: w.offsetTop - elTexto.clientHeight * 0.5, behavior: "smooth" });
   }
 }
 
 function seguir() {
-  if (!audio) return;
+  if (!audio || pausado) return;
   let i = -1;
   for (let k = 0; k < tiempos.length; k++) {
     if (audio.currentTime >= tiempos[k]) i = k; else break;
@@ -116,31 +141,43 @@ function seguir() {
   if (!audio.ended && !audio.paused) raf = requestAnimationFrame(seguir);
 }
 
-/* Mensaje en pantalla si el audio falla (así sabes qué revisar) */
 function avisar(msg) {
   console.error(msg);
   let a = document.getElementById("aviso");
   if (!a) {
     a = document.createElement("div");
     a.id = "aviso";
-    a.style.cssText = "position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:99;" +
-      "background:#5a1e0c;color:#fff3d6;padding:.7rem 1.2rem;border-radius:6px;font:1rem Georgia,serif;max-width:90vw;text-align:center";
+    a.style.cssText = "position:fixed;left:50%;top:1.2rem;transform:translateX(-50%);z-index:99;" +
+      "background:#3d1808;color:#f7d58b;border:1px solid #d49b35;padding:.7rem 1.4rem;border-radius:8px;" +
+      "font:1rem 'FuenteTexto',serif;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,0.6);";
     document.body.appendChild(a);
   }
   a.textContent = msg;
 }
 
 function iniciarNarracion() {
+  if (pausado) return;
   audio = new Audio(mitoActual.audio);
-  calcularTiempos(audio.duration || 99999);     // tiempos provisionales
+  calcularTiempos(audio.duration || 99999);
 
   audio.addEventListener("loadedmetadata", () => calcularTiempos(audio.duration));
   audio.addEventListener("ended", () => revelarHasta(palabras.length - 1));
 
-  audio.play().then(seguir).catch(err =>
-    avisar("No se pudo reproducir el audio (" + mitoActual.audio + "): " + err.message));
+  audio.play().then(seguir).catch(() => {
+    // Respaldo por si el navegador bloquea audio sin clic previo
+    avisar("Haz clic en cualquier parte para activar el sonido de la narración");
+    document.addEventListener("click", () => {
+      const av = document.getElementById("aviso");
+      if (av) av.remove();
+      if (audio && audio.paused && !pausado) {
+        videoFondo.play().catch(() => {});
+        audio.play().then(seguir);
+      }
+    }, { once: true });
+  });
 }
-/* ---------- ABRIR AUTOMATICAMENTE AL ENTRAR DESDE EL MAPA ---------- */
+
+/* ---------- ABRIR AUTOMÁTICAMENTE AL ENTRAR DESDE EL MAPA ---------- */
 window.addEventListener("DOMContentLoaded", () => {
   const parametros = new URLSearchParams(window.location.search);
   const regionElegida = parametros.get("region") || "mixteca";
