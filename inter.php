@@ -9,6 +9,7 @@ $nombre_alumno = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Intermedio</title>
     <link rel="stylesheet" href="style_inter.css">
+    <link rel="stylesheet" href="../css/binu.css">
 </head>
 <body>
     <!--------------------Fondo Animado---------------------------->
@@ -51,6 +52,6 @@ $nombre_alumno = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] 
             </button>
         </div>
     </div>
-
+    <script src="../js/binu.js"></script>
 </body>
 </html>

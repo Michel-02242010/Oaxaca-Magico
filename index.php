@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $_SESSION['alumno_id'] = $f['id'];
                 $_SESSION['alumno_nombre'] = $f['nombre_alumno'];
                 if (isset($_POST['ir_al_mapa']) && $_POST['ir_al_mapa'] == 'si') {
-                    header("Location: index.html");
+                   header("Location: MapaPlataforma/OaxacaMagico/index.html");
                 } else {
                     header("Location: inter.php");
                 }
@@ -48,6 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8"><title>Ocho Susurros</title>
     <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="css/binu.css">
     <style>
         
         @font-face {
@@ -142,14 +143,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <pointer-particles style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; min-height: 100vh; z-index: 1; pointer-events: none; display: block;"></pointer-particles>
 
       <script src="js/particulas_index.js"></script>
-        
-    <div class="estrella" style="top: 15%; left: 12%;"></div>
-    <div class="estrella" style="top: 25%; left: 78%;"></div>
-    <div class="estrella" style="top: 70%; left: 18%;"></div>
-    <div class="burbuja" style="left: 15%; width: 55px; height: 55px; animation-duration: 7s;"></div>
-    <div class="burbuja" style="left: 65%; width: 50px; height: 50px; animation-duration: 9s;"></div>
-    <div class="chispa" style="left: 40%; width: 6px; height: 6px; animation-duration: 6s;"></div>
-
     <div id="introScreen" class="intro-screen" <?php echo !empty($error) ? 'style="transform: translateY(-100%);"' : ''; ?>>
         <h1 class="title-main">Ocho Susurros</h1>
         <h2 class="subtitle-sub">Mitos y Leyendas de Oaxaca</h2>
@@ -253,6 +246,6 @@ function togglePassword() {
         });
 
     </script>
-    
+    <script src="js/binu.js"></script>
 </body>
 </html>

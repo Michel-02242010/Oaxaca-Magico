@@ -8,6 +8,7 @@ $nombre_alumno = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] 
     <meta charset="UTF-8">
     <title>Oaxaca Mágico</title>
     <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="css/binu.css">
     <style>
         body { font-family: 'Quicksand', sans-serif; background: #1A0F08; color: #FECE79; margin: 0; padding: 20px; }
         .navbar { display: flex; justify-content: center; gap: 15px; background: rgba(26,15,8,0.95); padding: 12px; border-radius: 25px; border: 4px solid #E6A341; max-width: 600px; margin: 0 auto 30px; }
@@ -106,5 +107,6 @@ $nombre_alumno = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] 
             else { tab('aprender', 'sonido/coldplay.mp3'); }
         });
     </script>
+    <script src="js/binu.js"></script>
 </body>
 </html>
