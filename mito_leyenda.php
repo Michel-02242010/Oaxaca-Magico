@@ -36,9 +36,6 @@
     <span>Ir a mapa</span>
 </button>
 
-
-
-    <span>Ir a mapa</span>
 </button>
 
     <video autoplay loop muted playsinline id="video-humo-fondo">

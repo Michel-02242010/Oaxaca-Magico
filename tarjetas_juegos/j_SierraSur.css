@@ -1,0 +1,239 @@
+@font-face {
+  font-family: "FuenteTitulo";
+  src: url("fuentes/titulo.otf") format("opentype");
+}
+@font-face {
+  font-family: "FuenteTexto";
+  src: url("fuentes/texto.otf") format("opentype");
+}
+      
+        @font-face {
+    font-family: 'titulo'; 
+    src: url('fuentes/titulo.otf') format('truetype'); 
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #5c3416 0%, #2c1608 70%, #1a0c04 100%);
+  color: #f7e3b5;
+  font-family: "FuenteTexto", Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+}
+
+/* Destellos dorados sutiles de fondo */
+.particulas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 15% 25%, rgba(255, 200, 90, 0.6), transparent),
+    radial-gradient(2px 2px at 80% 20%, rgba(255, 180, 70, 0.5), transparent),
+    radial-gradient(3px 3px at 30% 75%, rgba(255, 210, 110, 0.4), transparent),
+    radial-gradient(2px 2px at 70% 80%, rgba(255, 190, 80, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 50% 40%, rgba(255, 220, 140, 0.5), transparent);
+  z-index: 0;
+}
+
+.contenedor-juegos {
+  position: relative;
+  z-index: 2;
+  width: min(1150px, 95vw);
+  text-align: center;
+}
+
+.encabezado {
+  margin-bottom: 2.5rem;
+  position: relative;
+  top: -3.5rem;
+}
+
+.titulo-principal {
+  font-family: "titulo", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  color: #f6c86e;
+  letter-spacing: 0.06em;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), 0 0 20px rgba(217, 119, 6, 0.45);
+  margin-bottom: 0.5rem;
+  padding-top: 40px;
+
+}
+
+.subtitulo {
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  color: #e8cfa0;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- TARJETAS DE LOS 3 JUEGOS ---------- */
+.grid-juegos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.8rem;
+  margin-bottom: 2.8rem;
+}
+
+.tarjeta-juego {
+  background: linear-gradient(180deg, rgba(46, 22, 9, 0.92) 0%, rgba(26, 11, 4, 0.96) 100%);
+  border: 2px solid #c99238;
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), inset 0 0 18px rgba(201, 146, 56, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.tarjeta-juego:hover {
+  transform: translateY(-6px);
+  border-color: #f6c86e;
+  box-shadow: 0 14px 35px rgba(217, 119, 6, 0.35), inset 0 0 22px rgba(246, 200, 110, 0.3);
+}
+
+.marco-icono {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid #c99238;
+  background: radial-gradient(circle, #6b3514 0%, #2b1206 100%);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.tarjeta-juego h2 {
+  font-family: "FuenteTitulo", Georgia, serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: #f6c86e;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+
+.nombre-reto {
+  font-size: 1.15rem;
+  color: #ffb84d;
+  margin-bottom: 0.8rem;
+}
+
+.descripcion {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #dec496;
+  margin-bottom: 1.6rem;
+}
+
+/* ---------- BOTONES ESTILO OAXACA MÁGICO ---------- */
+.barra-inferior {
+  margin-top: 10rem;
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-oaxaca {
+  font-family: "FuenteTexto", Georgia, serif;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.8rem;
+  color: #f7e3b5;
+  background: linear-gradient(180deg, #4b230d 0%, #2b1206 100%);
+  border: 2px solid #c99238;
+  border-radius: 6px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.75), inset 0 0 8px rgba(212, 155, 53, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-oaxaca::before,
+.btn-oaxaca::after {
+  content: "❖";
+  color: #e0b45c;
+  font-size: 0.85em;
+  margin: 0 0.5rem;
+}
+
+.btn-oaxaca:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(224, 180, 92, 0.45);
+  filter: brightness(1.12);
+}
+
+.btn-destacado {
+  background: linear-gradient(180deg, #b85c14 0%, #6e1f08 100%);
+  border-color: #f3c669;
+  color: #fff6dc;
+}
+
+.container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container .glass {
+  position: relative;
+  width: 300px;
+  height: 350px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 25px rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.5s;
+  border-radius: 10px;
+  margin: 0 -45px;
+  backdrop-filter: blur(10px);
+  transform: rotate(calc(var(--r) * 1deg));
+}
+
+.container:hover .glass {
+  transform: rotate(0deg);
+  margin: 0 10px;
+}
+
+.container .glass::before {
+  content: attr(data-text);
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+.container .glass svg {
+  font-size: 2.5em;
+  fill: #fff;
+}
+
+
+
+pointer-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}

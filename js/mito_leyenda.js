@@ -4,7 +4,7 @@ document.addEventListener('mousemove', (e) => {
     if (capaAntorcha) {
         const x = e.clientX;
         const y = e.clientY;
-        capaAntorcha.style.background = `radial-gradient(circle 400px at ${x}px ${y}px, rgba(253, 238, 184, 0.15) 0%, rgba(26, 15, 8, 0.97) 100%)`;
+        capaAntorcha.style.background = `radial-gradient(circle 500px at ${x}px ${y}px, rgba(253, 238, 184, 0.15) 0%, rgba(26, 15, 8, 0.97) 100%)`;
     }
 });
 
