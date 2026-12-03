@@ -1,12 +1,12 @@
 @font-face {
   font-family: "FuenteTitulo";
-  src: url("../fonts/titulo.otf") format("opentype");
+  src: url("fuentes/titulo.otf") format("opentype");
 }
 @font-face {
   font-family: "FuenteTexto";
-  src: url("../fonts/texto.otf") format("opentype");
+  src: url("fuentes/texto.otf") format("opentype");
 }
-
+     
 * {
   box-sizing: border-box;
   margin: 0;
@@ -17,7 +17,7 @@ body {
   min-height: 100vh;
   background: radial-gradient(circle at center, #5c3416 0%, #2c1608 70%, #1a0c04 100%);
   color: #f7e3b5;
-  font-family: "FuenteTexto", Georgia, serif;
+  font-family: "FuenteTexto";
   display: flex;
   align-items: center;
   justify-content: center;
@@ -51,7 +51,7 @@ body {
 }
 
 .titulo-principal {
-  font-family: "FuenteTitulo", Georgia, serif;
+  font-family: "FuenteTitulo";
   font-weight: 400;
   font-size: clamp(2rem, 4.5vw, 3.4rem);
   color: #f6c86e;
@@ -74,46 +74,19 @@ body {
   margin-bottom: 2.8rem;
 }
 
-.tarjeta-juego {
-  background: linear-gradient(180deg, rgba(46, 22, 9, 0.92) 0%, rgba(26, 11, 4, 0.96) 100%);
-  border: 2px solid #c99238;
-  border-radius: 14px;
-  padding: 2rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), inset 0 0 18px rgba(201, 146, 56, 0.2);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.tarjeta-juego:hover {
-  transform: translateY(-6px);
-  border-color: #f6c86e;
-  box-shadow: 0 14px 35px rgba(217, 119, 6, 0.35), inset 0 0 22px rgba(246, 200, 110, 0.3);
-}
-
 .marco-icono {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  border: 2px solid #c99238;
-  background: radial-gradient(circle, #6b3514 0%, #2b1206 100%);
+
   display: grid;
   place-items: center;
   font-size: 2rem;
-  margin-bottom: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+ 
 }
 
-.tarjeta-juego h2 {
-  font-family: "FuenteTitulo", Georgia, serif;
-  font-weight: 400;
-  font-size: 1.6rem;
-  color: #f6c86e;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.3rem;
+h2{
+  font-family: 'FuenteTitulo';
+   size: 3rem; ;
 }
+
 
 .nombre-reto {
   font-size: 1.15rem;
@@ -122,10 +95,65 @@ body {
 }
 
 .descripcion {
-  font-size: 0.98rem;
   line-height: 1.5;
-  color: #dec496;
   margin-bottom: 1.6rem;
+  font-family: 'FuenteTexto';
+}
+
+.card {
+  position: relative;
+  width: 290px;
+  height: 354px;
+  background-color: rgba(28, 13, 4, 0.92);
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 12px;
+  gap: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: -5px;
+  margin: auto;
+  width: 300px;
+  height: 364px;
+  border-radius: 10px;
+  background: linear-gradient(-45deg, #b85c14 0%, #40c9ff 100% );
+  z-index: -10;
+  pointer-events: none;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card::after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(-45deg, #fc00ff 0%,  #c99238 100% );
+  transform: translate3d(0, 0, 0) scale(0.95);
+  filter: blur(20px);
+}
+
+
+
+
+
+.card p:last-child {
+  color: #e81cff;
+  font-weight: 600;
+}
+
+.card:hover::after {
+  filter: blur(30px);
+}
+
+.card:hover::before {
+  transform: rotate(-90deg) scaleX(1.34) scaleY(0.77);
 }
 
 /* ---------- BOTONES ESTILO OAXACA MÁGICO ---------- */
@@ -137,7 +165,7 @@ body {
 }
 
 .btn-oaxaca {
-  font-family: "FuenteTexto", Georgia, serif;
+  font-family: "FuenteTexto";
   font-size: 1rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -170,3 +198,80 @@ body {
   border-color: #f3c669;
   color: #fff6dc;
 }
+
+
+
+/* From Uiverse.io by KSAplay */ 
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1em 2em;
+  font-size: 15px;
+  font-weight: bold;
+  border-width: 0;
+  border-radius: 1.5em;
+  text-transform: uppercase;
+  transition: .2s ease;
+}
+
+.text {
+  font-size: 1.2em;
+  color: white;
+  z-index: 1;
+}
+
+.btn::before {
+  position: absolute;
+  content: '';
+  width: 120%;
+  height: 260%;
+  background-image: linear-gradient(135deg, rgba(0,5,255,1) 0%, rgba(255,0,159,1) 100%);
+}
+
+.btn::after {
+  position: absolute;
+  content: '';
+  width: 88%;
+  height: 80%;
+  border-width: 0;
+  border-radius: 1.2em;
+  background-color: black;
+  opacity: .7;
+  transition: 100ms ease;
+}
+
+.btn:hover.btn {
+  transform: scale(1.1);
+}
+
+.btn:hover.btn::after {
+  opacity: .5;
+}
+
+.btn:hover.btn::before {
+  animation: turn_4810 .4s infinite linear;
+}
+
+.btn:active.btn {
+  transform: scale(1.05);
+}
+
+.btn:active.btn::before {
+  transform: scale(1.05);
+  animation: turn_4810 .2s infinite linear;
+}
+
+@keyframes turn_4810 {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+

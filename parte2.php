@@ -8,17 +8,13 @@ $nombre_alumno = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mito o Leyenda - Plataforma Oaxaca</title>
-
-       
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.0.2/jquery.min.js"></script>
     <link rel="stylesheet" href="css/style2.css">
     <link rel="stylesheet" href="css/binu.css">
 </head>
 <body>
     <div class="interfaz-principal efecto-flotante">
-
         <div class="encabezado-juego">
-            <h1 class="titulo-rojo efecto-flotante">¿Mito o Leyenda?, <?= htmlspecialchars($nombre_alumno) ?></h1>
         </div>
 
         <div class="contenedor-bloques">

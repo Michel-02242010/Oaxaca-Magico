@@ -1,10 +1,16 @@
 <?php
-session_start(); if(file_exists("conexion.php"))include("conexion.php"); $error = "";
+session_start();
+if (file_exists("conexion.php")) include("conexion.php");
+$error = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $u = trim($_POST['usuario']); $g = trim($_POST['Grupo']); $p = $_POST['contrasena'];
+    $u = trim($_POST['usuario']);
+    $g = isset($_POST['Grupo']) ? trim($_POST['Grupo']) : '';
+    $p = $_POST['contrasena'];
+
     if (isset($conexion) && !empty($u) && !empty($p)) {
         $u_sql = mysqli_real_escape_string($conexion, $u);
         $res = mysqli_query($conexion, "SELECT * FROM usuarios WHERE usuario = '$u_sql'");
+
         if (mysqli_num_rows($res) == 1) {
             $f = mysqli_fetch_assoc($res);
             if ($p == $f['contrasena']) {
@@ -19,23 +25,33 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             } else {
                 $error = "¡Contraseña incorrecta!";
             }
-
         } else {
-            // ¡EL TRUCO MÁGICO!: Si no existe, lo guarda automáticamente en la base de datos
-            $ins = mysqli_query($conexion, "INSERT INTO usuarios (nombre_alumno, usuario, contrasena, puntos_totales) VALUES ('$u', '$u', '$p', 0)");
+            $ins = mysqli_query($conexion, "INSERT INTO usuarios (nombre_alumno, usuario, contrasena, puntos_totales) VALUES ('$u_sql', '$u_sql', '$p', 0)");
             if ($ins) {
-                $_SESSION['alumno_id'] = mysqli_insert_id($conexion); $_SESSION['alumno_nombre'] = $u;
-                header("Location: inter.php"); exit();
-            } else $error = "¡Error al registrar el alumno!";
+                $_SESSION['alumno_id'] = mysqli_insert_id($conexion);
+                $_SESSION['alumno_nombre'] = $u;
+                header("Location: inter.php");
+                exit();
+            } else {
+                $error = "¡Error al registrar el alumno!";
+            }
         }
-    } else { $_SESSION['alumno_nombre'] = $_POST['usuario']; header("Location: inter.php"); exit(); }
-}
+            } else {
+            $error = "¡Error al registrar el alumno!";
+        }
+    } else {
+        $_SESSION['alumno_nombre'] = $_POST['usuario'];
+        header("Location: inter.php");
+        exit();
+    }
+
+
 
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8"><title>Oaxaca Mágico!</title>
+    <meta charset="UTF-8"><title>Ocho Susurros</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="css/binu.css">
     <style>
@@ -107,17 +123,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         cursor: pointer; 
         width: 100%; 
         margin-top: 10px; 
-        letter-spacing: 2px; }
-        
-        
-        
-        
+        letter-spacing: 2px; 
+        }
         p{font-family:"texto"; font-size:18px; text-align: center; color:white;}
-        .pointer-particles {position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1; pointer-events: none; }
-     
-        .btn-jugar { font-family: 'Quicksand', sans-serif; background: linear-gradient(135deg, #E6A341, #8C0902); color: #fff; border: none; padding: 16px; font-size: 19px; font-weight: 700; border-radius: 16px; cursor: pointer; width: 100%; margin-top: 10px; }
-        .contenedor-casilla { display: flex; align-items: center; gap: 10px; margin: 5px 0 15px 4px; color: #FFFBF2; font-size: 14px; font-weight: bold; text-align: left; cursor: pointer; }
-        .contenedor-casilla input { width: auto; margin: 0; accent-color: #E6A341; cursor: pointer; }
+        .pointer-particles {position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1; pointer-events: none; 
+        }
+        .btn-jugar { font-family: 'Quicksand', sans-serif; background: linear-gradient(135deg, #E6A341, #8C0902); color: #fff; border: none; padding: 16px; font-size: 19px; font-weight: 700; border-radius: 16px; cursor: pointer; width: 100%; margin-top: 10px; 
+        }
+        .contenedor-casilla { display: flex; align-items: center; gap: 10px; margin: 5px 0 15px 4px; color: #FFFBF2; font-size: 14px; font-weight: bold; text-align: left; cursor: pointer; 
+        }
+        .contenedor-casilla input { width: auto; margin: 0; accent-color: #E6A341; cursor: pointer; 
+        }
 
     </style>
 </head>
@@ -133,7 +149,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
       <script src="js/particulas_index.js"></script>
     <div id="introScreen" class="intro-screen" <?php echo !empty($error) ? 'style="transform: translateY(-100%);"' : ''; ?>>
-        <h1 class="title-main">OAXACA MÁGICO</h1>
+        <h1 class="title-main">Ocho Susurros</h1>
         <h2 class="subtitle-sub">Mitos y Leyendas de Oaxaca</h2>
      <button type="button" id="btnEmpezar" class="btn-empezar">¡EMPEZAR AVENTURA!</button>
     

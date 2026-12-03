@@ -7,10 +7,7 @@
   src: url("fuentes/texto.otf") format("opentype");
 }
       
-        @font-face {
-    font-family: 'titulo'; 
-    src: url('fuentes/titulo.otf') format('truetype'); 
-}
+
 
 * {
   box-sizing: border-box;
@@ -58,7 +55,7 @@ body {
 }
 
 .titulo-principal {
-  font-family: "titulo", Georgia, serif;
+  font-family: "FuenteTitulo", Georgia, serif;
   font-weight: 600;
   font-size: clamp(2rem, 4.5vw, 3.4rem);
   color: #f6c86e;

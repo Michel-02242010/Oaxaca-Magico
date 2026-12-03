@@ -17,32 +17,33 @@
 
     <section class="grid-juegos">
       <!-- JUEGO 1 -->
-      <article class="tarjeta-juego">
+        <div class="card">
         <div class="marco-icono">🏹</div>
         <h2>JUEGO 1</h2>
         <p class="nombre-reto">Puntería Ancestral</p>
         <p class="descripcion">Demuestra tu destreza y precisión en este primer desafío de la leyenda.</p>
         <button class="btn-oaxaca btn-destacado" onclick="seleccionarJuego(1)">Jugar Reto I</button>
-      </article>
+</div>
 
       <!-- JUEGO 2 -->
-      <article class="tarjeta-juego">
-        <div class="marco-icono">📜</div>
+          <div class="card">
+         <div class="marco-icono">📜</div>
         <h2>JUEGO 2</h2>
         <p class="nombre-reto">Memoria del Códice</p>
         <p class="descripcion">Ordena los sucesos y secretos ocultos dentro del pergamino sagrado.</p>
         <button class="btn-oaxaca btn-destacado" onclick="seleccionarJuego(2)">Jugar Reto II</button>
-      </article>
+</div>
 
       <!-- JUEGO 3 -->
-      <article class="tarjeta-juego">
+     <div class="card">
+  
         <div class="marco-icono">🔥</div>
         <h2>JUEGO 3</h2>
         <p class="nombre-reto">Sabiduría Oaxaqueña</p>
         <p class="descripcion">Responde los enigmas de los guardianes para completar tu misión.</p>
         <button class="btn-oaxaca btn-destacado" onclick="seleccionarJuego(3)">Jugar Reto III</button>
-      </article>
-    </section>
+    
+</div>
 
     <footer class="barra-inferior">
       <button id="btn-regresar-mito" class="btn-oaxaca">Volver al pergamino</button>
@@ -65,7 +66,7 @@
     });
 
     document.getElementById("btn-ir-mapa").addEventListener("click", () => {
-      window.location.href = "../OaxacaMagico/index.html";
+      window.location.href = "/oaxaca_web/MapaPlataforma/OaxacaMagico/index.html";
     });
 
     function seleccionarJuego(numero) {
@@ -73,7 +74,11 @@
       alert(`Próximamente: Juego ${numero} para la región ${region.toUpperCase()}`);
     }
   </script>
+  <button class="btn">
+  <span class="text">Play</span>
+</button>
 
+<
 </body>
 </html>
 
