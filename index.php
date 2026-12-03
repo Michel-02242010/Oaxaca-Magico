@@ -1,7 +1,10 @@
 <?php
 session_start();
-if (file_exists("conexion.php")) include("conexion.php");
+if (file_exists("conexion.php")) {
+    include("conexion.php");
+}
 $error = "";
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $u = trim($_POST['usuario']);
     $g = isset($_POST['Grupo']) ? trim($_POST['Grupo']) : '';
@@ -12,12 +15,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $res = mysqli_query($conexion, "SELECT * FROM usuarios WHERE usuario = '$u_sql'");
 
         if (mysqli_num_rows($res) == 1) {
+            // El usuario YA existe -> Inicia sesión
             $f = mysqli_fetch_assoc($res);
             if ($p == $f['contrasena']) {
                 $_SESSION['alumno_id'] = $f['id'];
                 $_SESSION['alumno_nombre'] = $f['nombre_alumno'];
-                if (isset($_POST['ir_al_mapa']) && $_POST['ir_al_mapa'] == 'si') {
-                   header("Location: MapaPlataforma/OaxacaMagico/index.html");
+
+                if (isset($_POST['ir_al_mapa']) && $_POST['ir_al_mapa'] === 'si') {
+                    header("Location: MapaPlataforma/OaxacaMagico/index.html");
                 } else {
                     header("Location: inter.php");
                 }
@@ -26,6 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $error = "¡Contraseña incorrecta!";
             }
         } else {
+            // El usuario NO existe -> Se registra como nuevo
             $ins = mysqli_query($conexion, "INSERT INTO usuarios (nombre_alumno, usuario, contrasena, puntos_totales) VALUES ('$u_sql', '$u_sql', '$p', 0)");
             if ($ins) {
                 $_SESSION['alumno_id'] = mysqli_insert_id($conexion);
@@ -36,18 +42,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $error = "¡Error al registrar el alumno!";
             }
         }
-            } else {
-            $error = "¡Error al registrar el alumno!";
-        }
     } else {
-        $_SESSION['alumno_nombre'] = $_POST['usuario'];
+        // Si no hay conexión a BD pero llenó el formulario
+        $_SESSION['alumno_nombre'] = $u;
         header("Location: inter.php");
         exit();
     }
-
-
-
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -135,13 +138,89 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         .contenedor-casilla input { width: auto; margin: 0; accent-color: #E6A341; cursor: pointer; 
         }
 
-    </style>
+        #btn-profa-login.boton-uiverse-rpg {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 99999;
+    
+    
+    width: auto;
+    height: auto;
+    padding: 12px 22px;
+    margin-bottom: 0;
+       
+    border-radius: 6px;
+    border: 2px solid #3b1907;
+    background-color: #3b1907;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    overflow: hidden;
+    transition: all 0.5s ease-in;
+    cursor: pointer;
+}
+
+
+#btn-profa-login.boton-uiverse-rpg::before,
+#btn-profa-login.boton-uiverse-rpg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 100%;
+    transform: skew(15deg);
+    transition: all 0.5s;
+    overflow: hidden;
+    z-index: -1;
+}
+
+#btn-profa-login.boton-uiverse-rpg::before {
+    left: -10px;
+    background: #895737;
+}
+
+#btn-profa-login.boton-uiverse-rpg::after {
+    right: -10px;
+    background: #c08552;
+}
+
+
+#btn-profa-login.boton-uiverse-rpg:hover::before,
+#btn-profa-login.boton-uiverse-rpg:hover::after {
+    width: 58%;
+}
+
+
+#btn-profa-login.boton-uiverse-rpg span {
+    color: #FBECC3;
+    font-family: 'butter', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease-in;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 2;
+}
+
+
+  </style>
 </head>
 <body>
+     <pointer-particles style="position: absolute; 
+ top: 0;
+  left: 0;
+  width: 100%; 
+  height: 100%; 
+ min-height: 100vh;
+  z-index: 1; 
+  pointer-events: none; 
+  display: block;"></pointer-particles>
+  
+      <script src="js/particulas_index.js"></script>
     <!-- Botón solicitado por la profa, se activa solo en esta pantalla -->
-    <button type="button" onclick="irAlLoginDirecto()" id="btn-profa-login" style="position: fixed; top: 25px; right: 25px; z-index: 99999; font-family: 'Quicksand', sans-serif; background: linear-gradient(135deg, #E6A341, #8C0902); color: white; border: 3px solid #FECE79; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 50px; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.5); display: none;">
-        🏰 YA TENGO UNA CUENTA 🗺️
-    </button>
+     <button type="button" onclick="irALoginDirecto()" id="btn-profa-login" class="boton-uiverse-rpg" style="display: none;">
+    <span> 🏰 YA TENGO UNA CUENTA 🗺️</span>
+</button>
+
     <audio id="musica" src="rojo.mp3" loop></audio>
 
    
