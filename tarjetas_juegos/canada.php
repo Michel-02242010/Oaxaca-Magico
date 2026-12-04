@@ -22,7 +22,7 @@
         <h2>JUEGO 1</h2>
         <p class="nombre-reto">Puntería Ancestral</p>
         <p class="descripcion">Demuestra tu destreza y precisión en este primer desafío de la leyenda.</p>
-        <button id="juego_1" class="g-button g-button--gooey" onclick="seleccionarJuego()">Jugar Reto III
+        <button id="juego_1" class="g-button g-button--gooey" onclick="seleccionarJuego(1)">Jugar Reto III
   <div class="c-button__blobs">
   <div></div>
   <div></div>
@@ -133,26 +133,40 @@
 
   <script src="js/mito.js"></script>
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const region = params.get("region") || "mixteca";
+       // Como este archivo es exclusivo de Sierra Sur, fijamos la región directamente
+      <script src="../MapaPlataforma/Narracion-Mixteca/js/mito.js"></script>
+  <script>
+    // Región fijada en Cañada
+    const region = "canada";
 
     if (typeof MITOS !== "undefined" && MITOS[region]) {
       document.getElementById("subtitulo-region").textContent =
         `Región: ${MITOS[region].nombre} — Elige tu desafío`;
     }
 
+    // Regresa al pergamino de Cañada
     document.getElementById("btn-regresar-mito").addEventListener("click", () => {
-      window.location.href = `index.html?region=${encodeURIComponent(region)}`;
+      window.location.href = `../MapaPlataforma/Narracion-Mixteca/index.html?region=${encodeURIComponent(region)}`;
     });
 
+    // Regresa al mapa principal
     document.getElementById("btn-ir-mapa").addEventListener("click", () => {
-   window.location.href = "/oaxaca_web/MapaPlataforma/OaxacaMagico/index.html";
+      window.location.href = "../MapaPlataforma/OaxacaMagico/index.html";
     });
 
     function seleccionarJuego(numero) {
-      // Aquí conectaremos cada juego en el siguiente paso
-      alert(`Próximamente: Juego ${numero} para la región ${region.toUpperCase()}`);
+      const rutasJuegos = {
+        1: "../juegos/canada_resplandor.php",
+        2: "../juegos/canada_sombra.php",
+        3: "../juegos/canada_velada.php"
+      };
+
+      if (rutasJuegos[numero]) {
+        window.location.href = rutasJuegos[numero];
+      }
     }
+  </script>
+
   </script>
 
   

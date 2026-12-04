@@ -52,25 +52,32 @@
 
   <script src="js/mito.js"></script>
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const region = params.get("region") || "mixteca";
+    const region = "papaloapan";
 
     if (typeof MITOS !== "undefined" && MITOS[region]) {
       document.getElementById("subtitulo-region").textContent =
         `Región: ${MITOS[region].nombre} — Elige tu desafío`;
     }
-
+  
     document.getElementById("btn-regresar-mito").addEventListener("click", () => {
-      window.location.href = `index.html?region=${encodeURIComponent(region)}`;
+      window.location.href = `../MapaPlataforma/Narracion-Mixteca/index.html?region=${encodeURIComponent(region)}`;
     });
 
     document.getElementById("btn-ir-mapa").addEventListener("click", () => {
-      window.location.href = "../OaxacaMagico/index.html";
+      window.location.href = "../MapaPlataforma/OaxacaMagico/index.html";
     });
 
     function seleccionarJuego(numero) {
-      // Aquí conectaremos cada juego en el siguiente paso
-      alert(`Próximamente: Juego ${numero} para la región ${region.toUpperCase()}`);
+     
+      const rutasJuegos = {
+        1: "../juegos/cuenca_mosaico.php", 
+        2: "../juegos/cuenca_platanar.php", 
+        3: "../juegos/cuenca_ritmo.php" 
+      };
+
+      if (rutasJuegos[numero]) {
+        window.location.href = rutasJuegos[numero];
+      }
     }
   </script>
 

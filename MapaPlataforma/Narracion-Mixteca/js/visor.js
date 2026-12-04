@@ -93,7 +93,23 @@ function cerrarVisor() {
 
 function irAJuegos() {
   detener();
-  window.location.href = `juegos.html?region=${encodeURIComponent(regionActual)}`;
+
+  const paginasPorRegion = {
+    "valles-centrales": "../../tarjetas_juegos/valles_centrales.php",
+    "canada":           "../../tarjetas_juegos/canada.php",
+    "papaloapan":       "../../tarjetas_juegos/papaloapan.php",
+    "sierra-norte":     "../../tarjetas_juegos/sierra_norte.php",
+    "sierra-sur":       "../../tarjetas_juegos/sierra_sur.php",
+    "costa":            "../../tarjetas_juegos/costa.php",
+    "istmo":            "../../tarjetas_juegos/itsmo.php",
+    "mixteca":          "../../tarjetas_juegos/mixteca.php"
+  };
+
+  // Convierte a minúsculas y quita espacios extra por seguridad
+  const clave = regionActual.trim().toLowerCase();
+  const destino = paginasPorRegion[clave] || `juegos.html?region=${encodeURIComponent(regionActual)}`;
+  
+  window.location.href = destino;
 }
 
 /* ---------- EVENTOS DE LOS 3 BOTONES ---------- */
@@ -105,6 +121,7 @@ document.addEventListener("click", e => {
   if (boton.id === "btn-alto")   alternarAlto();
   if (boton.id === "btn-jugar")  irAJuegos();
 });
+
 
 /* ---------- SINCRONIZACIÓN ---------- */
 function calcularTiempos(duracion) {

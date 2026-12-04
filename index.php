@@ -216,10 +216,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   display: block;"></pointer-particles>
   
       <script src="js/particulas_index.js"></script>
-    <!-- Botón solicitado por la profa, se activa solo en esta pantalla -->
-     <button type="button" onclick="irALoginDirecto()" id="btn-profa-login" class="boton-uiverse-rpg" style="display: none;">
+
+<button type="button" onclick="irAlLoginDirecto()" id="btn-profa-login" class="boton-uiverse-rpg" style="display: <?php echo !empty($error) ? 'block' : 'none'; ?>;"
+">
     <span> 🏰 YA TENGO UNA CUENTA 🗺️</span>
 </button>
+
 
     <audio id="musica" src="rojo.mp3" loop></audio>
 
