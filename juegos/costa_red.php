@@ -7,7 +7,7 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Templo de la Sirena - La Costa</title>
+    <title>El Cerro de la Vieja - Oraculo de la Costa</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -39,7 +39,6 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
             z-index: 0;
         }
 
-        /* BARRA SUPERIOR ABIERTA */
         .top-bar {
             position: relative;
             z-index: 2;
@@ -54,9 +53,7 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
             gap: 12px;
         }
 
-        .titulo-grupo {
-            text-align: left;
-        }
+        .titulo-grupo { text-align: left; }
 
         .titulo-top {
             font-family: 'Cinzel', serif;
@@ -92,7 +89,6 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
             box-shadow: 0 4px 12px rgba(0,0,0,0.5);
         }
 
-        /* BARRA DEL ORACULO / PREGUNTA */
         .panel-enigma {
             position: relative;
             z-index: 2;
@@ -124,7 +120,6 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
             line-height: 1.4;
         }
 
-        /* ESCENARIO AMPLIO PANORAMICO */
         .escenario-amplio {
             position: relative;
             z-index: 2;
@@ -135,7 +130,7 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
             overflow: hidden;
             border: 1.5px solid #b87a3d;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(230, 184, 115, 0.12);
-            background: #06121a;
+            background: #140803;
         }
 
         canvas#canvasTemplo {
@@ -146,11 +141,10 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
             touch-action: none;
         }
 
-        /* OVERLAY DE INSTRUCCIONES CON VIDA PROPIA */
         .pantalla-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(15, 6, 2, 0.92);
+            background: rgba(15, 6, 2, 0.93);
             backdrop-filter: blur(8px);
             z-index: 50;
             display: flex;
@@ -175,7 +169,7 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
         .box-titulo {
             font-family: 'Cinzel', serif;
             color: #e6b873;
-            font-size: 26px;
+            font-size: 25px;
             font-weight: 800;
             letter-spacing: 2.5px;
             margin-bottom: 10px;
@@ -189,55 +183,64 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
             margin-bottom: 22px;
         }
 
-        /* Tarjetas animadas de instrucciones */
-        .grid-instrucciones {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 16px;
+        /* Diseno unico de instrucciones: Lista de Estelas Grabadas */
+        .estelas-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
             margin-bottom: 26px;
             text-align: left;
         }
 
-        .card-paso {
-            background: rgba(20, 9, 4, 0.85);
+        .estela-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(20, 9, 4, 0.88);
             border: 1px solid #8c5828;
-            border-radius: 10px;
-            padding: 16px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+            border-right: 4px solid #e6b873;
+            border-radius: 8px;
+            padding: 13px 18px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
-        .card-paso:hover {
+        .estela-item:hover {
+            transform: translateX(6px);
             border-color: #ffd166;
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(230, 184, 115, 0.18);
         }
 
-        .num-paso {
-            display: inline-block;
+        .rombo-num {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            background: #2e160a;
+            border: 1.5px solid #e6b873;
+            transform: rotate(45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rombo-num span {
+            transform: rotate(-45deg);
             font-family: 'Cinzel', serif;
-            font-size: 12px;
             font-weight: 800;
-            color: #1a0b04;
-            background: #e6b873;
-            padding: 3px 10px;
-            border-radius: 4px;
-            margin-bottom: 8px;
+            font-size: 13px;
+            color: #ffd166;
         }
 
-        .titulo-paso {
+        .titulo-estela {
             font-family: 'Cinzel', serif;
             font-size: 14px;
             font-weight: 700;
             color: #ffd166;
-            margin-bottom: 6px;
+            margin-bottom: 2px;
         }
 
-        .desc-paso {
-            font-size: 12.5px;
+        .desc-estela {
+            font-size: 13px;
             color: #d6c3b0;
-            line-height: 1.5;
+            line-height: 1.45;
         }
 
         .caja-dato-curioso {
@@ -253,7 +256,6 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
             line-height: 1.6;
         }
 
-        /* BOTONES CON BRILLO Y PULSO */
         .btn-codice {
             position: relative;
             overflow: hidden;
@@ -285,9 +287,7 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
             box-shadow: 0 1px 0 #1a0902;
         }
 
-        .btn-pulso {
-            animation: pulsoDorado 2.2s infinite;
-        }
+        .btn-pulso { animation: pulsoDorado 2.2s infinite; }
 
         @keyframes pulsoDorado {
             0%, 100% { box-shadow: 0 4px 0 #1a0902, 0 0 10px rgba(230, 184, 115, 0.25); }
@@ -334,11 +334,12 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
         @keyframes sacudir {
             25% { transform: translateX(-6px); filter: brightness(1.3); }
             75% { transform: translateX(6px); filter: brightness(1.3); }
-        }</style>
+        }
+    </style>
 </head>
 <body>
 <script>
-const nombreJugador = <?php echo json_encode($nombre); ?>;
+    const nombreJugador = "<?= htmlspecialchars($nombre) ?>";
 function crearEl(tag, clase, texto, padre) {
 const el = document.createElement(tag);
 if (clase) el.className = clase;
@@ -351,54 +352,55 @@ pFondo.id = "particulas-fondo";
 // 1. BARRA SUPERIOR ABIERTA
 const topBar = crearEl("div", "top-bar", null, document.body);
 const tituloGrupo = crearEl("div", "titulo-grupo", null, topBar);
-crearEl("h1", "titulo-top", "EL TEMPLO DE LA SIRENA DE ZICATELA", tituloGrupo);
-crearEl("p", "subtitulo-top", "Santuario Submarino de la Costa Oaxaquena", tituloGrupo);
+crearEl("h1", "titulo-top", "EL CERRO DE LA VIEJA", tituloGrupo);
+crearEl("p", "subtitulo-top", "La Costa - Santuario de la Guardiana del Pacifico", tituloGrupo);
 const statsGrupo = crearEl("div", "stats-grupo", null, topBar);
-crearEl("span", "stat-pill", "Guardian: " + nombreJugador, statsGrupo);
-const pillVidas = crearEl("span", "stat-pill", "Perlas de Vida: ", statsGrupo);
+crearEl("span", "stat-pill", "Viajero: " + nombreJugador, statsGrupo);
+const pillVidas = crearEl("span", "stat-pill", "Perlas de Luz: ", statsGrupo);
 const hudVidas = crearEl("span", "", "3", pillVidas);
 const pillPts = crearEl("span", "stat-pill", "Sabiduria: ", statsGrupo);
 const hudPts = crearEl("span", "", "0", pillPts);
 pillPts.appendChild(document.createTextNode(" pts"));
-// 2. PANEL DE ENIGMA PANORAMICO
+// 2. PANEL ENIGMA
 const panelEnigma = crearEl("div", "panel-enigma", null, document.body);
-crearEl("span", "etiqueta-codice", "Oraculo del Oceano - Ilumina el Totem de la Verdad", panelEnigma);
-const txtPregunta = crearEl("div", "texto-pregunta", "Invocando el enigma del santuario...", panelEnigma);
-// 3. ESCENARIO AMPLIO SIN CAJA ENVOLVENTE
+crearEl("span", "etiqueta-codice", "Oraculo del Cerro de la Vieja - Ilumina el Totem Correcto", panelEnigma);
+const txtPregunta = crearEl("div", "texto-pregunta", "Invocando el relato de la Costa...", panelEnigma);
+// 3. ESCENARIO AMPLIO
 const escenario = crearEl("div", "escenario-amplio", null, document.body);
 const cvs = crearEl("canvas", "", null, escenario);
 cvs.id = "canvasTemplo";
 cvs.width = 1100;
 cvs.height = 470;
 const ctx = cvs.getContext("2d");
-// 4. BARRA INFERIOR DE ACCIONES
+// 4. BARRA INFERIOR
 const footer = crearEl("div", "footer-acciones", null, document.body);
-crearEl("span", "tip-control", "Mueve el raton o tu dedo para apuntar el Rayo Solar y haz clic para disparar.", footer);
+crearEl("span", "tip-control", "Mueve el raton o tu dedo para apuntar el Rayo Solar y haz clic para disparar hacia el Totem.", footer);
 const botonesDer = crearEl("div", "botones-der", null, footer);
 const btnInstrucciones = crearEl("button", "btn-codice btn-secundario", "INSTRUCCIONES", botonesDer);
 const btnCambiar = crearEl("button", "btn-codice btn-secundario", "CAMBIAR ENIGMA", botonesDer);
 const btnMapa = crearEl("button", "btn-codice btn-secundario", "IR AL MAPA", botonesDer);
-// 5. MODAL DE INSTRUCCIONES INTERACTIVAS
+// 5. MODAL DE INSTRUCCIONES
 const pantInicio = crearEl("div", "pantalla-overlay", null, document.body);
 const modalInicio = crearEl("div", "modal-codice", null, pantInicio);
-crearEl("span", "etiqueta-codice", "La Costa - Oaxaca Magico", modalInicio);
-crearEl("div", "box-titulo", "SANTUARIO DE LA SIRENA DE ZICATELA", modalInicio);
-crearEl("div", "box-texto", "Bienvenido " + nombreJugador + ". La Sirena custodia los secretos ancestrales del Pacifico entre ruinas sumergidas. Sigue estos tres pasos para liberar la sabiduria del templo:", modalInicio);
-const gridPasos = crearEl("div", "grid-instrucciones", null, modalInicio);
-const paso1 = crearEl("div", "card-paso", null, gridPasos);
-crearEl("span", "num-paso", "PASO I", paso1);
-crearEl("div", "titulo-paso", "APUNTA EL RAYO SOLAR", paso1);
-crearEl("div", "desc-paso", "Desliza el raton o tu dedo sobre el templo para dirigir la Concha Solar hacia el Totem con la respuesta correcta.", paso1);
-const paso2 = crearEl("div", "card-paso", null, gridPasos);
-crearEl("span", "num-paso", "PASO II", paso2);
-crearEl("div", "titulo-paso", "REBOTA EN LOS MUROS", paso2);
-crearEl("div", "desc-paso", "Un escudo de coral protege el centro. Haz clic para disparar la Esfera de Luz o hazla rebotar en las paredes laterales.", paso2);
-const paso3 = crearEl("div", "card-paso", null, gridPasos);
-crearEl("span", "num-paso", "PASO III", paso3);
-crearEl("div", "titulo-paso", "DESCUBRE LA LEYENDA", paso3);
-crearEl("div", "desc-paso", "Cada Totem iluminado revelara mitos reales de Zicatela, Chacahua y la cultura de la Costa oaxaquena.", paso3);
-const btnIniciar = crearEl("button", "btn-codice btn-pulso", "ENTRAR AL TEMPLO SUBMARINO", modalInicio);
-// 6. MODAL DE RESULTADO Y DATO CURIOSO
+crearEl("span", "etiqueta-codice", "La Costa - Oaxaca Magico (Narrativa Oral INALI)", modalInicio);
+crearEl("div", "box-titulo", "EL ORACULO DEL CERRO DE LA VIEJA", modalInicio);
+crearEl("div", "box-texto", "Bienvenido " + nombreJugador + ". La anciana guardiana del Cerro de la Vieja vigila la Costa de Oaxaca desde las alturas. Demuestra tu sabiduria iluminando los totems sagrados:", modalInicio);
+const listaEstelas = crearEl("div", "estelas-lista", null, modalInicio);
+const estelasData = new Array(
+{ num: "I", tit: "APUNTA EL FARO DE COPAL", desc: "Mueve el raton o desliza tu dedo sobre el escenario para orientar el haz dorado hacia la respuesta correcta." },
+{ num: "II", tit: "CALCULA EL REBOTE EN LA ROCA", desc: "Una barrera de piedra protege la cumbre. Dispara directo cuando haya espacio o haz rebotar la esfera en los muros laterales." },
+{ num: "III", tit: "CONOCE LA LEYENDA DE LA COSTA", desc: "Cada totem activado te revelara fragmentos reales de la tradicion oral de los pueblos costenos." }
+);
+estelasData.forEach(es => {
+const item = crearEl("div", "estela-item", null, listaEstelas);
+const rombo = crearEl("div", "rombo-num", null, item);
+crearEl("span", "", es.num, rombo);
+const info = crearEl("div", "", null, item);
+crearEl("div", "titulo-estela", es.tit, info);
+crearEl("div", "desc-estela", es.desc, info);
+});
+const btnIniciar = crearEl("button", "btn-codice btn-pulso", "SUBIR AL CERRO SAGRADO", modalInicio);
+// 6. MODAL RESULTADO
 const pantResultado = crearEl("div", "pantalla-overlay", null, document.body);
 pantResultado.style.display = "none";
 const modalRes = crearEl("div", "modal-codice", null, pantResultado);
@@ -446,154 +448,116 @@ osc.start(); osc.stop(audioCtx.currentTime + 0.36);
 }
 } catch (e) {}
 }
-// --- BANCO DE MITOS Y DATOS CURIOSOS ---
+// --- BANCO DE 15 PREGUNTAS SOBRE EL CERRO DE LA VIEJA Y LA COSTA ---
 const bancoOraculo = new Array(
-    {
-        q: "Segun la leyenda de Zicatela, por que aparece la Sirena en las noches de luna llena sobre las rocas?",
-        ops: new Array("Para proteger el mar de los ambiciosos", "Para congelar las olas de la playa"),
-        correcta: 0,
-        dato: "Leyenda de la Sirena de Zicatela: Cuentan los abuelos de Puerto Escondido que la sirena custodia los bancos de peces y perlas; su canto dulce advierte a los pescadores humildes cuando viene tormenta, pero pierde en la marea a quienes buscan danar el oceano."
-    },
-    {
-        q: "Que significa la palabra nahuatl 'Zicatela', nombre de la famosa playa oaxaquena?",
-        ops: new Array("Lugar de espinas grandes", "Bahia de aguas dormidas"),
-        correcta: 0,
-        dato: "Dato Curioso: Zicatela proviene del nahuatl 'Tzicatlan' (lugar de espinas grandes o hormigas bravas). Sus olas gigantes nacen de tormentas en el Pacifico Sur y viajan miles de kilometros hasta Oaxaca."
-    },
-    {
-        q: "Que fenomeno natural hace brillar el agua de azul electrico por la noche en las Lagunas de Chacahua?",
-        ops: new Array("La bioluminiscencia marina", "El reflejo de volcanes submarinos"),
-        correcta: 0,
-        dato: "Dato Curioso: En Chacahua y Manialtepec habitan millones de microorganismos llamados dinoflagelados que emiten destellos azul neon cada vez que el agua se mueve."
-    },
-    {
-        q: "Que instrumento hecho con un cajon de madera marca el ritmo de los sones y chilenas costenas?",
-        ops: new Array("La caja de tapeo y quijada", "El arpa de cristal"),
-        correcta: 0,
-        dato: "Cultura Viva: En la Costa Chica y Puerto Escondido, la musica afromexicana y mestiza utiliza la 'caja' de madera y la quijada de burro para acompanar chilenas y sones llenos de alegria."
-    },
-    {
-        q: "Como cuidan los artesanos mixtecos al caracol Purpura Pansa al obtener su tinte ancestral?",
-        ops: new Array("Lo ordenan suavemente y lo devuelven vivo", "Lo guardan en cuevas lejos del mar"),
-        correcta: 0,
-        dato: "Sabiduria Ecologica: Los tintoreros caminan sobre los acantilados rocosos, presionan suavemente al caracol sobre madejas de algodon y lo regresan intacto a su roca para que siga viviendo."
-    },
-    {
-        q: "Que especie de tortuga marina llega por miles a desovar en las playas de Mazunte y La Escobilla?",
-        ops: new Array("La Tortuga Golfina", "La Tortuga de Tierra"),
-        correcta: 0,
-        dato: "Santuario Natural: La playa La Escobilla es uno de los santuarios mas importantes del mundo; durante las 'arribadas' llegan decenas de miles de tortugas golfinas bajo la luz de la luna."
-    },
-    {
-        q: "Que cerro sagrado de Mazunte es el punto mas saliente de Oaxaca hacia el Oceano Pacifico?",
-        ops: new Array("Punta Cometa", "Cerro del Fortin"),
-        correcta: 0,
-        dato: "Lugar Mistico: Punta Cometa tiene forma de media luna; desde su cima se pueden ver tanto el amanecer como el atardecer sobre el oceano y observar ballenas jorobadas en invierno."
-    },
-    {
-        q: "Cual es el baile mas alegre y representativo de la Costa de Oaxaca en la Guelaguetza?",
-        ops: new Array("Las Chilenas Costenas", "La Danza de la Pluma"),
-        correcta: 0,
-        dato: "Historia Musical: Las Chilenas nacieron en el siglo XIX cuando marineros sudamericanos llegaron a las costas de Oaxaca y compartieron sus cantos y panuelos con los pueblos costenos."
-    },
-    {
-        q: "Cuantas bahias y playas protegidas conforman el Parque Nacional Bahias de Huatulco?",
-        ops: new Array("9 bahias y 36 playas", "2 bahias y 5 playas"),
-        correcta: 0,
-        dato: "Paraiso Protegido: Gran parte de Huatulco es Area Natural Protegida y alberga uno de los arrecifes de coral mas importantes del Pacifico mexicano."
-    },
-    {
-        q: "Que danza tradicional afromexicana de la Costa Chica celebra a los ancestros con mascaras y musica?",
-        ops: new Array("La Danza de los Diablos", "Los Viejitos de Michoacan"),
-        correcta: 0,
-        dato: "Herencia Afromexicana: En pueblos como Collantes y Pinotepa Nacional, la Danza de los Diablos honra a los antepasados durante el Dia de Muertos al ritmo de la charrasca y el bote."
-    },
-    {
-        q: "Que arboles crecen con sus raices dentro del agua salada en Chacahua y sirven de hogar a miles de peces?",
-        ops: new Array("Los Manglares", "Los Pinos de alta montana"),
-        correcta: 0,
-        dato: "Guardianes de la Costa: Los manglares protegen las playas contra huracanes y funcionan como guarderia natural para camarones, cangrejos, garzas y cocodrilos."
-    },
-    {
-        q: "Que gigantes del oceano viajan frente a las costas de Oaxaca entre diciembre y marzo para tener a sus crias?",
-        ops: new Array("Las Ballenas Jorobadas", "Los Osos Polares"),
-        correcta: 0,
-        dato: "Travesia Marina: Las ballenas jorobadas nadan miles de kilometros desde aguas heladas del norte hasta las aguas calidas de Oaxaca para dar a luz a sus ballenatos."
-    },
-    {
-        q: "Que pequeno molusco de laguna es un ingrediente estrella en los tamales tradicionales de la Costa?",
-        ops: new Array("La Tichinda", "El Escamol del desierto"),
-        correcta: 0,
-        dato: "Gastronomia Costena: La tichinda es un pequeno mejillon oscuro que crece en las raices de los manglares y se prepara en deliciosos tamales con chile y hierbas aromaticas."
-    },
-    {
-        q: "Que artesanias de fruto natural labrado a mano son famosas en Pinotepa Nacional y Jamiltepec?",
-        ops: new Array("Las Jicaras labradas", "Las esferas de vidrio soplado"),
-        correcta: 0,
-        dato: "Arte Ancestral: Los artesanos graban aves, flores y animales marinos sobre jicaras secas usando herramientas finas; antes se usaban para beber pozontle y chocolate."
-    },
-    {
-        q: "Que oceano bana todas las playas y bahias de la Costa de Oaxaca?",
-        ops: new Array("El Oceano Pacifico", "El Oceano Atlantico"),
-        correcta: 0,
-        dato: "Geografia Oaxaquena: Oaxaca cuenta con mas de 500 kilometros de litoral banados por las calidas aguas del Oceano Pacifico."
-    },
-    {
-        q: "Que puerto historico de la Costa fue famoso en el siglo XIX por exportar el cafe pluma de Oaxaca?",
-        ops: new Array("Puerto Angel", "Puerto Vallarta"),
-        correcta: 0,
-        dato: "Historia del Puerto: Ubicado en una pequena bahia protegida cerca de Pochutla, Puerto Angel fue el principal punto de embarque del cafe oaxaqueno hacia Europa."
-    },
-    {
-        q: "Segun los relatos de pescadores, que sucede si alguien intenta capturar peces con veneno o explosivos?",
-        ops: new Array("La Sirena desata una marea que rompe sus redes", "Los peces se convierten en oro"),
-        correcta: 0,
-        dato: "Ensenanza del Mito: Las leyendas costenas ensenan el respeto por la naturaleza; quien dana el ecosistema marino pierde el favor de los espiritus del agua."
-    },
-    {
-        q: "Que significa el nombre 'Chacahua' en lengua mixteca?",
-        ops: new Array("Region donde abundan los camarones", "Montana cubierta de nieve"),
-        correcta: 0,
-        dato: "Riqueza Natural: Las Lagunas de Chacahua fueron decretadas Parque Nacional en 1937, convirtiendose en la primera area natural protegida con humedales en Mexico."
-    },
-    {
-        q: "Que platillo costeno se prepara asando un pescado entero abierto por la mitad con adobo de chiles?",
-        ops: new Array("Pescado a la talla", "Mole negro con guajolote"),
-        correcta: 0,
-        dato: "Sabor del Mar: El pescado a la talla se cocina lentamente sobre brasas de lena y se acompana con tortillas hechas a mano y salsa picante."
-    },
-    {
-        q: "Como se llama la falda tradicional tejida en telar de cintura y tenida con caracol purpura en la Costa?",
-        ops: new Array("El Pozahuanco", "El Huipil de terciopelo"),
-        correcta: 0,
-        dato: "Patrimonio Textil: El pozahuanco lleva franjas de color purpura (caracol), azul (anil) y rojo (grana cochinilla), representando la union de los tintes naturales de Oaxaca."
-    }
+{
+q: "Por que esta famosa montana de la Costa de Oaxaca recibe el nombre de 'El Cerro de la Vieja'?",
+ops: new Array("Su silueta parece una anciana mirando al mar", "Esta cubierta de nieve blanca todo el ano"),
+correcta: 0,
+dato: "Leyenda de la Costa: Desde distintos puntos de la region costena, el perfil de la montana dibuja claramente a una mujer mayor sentada vigilando el Oceano Pacifico."
+},
+{
+q: "Segun la leyenda oral, que cualidad humana pone a prueba la anciana del cerro en los viajeros?",
+ops: new Array("La generosidad y el respeto", "La fuerza fisica para cargar rocas"),
+correcta: 0,
+dato: "Narrativa Oral (INALI): Cuenta la leyenda que la anciana baja a los caminos pidiendo un poco de agua o tortilla; quienes comparten de corazon son bendecidos con buenas cosechas."
+},
+{
+q: "Que institucion mexicana documento esta leyenda dentro de la narrativa oral de la Costa de Oaxaca?",
+ops: new Array("Instituto Nacional de Lenguas Indigenas (INALI)", "La NASA"),
+correcta: 0,
+dato: "Patrimonio Cultural: El INALI registro este relato en las voces de los pueblos originarios de la Costa para preservar su memoria historica y linguistica."
+},
+{
+q: "Que sucede segun los abuelos cuando la cima del Cerro de la Vieja se cubre de neblina espesa?",
+ops: new Array("Anuncia lluvias beneficas para el campo", "Significa que el mar se va a congelar"),
+correcta: 0,
+dato: "Sabiduria Campesina: Los habitantes de la Costa observan el cerro como un reloj natural; las nubes en su cumbre avisan el inicio de las lluvias y los cambios de marea."
+},
+{
+q: "Que oceano vigila eternamente la guardiana desde la cumbre del Cerro de la Vieja?",
+ops: new Array("El Oceano Pacifico", "El Oceano Artico"),
+correcta: 0,
+dato: "Geografia Costena: La Costa oaxaquena se extiende a lo largo de mas de 500 kilometros frente al Oceano Pacifico, desde la Costa Chica hasta el Istmo."
+},
+{
+q: "Que ocurre en la leyenda con las personas avariciosas que intentan saquear los tesoros del cerro?",
+ops: new Array("Se pierden entre la neblina y los senderos", "Encuentran cofres llenos de diamantes"),
+correcta: 0,
+dato: "Ensenanza Moral: El cerro es considerado un lugar sagrado y vivo; la leyenda ensena que la naturaleza protege sus riquezas de quienes actuan con codicia."
+},
+{
+q: "Que pueblos originarios habitan la region de la Costa donde se cuenta esta leyenda?",
+ops: new Array("Chatinos, Mixtecos y Afromexicanos", "Raramuris y Yaquis"),
+correcta: 0,
+dato: "Diversidad Cultural: La Costa de Oaxaca es un mosaico cultural donde conviven comunidades chatinas, mixtecas, amuzgas, zapotecas y afromexicanas."
+},
+{
+q: "Que animal sagrado suele acompanar a los guardianes de los cerros en los relatos costenos?",
+ops: new Array("El jaguar y la serpiente", "El oso polar"),
+correcta: 0,
+dato: "Cosmovision Indigena: En los relatos de la Costa y Sierra Sur, el jaguar y la serpiente simbolizan la fuerza de la tierra y el agua."
+},
+{
+q: "Como obtienen los artesanos mixtecos de la Costa el tinte purpura sin danar al caracol marino?",
+ops: new Array("Lo ordenan suavemente y lo regresan al mar", "Lo cocinan en ollas de barro"),
+correcta: 0,
+dato: "Respeto Natural: Al igual que la leyenda del Cerro de la Vieja ensena a cuidar la tierra, los tintoreros del caracol Purpura Pansa lo devuelven vivo a las rocas."
+},
+{
+q: "Que santuario natural de la Costa protege a miles de tortugas golfinas que llegan a desovar?",
+ops: new Array("Playa La Escobilla y Mazunte", "El Desierto de Altar"),
+correcta: 0,
+dato: "Santuario Vivo: Cada ano, miles de tortugas golfinas arriban a las playas de la Costa oaxaquena bajo la proteccion de las comunidades locales."
+},
+{
+q: "Cual es el baile mas alegre de la Costa de Oaxaca que se presenta en la Guelaguetza?",
+ops: new Array("Las Chilenas Costenas", "La Danza de los Viejitos"),
+correcta: 0,
+dato: "Alegria Costena: Las Chilenas se bailan con panuelos blancos, zapateado energico y coplas llenas de picardia y tradicion."
+},
+{
+q: "Que lagunas de la Costa son famosas por brillar de azul neon en la oscuridad?",
+ops: new Array("Lagunas de Chacahua y Manialtepec", "Lago de Chapala"),
+correcta: 0,
+dato: "Magia Nocturna: La bioluminiscencia producida por microorganismos marinos ilumina las aguas de estas lagunas costenas."
+},
+{
+q: "Que bebida tradicional refrescante hecha a base de cacao y maiz se toma en la Costa?",
+ops: new Array("El Pozontle o Tejate", "El Atole de pinole norteño"),
+correcta: 0,
+dato: "Gastronomia Ancestral: El pozontle es una bebida espumosa tradicional de las comunidades chatinas y mixtecas de la Costa."
+},
+{
+q: "Que falda tradicional de la Costa lleva franjas tenidas con caracol purpura, anil y grana cochinilla?",
+ops: new Array("El Pozahuanco", "El Sarape de Saltillo"),
+correcta: 0,
+dato: "Textil Sagrado: El pozahuanco es una prenda emblematica tejida en telar de cintura por mujeres indigenas de Pinotepa de Don Luis y Jamiltepec."
+},
+{
+q: "Que valor principal transmite la leyenda del Cerro de la Vieja a las nuevas generaciones?",
+ops: new Array("Honrar a los abuelos y cuidar la naturaleza", "Cortar los arboles de las montanas"),
+correcta: 0,
+dato: "Corazon del Relato: Para los pueblos de Oaxaca, los ancianos son la memoria viva de la comunidad y los cerros son guardianes sagrados."
+}
 );
-let indicesDisponibles = [];
+let indicesDisponibles = new Array();
 let preguntaActiva = {};
 let puntos = 0;
 let vidas = 3;
 let juegoActivo = false;
 let t = 0;
-// Canon Solar centrado en la base panoramica (1100 x 470)
 const canon = { x: 550, y: 422, angulo: -Math.PI / 2 };
 let proyectil = null;
-let totems = [];
-let escudoCoral = { x: 550, y: 260, w: 150, h: 18, dir: 1 };
-let burbujas = Array.from({length: 36}, () => ({
-x: Math.random() * 1100,
-y: Math.random() * 470,
-r: Math.random() * 3.5 + 1.2,
-v: Math.random() * 0.75 + 0.25
+let totems = new Array();
+let escudoPiedra = { x: 550, y: 265, w: 150, h: 18, dir: 1 };
+let neblinas = Array.from({length: 8}, (_, i) => ({
+x: i * 160,
+y: 120 + (i % 3) * 65,
+r: 80 + Math.random() * 50,
+v: 0.3 + (i % 2) * 0.2
 }));
-let explosiones = [];
-// Peces silueta nadando al fondo para dar vida al oceano
-let pecesFondo = Array.from({length: 7}, (_, i) => ({
-x: Math.random() * 1100,
-y: 80 + i * 45,
-vx: (i % 2 === 0 ? 1 : -1) * (0.5 + Math.random() * 0.6),
-tam: 8 + Math.random() * 6
-}));
+let explosiones = new Array();
 function obtenerEnigmaSinRepetir() {
 if (indicesDisponibles.length === 0) {
 indicesDisponibles = bancoOraculo.map((_, i) => i);
@@ -607,7 +571,8 @@ proyectil = null;
 preguntaActiva = obtenerEnigmaSinRepetir();
 txtPregunta.textContent = preguntaActiva.q;
 const izqEsCorrecta = Math.random() > 0.5;
-totems = [
+// Ambos totems tienen el mismo color dorado para que no se adivine por color
+totems = new Array(
 {
 x: 240,
 baseY: 130,
@@ -615,7 +580,7 @@ y: 130,
 r: 40,
 txt: izqEsCorrecta ? preguntaActiva.ops[0] : preguntaActiva.ops[1],
 correcto: izqEsCorrecta,
-color: "#5ce1e6",
+color: "#e6b873",
 fase: 0
 },
 {
@@ -625,10 +590,10 @@ y: 130,
 r: 40,
 txt: izqEsCorrecta ? preguntaActiva.ops[1] : preguntaActiva.ops[0],
 correcto: !izqEsCorrecta,
-color: "#ffd166",
+color: "#e6b873",
 fase: 2.2
 }
-];
+);
 }
 function crearExplosion(x, y, color) {
 for (let i = 0; i < 30; i++) {
@@ -664,7 +629,7 @@ y: canon.y + Math.sin(canon.angulo) * 34,
 vx: Math.cos(canon.angulo) * velocidad,
 vy: Math.sin(canon.angulo) * velocidad,
 r: 10,
-estela: []
+estela: new Array()
 };
 }
 cvs.addEventListener("mousemove", e => actualizarApuntado(e.clientX, e.clientY));
@@ -712,19 +677,19 @@ hudVidas.textContent = vidas;
 escenario.classList.add("flash-dano");
 setTimeout(() => escenario.classList.remove("flash-dano"), 500);
 if (vidas <= 0) {
-resTitulo.textContent = "LA MAREA CUBRIO EL TEMPLO";
+resTitulo.textContent = "LA NEBLINA CUBRIO EL SENDERO";
 resTitulo.style.color = "#ff8fa3";
-resDato.textContent = "Te quedaste sin perlas de energia. " + preguntaActiva.dato;
-btnContinuar.textContent = "REINTENTAR RITUAL";
+resDato.textContent = "Te quedaste sin perlas de luz. " + preguntaActiva.dato;
+btnContinuar.textContent = "REINTENTAR CAMINO";
 btnContinuar.onclick = () => {
 pantResultado.style.display = "none";
-totems = [];
+totems = new Array();
 iniciarJuego();
 };
 } else {
 resTitulo.textContent = "TOTEM EQUIVOCADO (-1 PERLA)";
 resTitulo.style.color = "#ff8fa3";
-resDato.textContent = "La Sirena agita las aguas. " + preguntaActiva.dato;
+resDato.textContent = "La guardiana del cerro te invita a reflexionar. " + preguntaActiva.dato;
 btnContinuar.textContent = "INTENTAR DE NUEVO";
 btnContinuar.onclick = () => {
 pantResultado.style.display = "none";
@@ -735,104 +700,64 @@ juegoActivo = true;
 }
 pantResultado.style.display = "flex";
 }
-function dibujarSirenaFondo(cx, cy) {
+function dibujarSiluetaCerroVieja(cx, cy) {
 ctx.save();
-let flotar = Math.sin(t * 0.04) * 10;
-ctx.translate(cx, cy + flotar);
-let aura = ctx.createRadialGradient(0, 0, 8, 0, 0, 95);
-aura.addColorStop(0, "rgba(92, 225, 230, 0.25)");
-aura.addColorStop(1, "rgba(92, 225, 230, 0)");
-ctx.fillStyle = aura;
+// Silueta majestuosa del Cerro de la Vieja en el horizonte
+let gradCerro = ctx.createLinearGradient(0, cy - 110, 0, cy + 160);
+gradCerro.addColorStop(0, "#3d1c0c");
+gradCerro.addColorStop(1, "#140703");
+ctx.fillStyle = gradCerro;
 ctx.beginPath();
-ctx.arc(0, 0, 95, 0, Math.PI * 2);
-ctx.fill();
-ctx.fillStyle = "rgba(18, 48, 64, 0.9)";
-ctx.strokeStyle = "rgba(92, 225, 230, 0.55)";
-ctx.lineWidth = 2;
-ctx.beginPath();
-ctx.arc(0, -32, 11, 0, Math.PI * 2);
-ctx.fill();
-ctx.stroke();
-ctx.beginPath();
-ctx.moveTo(-7, -20);
-ctx.quadraticCurveTo(-12, 6, 8, 28);
-ctx.quadraticCurveTo(22, 42, 34, 34 + Math.sin(t * 0.1) * 6);
-ctx.lineTo(44, 44 + Math.sin(t * 0.1) * 6);
-ctx.lineTo(30, 46 + Math.sin(t * 0.1) * 6);
-ctx.lineTo(38, 56 + Math.sin(t * 0.1) * 6);
-ctx.quadraticCurveTo(18, 52, -3, 30);
-ctx.quadraticCurveTo(-15, 8, 7, -20);
+ctx.moveTo(150, cy + 160);
+ctx.lineTo(360, cy - 20);
+// Perfil de cabeza con reboso/cabello recogido mirando hacia el mar
+ctx.quadraticCurveTo(440, cy - 95, 510, cy - 105);
+ctx.quadraticCurveTo(565, cy - 110, 580, cy - 75);
+ctx.quadraticCurveTo(595, cy - 55, 575, cy - 40);
+ctx.quadraticCurveTo(630, cy - 15, 720, cy + 45);
+ctx.lineTo(950, cy + 160);
 ctx.closePath();
 ctx.fill();
+// Halo lunar detras de la cumbre
+ctx.strokeStyle = "rgba(230, 184, 115, 0.25)";
+ctx.lineWidth = 2;
 ctx.stroke();
 ctx.restore();
 }
 function dibujarTemplo() {
 t++;
 ctx.clearRect(0, 0, cvs.width, cvs.height);
-// 1. Fondo submarino panoramico 3D
-let bg = ctx.createRadialGradient(550, 80, 40, 550, 240, 680);
-bg.addColorStop(0, "#164659");
-bg.addColorStop(0.55, "#0b2430");
-bg.addColorStop(1, "#040d14");
+// 1. Cielo crepuscular sobre la Costa de Oaxaca
+let bg = ctx.createRadialGradient(550, 70, 40, 550, 240, 700);
+bg.addColorStop(0, "#3b1b0c");
+bg.addColorStop(0.55, "#1f0d05");
+bg.addColorStop(1, "#0d0401");
 ctx.fillStyle = bg;
 ctx.fillRect(0, 0, cvs.width, cvs.height);
-// 2. Rayos de luna atravesando el mar
+// 2. Luna Llena sobre el horizonte
 ctx.save();
-for (let i = 0; i < 6; i++) {
-let rx = 160 + i * 165 + Math.sin(t * 0.015 + i) * 18;
-let gradRayo = ctx.createLinearGradient(rx, 0, rx + 50, cvs.height);
-gradRayo.addColorStop(0, "rgba(230, 184, 115, 0.11)");
-gradRayo.addColorStop(1, "rgba(92, 225, 230, 0)");
-ctx.fillStyle = gradRayo;
+ctx.shadowBlur = 45;
+ctx.shadowColor = "#ffd166";
+ctx.fillStyle = "#fff1d0";
 ctx.beginPath();
-ctx.moveTo(rx - 25, 0);
-ctx.lineTo(rx + 30, 0);
-ctx.lineTo(rx + 120, cvs.height);
-ctx.lineTo(rx - 15, cvs.height);
+ctx.arc(550, 105, 42, 0, Math.PI * 2);
 ctx.fill();
-}
 ctx.restore();
-// 3. Peces silueta nadando al fondo
-pecesFondo.forEach(pf => {
-pf.x += pf.vx;
-if (pf.vx > 0 && pf.x > cvs.width + 30) pf.x = -30;
-if (pf.vx < 0 && pf.x < -30) pf.x = cvs.width + 30;
-ctx.fillStyle = "rgba(92, 225, 230, 0.14)";
+// 3. Silueta del Cerro de la Vieja
+dibujarSiluetaCerroVieja(550, 260);
+// 4. Bancos de neblina marina flotando
+neblinas.forEach(n => {
+n.x += n.v;
+if (n.x > cvs.width + 120) n.x = -120;
+let gradN = ctx.createRadialGradient(n.x, n.y, 10, n.x, n.y, n.r);
+gradN.addColorStop(0, "rgba(230, 184, 115, 0.09)");
+gradN.addColorStop(1, "rgba(0, 0, 0, 0)");
+ctx.fillStyle = gradN;
 ctx.beginPath();
-ctx.ellipse(pf.x, pf.y, pf.tam, pf.tam * 0.45, 0, 0, Math.PI * 2);
+ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
 ctx.fill();
 });
-// 4. Columnas del Templo Sumergido (sin corchetes para evitar errores de copiado)
-const columnasX = new Array(115, 385, 715, 985);
-columnasX.forEach(cx => {
-let gradCol = ctx.createLinearGradient(cx - 26, 0, cx + 26, 0);
-gradCol.addColorStop(0, "rgba(10, 25, 34, 0.85)");
-gradCol.addColorStop(0.5, "rgba(26, 56, 71, 0.65)");
-gradCol.addColorStop(1, "rgba(8, 18, 26, 0.9)");
-ctx.fillStyle = gradCol;
-ctx.fillRect(cx - 26, 20, 52, 405);
-ctx.strokeStyle = "rgba(184, 122, 61, 0.25)";
-ctx.lineWidth = 1.5;
-ctx.strokeRect(cx - 32, 20, 64, 18);
-ctx.strokeRect(cx - 32, 405, 64, 18);
-});
-// 5. Sirena de Zicatela
-dibujarSirenaFondo(550, 165);
-// 6. Burbujas
-burbujas.forEach(b => {
-b.y -= b.v;
-b.x += Math.sin(t * 0.03 + b.y * 0.04) * 0.35;
-if (b.y < 0) {
-b.y = cvs.height;
-b.x = Math.random() * cvs.width;
-}
-ctx.beginPath();
-ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-ctx.strokeStyle = "rgba(144, 224, 239, 0.28)";
-ctx.stroke();
-});
-// 7. Suelo de arena y arrecife
+// 5. Suelo ceremonial en primer plano
 let gradSuelo = ctx.createLinearGradient(0, 420, 0, cvs.height);
 gradSuelo.addColorStop(0, "#241107");
 gradSuelo.addColorStop(1, "#110602");
@@ -841,25 +766,25 @@ ctx.fillRect(0, 420, cvs.width, 50);
 ctx.strokeStyle = "#9c6631";
 ctx.lineWidth = 1.5;
 ctx.beginPath(); ctx.moveTo(0, 420); ctx.lineTo(cvs.width, 420); ctx.stroke();
-// 8. Escudo de Coral Movil
+// 6. Barrera de Piedra Movil
 if (juegoActivo) {
-escudoCoral.x += escudoCoral.dir * 2.5;
-if (escudoCoral.x > 730 || escudoCoral.x < 370) escudoCoral.dir *= -1;
+escudoPiedra.x += escudoPiedra.dir * 2.5;
+if (escudoPiedra.x > 730 || escudoPiedra.x < 370) escudoPiedra.dir *= -1;
 }
 ctx.save();
-ctx.shadowBlur = 16;
-ctx.shadowColor = "#ff8fa3";
+ctx.shadowBlur = 14;
+ctx.shadowColor = "#e6b873";
 ctx.fillStyle = "#4a230d";
 ctx.strokeStyle = "#e6b873";
 ctx.lineWidth = 2;
-ctx.fillRect(escudoCoral.x - escudoCoral.w / 2, escudoCoral.y - escudoCoral.h / 2, escudoCoral.w, escudoCoral.h);
-ctx.strokeRect(escudoCoral.x - escudoCoral.w / 2, escudoCoral.y - escudoCoral.h / 2, escudoCoral.w, escudoCoral.h);
+ctx.fillRect(escudoPiedra.x - escudoPiedra.w / 2, escudoPiedra.y - escudoPiedra.h / 2, escudoPiedra.w, escudoPiedra.h);
+ctx.strokeRect(escudoPiedra.x - escudoPiedra.w / 2, escudoPiedra.y - escudoPiedra.h / 2, escudoPiedra.w, escudoPiedra.h);
 ctx.restore();
-// 9. Totems Sagrados
+// 7. Totems Sagrados
 totems.forEach(tot => {
 tot.y = tot.baseY + Math.sin(t * 0.05 + tot.fase) * 8;
 ctx.save();
-ctx.shadowBlur = 26;
+ctx.shadowBlur = 24;
 ctx.shadowColor = tot.color;
 let gradTot = ctx.createRadialGradient(tot.x - 10, tot.y - 10, 5, tot.x, tot.y, tot.r);
 gradTot.addColorStop(0, "#381b0b");
@@ -887,19 +812,19 @@ ctx.fillStyle = "#ffffff";
 ctx.textAlign = "center";
 ctx.fillText(tot.txt, tot.x, tot.y + 65);
 });
-// 10. Linea guia de apuntado
+// 8. Linea guia de apuntado
 if (juegoActivo && proyectil === null) {
 ctx.save();
 ctx.strokeStyle = "rgba(230, 184, 115, 0.5)";
 ctx.lineWidth = 2;
-ctx.setLineDash([7, 9]);
+ctx.setLineDash(new Array(7, 9));
 ctx.beginPath();
 ctx.moveTo(canon.x, canon.y);
 ctx.lineTo(canon.x + Math.cos(canon.angulo) * 320, canon.y + Math.sin(canon.angulo) * 320);
 ctx.stroke();
 ctx.restore();
 }
-// 11. Canon Solar
+// 9. Faro de Copal / Canon
 ctx.save();
 ctx.translate(canon.x, canon.y);
 ctx.rotate(canon.angulo + Math.PI / 2);
@@ -923,7 +848,7 @@ ctx.beginPath();
 ctx.arc(canon.x, canon.y + 8, 30, Math.PI, 0, false);
 ctx.fill();
 ctx.stroke();
-// 12. Esfera de Luz disparada
+// 10. Esfera de Luz disparada
 if (proyectil !== null) {
 proyectil.estela.push({ x: proyectil.x, y: proyectil.y });
 if (proyectil.estela.length > 14) proyectil.estela.shift();
@@ -935,14 +860,14 @@ tocarSonido('rebote');
 crearExplosion(proyectil.x, proyectil.y, "#e6b873");
 }
 if (
-proyectil.x >= escudoCoral.x - escudoCoral.w / 2 - proyectil.r &&
-proyectil.x <= escudoCoral.x + escudoCoral.w / 2 + proyectil.r &&
-proyectil.y >= escudoCoral.y - escudoCoral.h / 2 - proyectil.r &&
-proyectil.y <= escudoCoral.y + escudoCoral.h / 2 + proyectil.r
+proyectil.x >= escudoPiedra.x - escudoPiedra.w / 2 - proyectil.r &&
+proyectil.x <= escudoPiedra.x + escudoPiedra.w / 2 + proyectil.r &&
+proyectil.y >= escudoPiedra.y - escudoPiedra.h / 2 - proyectil.r &&
+proyectil.y <= escudoPiedra.y + escudoPiedra.h / 2 + proyectil.r
 ) {
 proyectil.vy *= -1;
 tocarSonido('rebote');
-crearExplosion(proyectil.x, proyectil.y, "#ff8fa3");
+crearExplosion(proyectil.x, proyectil.y, "#ffd166");
 }
 if (proyectil.y < -15 || proyectil.y > cvs.height + 15) {
 proyectil = null;
@@ -973,7 +898,7 @@ break;
 }
 }
 }
-// 13. Explosiones
+// 11. Explosiones
 for (let i = explosiones.length - 1; i >= 0; i--) {
 let ex = explosiones[i];
 ex.x += ex.vx;
@@ -1040,9 +965,6 @@ location.href = '../plataforma.php?tab=juegos';
 prepararRonda();
 dibujarTemplo();
 animarFondo();
-
-
-
 </script>
 </body>
 </html>
