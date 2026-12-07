@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Oaxaca Mágico - Una Historia Ancestral</title>
     <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="css/binu.css">
-    
     <style>
         body {
             font-family: 'Quicksand', sans-serif;
@@ -187,6 +185,6 @@
             }
         }
     </script>
-    <script src="js/binu.js"></script>   
+   <script src="js/binu.js"></script>
 </body>
 </html>

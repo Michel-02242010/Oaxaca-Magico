@@ -10,7 +10,6 @@ $nombre_alumno = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] 
     <title>Mito o Leyenda - Plataforma Oaxaca</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.0.2/jquery.min.js"></script>
     <link rel="stylesheet" href="css/style2.css">
-    <link rel="stylesheet" href="css/binu.css">
 </head>
 <body>
     <div class="interfaz-principal efecto-flotante">

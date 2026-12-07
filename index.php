@@ -56,7 +56,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8"><title>Ocho Susurros</title>
     <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="css/binu.css">
     <style>
         
         @font-face {
@@ -332,6 +331,6 @@ function togglePassword() {
         });
 
     </script>
-    <script src="js/binu.js"></script>
+   <script src="js/binu.js"></script>
 </body>
 </html>
