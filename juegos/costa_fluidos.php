@@ -248,7 +248,6 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
             margin: 6px 0 16px 0;
         }
 
-        /* DEMO VISUAL DEL MANANTIAL DEL CERRO */
         .visor-cerro {
             width: 100%;
             height: 125px;
@@ -328,8 +327,7 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
 
         .ficha-visual {
             background: rgba(18, 8, 3, 0.9);
-
-border: 1px solid #8c5828;
+            border: 1px solid #8c5828;
 border-radius: 12px;
 padding: 14px 12px;
 display: flex;
@@ -546,7 +544,7 @@ ops: ["El rostro y perfil de una anciana guardiana mirando hacia el mar", "Un ba
 dato: "Guardian del Horizonte: Segun la narrativa oral de la Costa recopilada por el INALI, la anciana petrificada vigila las cosechas y las lluvias de la region."
 },
 {
-q: "Que fenomeno natural brota de las entrañas del Cerro de la Vieja para dar vida a los pueblos costenos?",
+q: "Que fenomeno natural brota de las entranas del Cerro de la Vieja para dar vida a los pueblos costenos?",
 ops: ["Manantiales y ojos de agua cristalina que nunca se secan", "Geiseres de lava hirviendo todo el ano"],
 dato: "Agua Sagrada: En la cosmovision costena, los cerros son contenedores de agua y vida; la anciana comparte su caudal con quienes respetan el monte."
 },
@@ -574,11 +572,10 @@ dato: "Tradicion Viva: Agradecer por el agua mantiene viva la armonia comunitari
 let indicesPreguntas = [];
 let retoActual = {};
 let etapaActual = 1;
-let caudalLlenado = 0; // Llega a 100%
+let caudalLlenado = 0;
 let puntos = 0;
 let juegoCorriendo = false;
 let t = 0;
-// Geometria del nivel
 let manantialX = 240;
 let jicaraX = 880;
 const jicaraY = 415;
@@ -589,7 +586,6 @@ let dibujando = false;
 let ultimoPunto = null;
 let particulas = [];
 let flotantes = [];
-// Cooldowns poderes
 let cdLluvia = 0;
 let cdIman = 0;
 let lluviaTimer = 0;
@@ -621,7 +617,6 @@ color
 function agregarFlotante(x, y, texto, color = "#7dd3fc") {
 flotantes.push({ x, y, texto, color, vida: 1 });
 }
-// Dibujar cauces de barro y oro con el cursor
 function agregarTrazo(clientX, clientY) {
 if (!juegoCorriendo) return;
 const rect = cvs.getBoundingClientRect();
@@ -645,7 +640,6 @@ cvs.addEventListener("mousemove", e => { if (dibujando) agregarTrazo(e.clientX, 
 cvs.addEventListener("touchstart", e => { e.preventDefault(); dibujando = true; ultimoPunto = null; agregarTrazo(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
 cvs.addEventListener("touchmove", e => { e.preventDefault(); if (dibujando) agregarTrazo(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
 window.addEventListener("touchend", () => { dibujando = false; ultimoPunto = null; });
-// Poderes del Manantial
 function activarLluvia() {
 if (!juegoCorriendo || cdLluvia > 0) return;
 cdLluvia = 300;
@@ -680,12 +674,10 @@ rocasSequia = [];
 caudalLlenado = 0;
 lluviaTimer = 0;
 imanTimer = 0;
-// Posiciones variadas por nivel
 if (num === 1) { manantialX = 240; jicaraX = 880; }
 else if (num === 2) { manantialX = 880; jicaraX = 240; }
 else if (num === 3) { manantialX = 200; jicaraX = 920; }
 else { manantialX = 570; jicaraX = 940; }
-// Rocas de sequia ardiente en el camino
 const numRocas = 1 + num;
 for (let i = 0; i < numRocas; i++) {
 rocasSequia.push({
@@ -758,7 +750,6 @@ pantResultado.style.display = "flex";
 }
 btnOpc0.onclick = () => evaluarOraculo(btnOpc0.dataset.ok === "1");
 btnOpc1.onclick = () => evaluarOraculo(btnOpc1.dataset.ok === "1");
-// Fisicas de colision gota vs segmento de cauce
 function colisionarSegmento(g, seg) {
 let dx = seg.x2 - seg.x1;
 let dy = seg.y2 - seg.y1;
@@ -774,13 +765,11 @@ let nx = (g.x - nearX) / (dist || 1);
 let ny = (g.y - nearY) / (dist || 1);
 g.x = nearX + nx * (g.r + 4.5);
 g.y = nearY + ny * (g.r + 4.5);
-// Deslizar suavemente a lo largo de la pendiente del cauce
 let dot = g.vx * nx + g.vy * ny;
 g.vx = (g.vx - 1.35 * dot * nx) * 0.92;
 g.vy = (g.vy - 1.35 * dot * ny) * 0.92;
 }
 }
-// BUCLE PRINCIPAL
 function loop() {
 requestAnimationFrame(loop);
 t++;
@@ -791,7 +780,6 @@ if (imanTimer > 0) imanTimer--;
 btnLluvia.disabled = !juegoCorriendo || cdLluvia > 0;
 btnIman.disabled = !juegoCorriendo || cdIman > 0;
 if (juegoCorriendo) {
-// Generar gotas desde el ojo de agua del Cerro de la Vieja
 let freq = lluviaTimer > 0 ? 3 : 7;
 if (t % freq === 0 && gotas.length < 75) {
 gotas.push({
@@ -802,10 +790,9 @@ vy: 1.5,
 r: 6
 });
 }
-// Actualizar gotas
 for (let i = gotas.length - 1; i >= 0; i--) {
 let g = gotas[i];
-g.vy += 0.16; // Gravedad
+g.vy += 0.16;
 g.vx *= 0.99;
 if (imanTimer > 0) {
 g.vx += (jicaraX - g.x) * 0.004;
@@ -813,11 +800,9 @@ g.vy += (jicaraY - g.y) * 0.004;
 }
 g.x += g.vx;
 g.y += g.vy;
-// Rebote con los cauces dibujados por el jugador
 for (let s = 0; s < segmentosCauce.length; s++) {
 colisionarSegmento(g, segmentosCauce[s]);
 }
-// Verificar evaporacion en rocas de sequia
 let evaporada = false;
 for (let rk of rocasSequia) {
 if (Math.hypot(g.x - rk.x, g.y - rk.y) < rk.r + g.r) {
@@ -828,7 +813,6 @@ break;
 }
 }
 if (evaporada) continue;
-// Verificar llegada a la Jicara Sagrada
 if (Math.abs(g.x - jicaraX) < 46 && Math.abs(g.y - jicaraY) < 20) {
 caudalLlenado = Math.min(100, caudalLlenado + 2.8);
 puntos += 2;
@@ -847,16 +831,13 @@ gotas.splice(i, 1);
 }
 }
 }
-// --- RENDERIZADO DEL ESCENARIO ---
 ctx.clearRect(0, 0, cvs.width, cvs.height);
-// 1. Cielo costeno al atardecer
 let cielo = ctx.createLinearGradient(0, 0, 0, cvs.height);
 cielo.addColorStop(0, "#0b1926");
 cielo.addColorStop(0.65, "#152c3d");
 cielo.addColorStop(1, "#1c0e06");
 ctx.fillStyle = cielo;
 ctx.fillRect(0, 0, cvs.width, cvs.height);
-// Silueta mistica del Cerro de la Vieja en la parte superior
 ctx.save();
 ctx.fillStyle = "#162419";
 ctx.strokeStyle = "#9c6631";
@@ -868,7 +849,6 @@ ctx.quadraticCurveTo(manantialX + 45, 30, manantialX + 110, 95);
 ctx.closePath();
 ctx.fill();
 ctx.stroke();
-// Ojo de agua brillante en el cerro
 ctx.shadowBlur = 18;
 ctx.shadowColor = "#38bdf8";
 ctx.fillStyle = "#7dd3fc";
@@ -880,7 +860,6 @@ ctx.font = "bold 10px 'Cinzel', serif";
 ctx.textAlign = "center";
 ctx.fillText("CERRO DE LA VIEJA", manantialX, 18);
 ctx.restore();
-// 2. Rocas de Sequia Ardiente
 rocasSequia.forEach(rk => {
 ctx.save();
 ctx.shadowBlur = 16;
@@ -898,7 +877,6 @@ ctx.textAlign = "center";
 ctx.fillText("SEQUIA", rk.x, rk.y + 3);
 ctx.restore();
 });
-// 3. Cauces dibujados por el jugador
 if (segmentosCauce.length > 0) {
 ctx.save();
 ctx.shadowBlur = 12;
@@ -914,7 +892,6 @@ ctx.stroke();
 });
 ctx.restore();
 }
-// 4. Gotas de Masa de Agua Mistica
 gotas.forEach(g => {
 ctx.save();
 ctx.shadowBlur = 12;
@@ -929,7 +906,6 @@ ctx.arc(g.x - 2, g.y - 2, 2, 0, Math.PI * 2);
 ctx.fill();
 ctx.restore();
 });
-// 5. Jicara Sagrada Receptora en la base
 ctx.save();
 ctx.shadowBlur = 18;
 ctx.shadowColor = "#ffd166";
@@ -941,7 +917,6 @@ ctx.arc(jicaraX, jicaraY, 46, 0, Math.PI);
 ctx.closePath();
 ctx.fill();
 ctx.stroke();
-// Nivel de agua dentro de la jicara
 if (caudalLlenado > 0) {
 ctx.fillStyle = "rgba(56, 189, 248, 0.75)";
 ctx.beginPath();
@@ -953,7 +928,6 @@ ctx.font = "bold 11px 'Cinzel', serif";
 ctx.textAlign = "center";
 ctx.fillText("JICARA DEL ALTAR (" + Math.floor(caudalLlenado) + "%)", jicaraX, jicaraY + 34);
 ctx.restore();
-// 6. Particulas y flotantes
 for (let i = particulas.length - 1; i >= 0; i--) {
 let pt = particulas[i];
 pt.x += pt.vx;
@@ -980,7 +954,6 @@ ctx.fillText(fl.texto, fl.x, fl.y);
 }
 ctx.globalAlpha = 1;
 }
-// Chispas de fondo
 const pCtx = pFondo.getContext("2d");
 function ajustarFondo() {
 pFondo.width = window.innerWidth;
