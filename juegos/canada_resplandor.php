@@ -237,7 +237,7 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
             <div class="hud-caja">
                 <span>Energía: <span id="hud-vidas">❤️❤️❤️</span></span>
             </div>
-            <a href="plataforma.php" class="btn-salir">🚪 Salir a Juegos</a>
+            <a href="../tarjetas_juegos/sierra_sur.php" class="btn-salir">🔙 Volver a juegos</a>
         </div>
     </div>
 

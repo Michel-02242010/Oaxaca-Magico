@@ -420,14 +420,16 @@ const btnReintentar = crearEl("button", "btn-juego btn-pulso", "REINTENTAR", pan
 btnReintentar.style.marginRight = "12px";
 btnReintentar.onclick = reiniciarMision;
 const btnPlat = crearEl("button", "btn-juego", "IR AL MAPA", pantFinal);
-btnPlat.onclick = () => { window.location.href = "../plataforma.php?tab=juegos"; };
+btnPlat.textContent = "VOLVER A JUEGOS";
+btnPlat.onclick = () => { window.location.href = "../tarjetas_juegos/sierra_sur.php"; };
 // 3. FOOTER
 const footer = crearEl("div", "footer-dash", null, document.body);
 const tipFoot = crearEl("span", "", "Presiona ESPACIO, FLECHA ARRIBA o haz clic sobre el bosque para saltar.", footer);
 tipFoot.style.fontSize = "12px";
 tipFoot.style.color = "#d6c3b0";
 const btnSalirMapa = crearEl("button", "btn-juego", "SALIR AL MAPA", footer);
-btnSalirMapa.onclick = () => { window.location.href = "../plataforma.php?tab=juegos"; };
+btnSalirMapa.textContent = "VOLVER A JUEGOS";
+btnSalirMapa.onclick = () => { window.location.href = "../tarjetas_juegos/sierra_sur.php"; };
 // SONIDOS SINTETIZADOS
 function tocarSonido(tipo) {
 try {

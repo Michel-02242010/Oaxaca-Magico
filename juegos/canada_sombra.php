@@ -533,7 +533,8 @@ document.getElementById("btn-noti-cerrar").onclick = cerrarNoti;
 document.getElementById("btn-v").onclick = () => evaluar(true);
 document.getElementById("btn-f").onclick = () => evaluar(false);
 document.getElementById("btn-cambiar").onclick = nuevaPregunta;
-document.getElementById("btn-mapa").onclick = () => { location.href = '../plataforma.php?tab=juegos'; };
+document.getElementById("btn-mapa").textContent = "VOLVER A JUEGOS";
+document.getElementById("btn-mapa").onclick = () => { location.href = '../tarjetas_juegos/canada.php'; };
 function dibujarEscena() {
 t++;
 luzX += (luzObjetivoX - luzX) * 0.08;

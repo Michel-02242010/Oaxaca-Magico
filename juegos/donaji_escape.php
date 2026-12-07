@@ -905,8 +905,9 @@ btnCambiar.onclick = () => {
 tocarSonido('clic');
 if (juegoActivo) prepararOleada();
 };
+btnMapa.textContent = "VOLVER A JUEGOS";
 btnMapa.onclick = () => {
-location.href = '../plataforma.php?tab=juegos';
+location.href = '../tarjetas_juegos/valles_centrales.php';
 };
 prepararOleada();
 dibujarEscenario();

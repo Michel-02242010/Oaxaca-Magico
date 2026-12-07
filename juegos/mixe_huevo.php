@@ -998,12 +998,12 @@ hvx = 0;
 targetAngulo = 0;
 }
 };
+btnMapa.textContent = "VOLVER A JUEGOS";
 btnMapa.onclick = () => {
-location.href = '../plataforma.php?tab=juegos';
+location.href = '../tarjetas_juegos/sierra_norte.php';
 };
 loopJuego();
 animarFondo();
-
 </script>
 </body>
 </html>

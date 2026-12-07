@@ -991,8 +991,9 @@ tocarSonido('gota');
 juegoCorriendo = false;
 pantInicio.style.display = "flex";
 };
+btnMapa.textContent = "VOLVER A JUEGOS";
 btnMapa.onclick = () => {
-location.href = '../plataforma.php?tab=juegos';
+location.href = '../tarjetas_juegos/costa.php';
 };
 loop();
 animarFondo();

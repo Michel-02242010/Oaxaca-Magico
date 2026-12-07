@@ -660,8 +660,9 @@ tocarSonido('flip');
 pantGanador.style.display = 'none';
 crearTablero();
 };
-btnSalir.onclick = () => { location.href = '../plataforma.php?tab=juegos'; };
-btnVolver.onclick = () => { location.href = '../plataforma.php?tab=juegos'; };
+btnSalir.textContent = "VOLVER A JUEGOS";
+btnSalir.onclick = () => { location.href = '../tarjetas_juegos/istmo.php'; };
+btnVolver.onclick = () => { location.href = '../tarjetas_juegos/istmo.php'; };
 const pCtx = pFondo.getContext('2d');
 function ajustarFondo() {
 pFondo.width = window.innerWidth;

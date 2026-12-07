@@ -236,7 +236,8 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
     <canvas id="canvasVelada" width="800" height="420"></canvas>
         <div class="barra-inferior">
         <button class="btn-ancestral" onclick="reiniciarJuego()">REINICIAR RETO</button>
-        <button class="btn-ancestral" onclick="window.location.href='../plataforma.php'">VOLVER AL MAPA</button>
+        <button class="btn-ancestral" onclick="window.location.href='../tarjetas_juegos/canada.php'">VOLVER A JUEGOS</button>
+
     </div>
 </div>
 <script>

@@ -959,9 +959,11 @@ btnCambiar.onclick = () => {
 tocarSonido('rebote');
 if (juegoActivo) prepararRonda();
 };
+btnMapa.textContent = "VOLVER A JUEGOS";
 btnMapa.onclick = () => {
-location.href = '../plataforma.php?tab=juegos';
+location.href = '../tarjetas_juegos/costa.php';
 };
+
 prepararRonda();
 dibujarTemplo();
 animarFondo();

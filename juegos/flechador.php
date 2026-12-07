@@ -1064,8 +1064,9 @@ btnNuevoViento.onclick = () => {
 tocarSonido('flecha');
 actualizarViento();
 };
+btnMapa.textContent = "VOLVER A JUEGOS";
 btnMapa.onclick = () => {
-location.href = '../plataforma.php?tab=juegos';
+location.href = '../tarjetas_juegos/mixteca.php';
 };
 actualizarViento();
 dibujarEscenario();

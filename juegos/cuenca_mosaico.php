@@ -767,8 +767,9 @@ btnReiniciar.onclick = () => {
 tocarSonido('clic');
 inicializarEspejo();
 };
+btnMapa.textContent = "VOLVER A JUEGOS";
 btnMapa.onclick = () => {
-location.href = '../plataforma.php?tab=juegos';
+location.href = '../tarjetas_juegos/papaloapan.php';
 };
 inicializarEspejo();
 dibujarEspejo();

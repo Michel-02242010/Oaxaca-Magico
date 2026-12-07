@@ -465,8 +465,8 @@ const footer = crearEl("div", "footer-donaji", null, document.body);
 const spanTip = crearEl("span", "", "Responde cada enigma para liberar fragmentos y arrastralos a su casilla en el tablero.", footer);
 spanTip.style.fontSize = "12.5px";
 spanTip.style.color = "#d6c3b0";
-const btnSalir = crearEl("button", "btn-region", "SALIR AL MAPA", footer);
-btnSalir.onclick = () => { window.location.href = "../plataforma.php?tab=juegos"; };
+const btnSalir = crearEl("button", "btn-region", "VOLVER A JUEGOS", footer);
+btnSalir.onclick = () => { window.location.href = "../tarjetas_juegos/valles_centrales.php"; };
 // Modal Victoria
 const modalWin = crearEl("div", "modal-oculto", null, document.body);
 modalWin.id = "pantalla-ganador";
@@ -479,7 +479,7 @@ crearEl("h2", "", "EL LIRIO HA FLORECIDO", cardWin);
 crearEl("p", "", "Excelente trabajo, " + alumnoActual + ". Has respondido los enigmas zapotecos y restaurado por completo el retrato sagrado de la Princesa Donaji.", cardWin);
 const btnsWin = crearEl("div", "botones-victoria", null, cardWin);
 const btnVolver = crearEl("button", "btn-region", "VOLVER A LOS JUEGOS", btnsWin);
-btnVolver.onclick = () => { window.location.href = "../plataforma.php?tab=juegos"; };
+btnVolver.onclick = () => { window.location.href = "../tarjetas_juegos/valles_centrales.php"; };
 const btnReiniciar = crearEl("button", "btn-region", "ARMAR DE NUEVO", btnsWin);
 btnReiniciar.onclick = () => { window.location.reload(); };
 // Sonidos suaves

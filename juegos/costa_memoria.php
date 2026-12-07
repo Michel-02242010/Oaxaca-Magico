@@ -688,9 +688,11 @@ btnReiniciar.onclick = () => {
 tocarSonido('flip');
 construirTablero();
 };
+btnMapa.textContent = "VOLVER A JUEGOS";
 btnMapa.onclick = () => {
-location.href = '../plataforma.php?tab=juegos';
+location.href = '../tarjetas_juegos/costa.php';
 };
+
 construirTablero();
 animarFondo();
 

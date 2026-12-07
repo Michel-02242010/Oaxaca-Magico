@@ -1124,8 +1124,9 @@ posicionarNuevoAltar();
 ondasLlanto = [];
 juegoActivo = true;
 };
+btnMapa.textContent = "VOLVER A JUEGOS";
 btnMapa.onclick = () => {
-location.href = '../plataforma.php?tab=juegos';
+location.href = '../tarjetas_juegos/istmo.php';
 };
 dibujarEscenaIstmo();
 animarFondo();
