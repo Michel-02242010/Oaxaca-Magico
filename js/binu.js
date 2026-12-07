@@ -8,6 +8,11 @@ function iniciarBinu() {
     const rutaBase = esSubcarpetaMapa ? "../../" : "";
     const rutaImagenBinu = rutaBase + "img_binu/binu.png";
 
+    let vozSeleccionada = null;
+    let pendienteAutoplay = false;
+    let mensajeActual = "";
+    let modoLoginDirecto = false;
+
     function obtenerNombre() {
         return localStorage.getItem("explorador_usuario") || "Explorador";
     }
@@ -29,9 +34,7 @@ function iniciarBinu() {
         return elegida;
     }
 
-    let modoLoginDirecto = false;
-
-        // 1. Estilos CSS (Binu grande a la izquierda)
+    // 1. Estilos CSS (Binu grande a la izquierda + salto)
     const estilos = document.createElement("style");
     estilos.innerHTML = [
         "#binu-contenedor { position: fixed; bottom: 10px; left: 15px; z-index: 2147483647; display: flex; flex-direction: column; align-items: flex-start; font-family: 'Quicksand', 'Segoe UI', sans-serif; pointer-events: none; }",
@@ -46,10 +49,8 @@ function iniciarBinu() {
         "@keyframes flotarBinu { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }",
         "@keyframes saltoBinu { 0%, 100% { transform: translateY(0) rotate(0deg); } 30% { transform: translateY(-25px) rotate(-5deg); } 50% { transform: translateY(-15px) rotate(5deg); } 75% { transform: translateY(0) scaleY(0.9); } }",
         ".binu-saltando { animation: saltoBinu 0.7s ease-in-out !important; }"
-
     ].join("\n");
     document.head.appendChild(estilos);
-
 
     // 2. Crear HTML de Binu
     const contenedor = document.createElement("div");
@@ -64,13 +65,18 @@ function iniciarBinu() {
             '<div id="binu-boca"></div>' +
         '</div>';
 
-}
-
     document.body.appendChild(contenedor);
 
     const textoEl = document.getElementById("binu-texto");
     const btnHablar = document.getElementById("binu-btn-hablar");
-    const personaje = document.getElementById("binu-personaje");s
+    const personaje = document.getElementById("binu-personaje");
+
+    function hacerSaltarBinu() {
+        personaje.classList.remove("binu-saltando");
+        void personaje.offsetWidth; // Reinicia la animación si salta seguido
+        personaje.classList.add("binu-saltando");
+        setTimeout(() => personaje.classList.remove("binu-saltando"), 700);
+    }
 
     // 3. Configurar únicamente la voz tierna natural del navegador
     function cargarMejorVoz() {
@@ -103,6 +109,7 @@ function iniciarBinu() {
     }
 
     function hablarTexto(texto) {
+        hacerSaltarBinu();
         if (!("speechSynthesis" in window)) return;
         detenerVoz();
 
@@ -204,105 +211,99 @@ function iniciarBinu() {
     }
     // PANTALLA 3: mito_leyenda.php (El Códice / Libro)
     else if (rutaActual.includes("mito_leyenda.php")) {
-        binuDice(nombre + "," + " este es el códice antiguo. Haz clic en Explorar Mito o Explorar Leyenda para escuchar su narración.");
-
-        const audioMito = document.getElementById("audio-mito");
-        const audioLeyenda = document.getElementById("audio-leyenda");
-        [audioMito, audioLeyenda].forEach(audio => {
-            if (audio) audio.addEventListener("play", detenerVoz);
-        });
-    }
-       // PANTALLA 4: parte2.php (Cuadro comparativo)
-    else if (rutaActual.includes("parte2.php")) {
-        binuDice("¡Excelente avance, " + nombre + "! Aquí puedes comparar en qué se parecen y diferencian el mito y la leyenda.");
-    }
-    // PANTALLA 5: Mapa Interactivo (Distingue la PRIMERA vez vs cuando SALE de una región)
-    else if (rutaActual.includes("oaxacamagico") || rutaActual.includes("plataforma.php")) {
-        const yaVisitoMapa = sessionStorage.getItem("mapa_ya_visitado") === "si";
-        const regionAnterior = sessionStorage.getItem("ultima_region_visitada");
-
-        if (regionAnterior) {
-            const fraseSalidaRegion = elegirFraseSinRepetir([
-                "¡Qué gran recorrido por " + regionAnterior +  nombre + "! Continúa explorando la región que desees.",
-                "¡Excelente, " + nombre + "! Ya conoces los relatos de " + regionAnterior + ". Elige otra región del mapa para seguir.",
-                "¡Muy bien, " + nombre + "! Después de visitar " + regionAnterior + ", ¿qué otra región te gustaría descubrir ahora?",
-                "¡Seguimos la aventura " + nombre + "! Continúa explorando cualquiera de las otras regiones de Oaxaca."
-            ]);
-            binuDice(fraseSalidaRegion);
-            sessionStorage.removeItem("ultima_region_visitada");
-            sessionStorage.setItem("mapa_ya_visitado", "si");
-        } else if (yaVisitoMapa) {
-            const fraseContinuarMapa = elegirFraseSinRepetir([
-                "Continúa explorando la región que desees, " + nombre + ".",
-                "¡Tú decides el siguiente destino " + nombre + "! Haz clic en otra región del mapa.",
-                "Aún hay más mitos y leyendas por descubrir en Oaxaca " + nombre + ". Elige la región que quieras."
-            ]);
-            binuDice(fraseContinuarMapa);
-        } else {
-            sessionStorage.setItem("mapa_ya_visitado", "si");
-            binuDice("¡Llegamos al mapa de Oaxaca " + nombre + "! Haz clic sobre cualquiera de las ocho regiones para escuchar sus susurros.");
-        }
-
-        document.querySelectorAll(".tab-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                const textoBtn = btn.textContent.toLowerCase();
-                if (textoBtn.includes("mapa")) {
-                    const fraseTabMapa = elegirFraseSinRepetir([
-                        "Continúa explorando la región que desees" + nombre + ".",
-                        "¡Elige una región del mapa " + nombre + ", para descubrir su historia!"
-                    ]);
-                    binuDice(fraseTabMapa);
-                } else if (textoBtn.includes("juegos")) {
-                    binuDice("¡Hora de jugar, " + nombre + "! Demuestra todo lo que aprendiste sobre las regiones de Oaxaca.");
-                } else if (textoBtn.includes("aprender")) {
-                    binuDice("Lee con calma la historia de la Princesa Donají, " + nombre + ".");
-                }
-            });
-        });
-    }
-    // PANTALLA 6: Narración de región (Guarda de qué región salió)
-    else if (rutaActual.includes("leyendas.php") || rutaActual.includes("narracion")) {
-        let nombreRegion = "esta región";
-        if (rutaActual.includes("mixteca")) nombreRegion = "la Mixteca";
-        else if (rutaActual.includes("istmo")) nombreRegion = "el Istmo";
-        else if (rutaActual.includes("valles")) nombreRegion = "los Valles Centrales";
-        else if (rutaActual.includes("costa")) nombreRegion = "la Costa";
-        else if (rutaActual.includes("canada") || rutaActual.includes("cañada")) nombreRegion = "la Cañada";
-        else if (rutaActual.includes("papaloapan")) nombreRegion = "la Cuenca del Papaloapan";
-        else if (rutaActual.includes("norte") || rutaActual.includes("juarez")) nombreRegion = "la Sierra Norte";
-        else if (rutaActual.includes("sur")) nombreRegion = "la Sierra Sur";
-
-        sessionStorage.setItem("ultima_region_visitada", nombreRegion);
-        sessionStorage.setItem("mapa_ya_visitado", "si");
-
-        const fraseEntradaRegion = elegirFraseSinRepetir([
-            "Pon mucha atención al video de " + nombreRegion + nombre + ", y luego abre el pergamino mágico.",
-            "¡Bienvenido a " + nombreRegion  + nombre + "! Observa el video y descubre su relato ancestral."
-        ]);
-        binuDice(fraseEntradaRegion);
-
-        const btnEntrar = document.getElementById("btn-entrar");
-        if (btnEntrar) {
-            btnEntrar.addEventListener("click", () => {
-                binuDice("¡Mira el pergamino de " + nombreRegion +  nombre + "! Lee con calma la historia ancestral.");
-            });
-        }
-    }
-    // PANTALLA 7: Juegos
-    else if (rutaActual.includes("juegos")) {
-        const fraseJuegos = elegirFraseSinRepetir([
-            "¡Hora de jugar, " + nombre + "! Demuestra todo lo que aprendiste sobre las regiones de Oaxaca.",
-            "¡Elige un juego, " + nombre + ", y pon a prueba tu memoria de explorador!"
-        ]);
-        binuDice(fraseJuegos);
-    }
-    // Cualquier otra pantalla
-    else {
-        binuDice("¡Seguimos explorando Oaxaca, " + nombre + "!");
-    }
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", iniciarBinu);
+binuDice(nombre + ", este es el códice antiguo. Haz clic en Explorar Mito o Explorar Leyenda para escuchar su narración.");
+const audioMito = document.getElementById("audio-mito");
+const audioLeyenda = document.getElementById("audio-leyenda");
+[audioMito, audioLeyenda].forEach(audio => {
+if (audio) audio.addEventListener("play", detenerVoz);
+});
+}
+// PANTALLA 4: parte2.php (Cuadro comparativo)
+else if (rutaActual.includes("parte2.php")) {
+binuDice("¡Excelente avance, " + nombre + "! Aquí puedes comparar en qué se parecen y diferencian el mito y la leyenda.");
+}
+// PANTALLA 5: Mapa Interactivo (Distingue la PRIMERA vez vs cuando SALE de una región)
+else if (rutaActual.includes("oaxacamagico") || rutaActual.includes("plataforma.php")) {
+const yaVisitoMapa = sessionStorage.getItem("mapa_ya_visitado") === "si";
+const regionAnterior = sessionStorage.getItem("ultima_region_visitada");
+if (regionAnterior) {
+const fraseSalidaRegion = elegirFraseSinRepetir([
+"¡Qué gran recorrido por " + regionAnterior + ", " + nombre + "! Continúa explorando la región que desees.",
+"¡Excelente, " + nombre + "! Ya conoces los relatos de " + regionAnterior + ". Elige otra región del mapa para seguir.",
+"¡Muy bien, " + nombre + "! Después de visitar " + regionAnterior + ", ¿qué otra región te gustaría descubrir ahora?",
+"¡Seguimos la aventura " + nombre + "! Continúa explorando cualquiera de las otras regiones de Oaxaca."
+]);
+binuDice(fraseSalidaRegion);
+sessionStorage.removeItem("ultima_region_visitada");
+sessionStorage.setItem("mapa_ya_visitado", "si");
+} else if (yaVisitoMapa) {
+const fraseContinuarMapa = elegirFraseSinRepetir([
+"Continúa explorando la región que desees, " + nombre + ".",
+"¡Tú decides el siguiente destino " + nombre + "! Haz clic en otra región del mapa.",
+"Aún hay más mitos y leyendas por descubrir en Oaxaca " + nombre + ". Elige la región que quieras."
+]);
+binuDice(fraseContinuarMapa);
 } else {
-    iniciarBinu();
+sessionStorage.setItem("mapa_ya_visitado", "si");
+binuDice("¡Llegamos al mapa de Oaxaca " + nombre + "! Haz clic sobre cualquiera de las ocho regiones para escuchar sus susurros.");
+}
+document.querySelectorAll(".tab-btn").forEach(btn => {
+btn.addEventListener("click", () => {
+const textoBtn = btn.textContent.toLowerCase();
+if (textoBtn.includes("mapa")) {
+const fraseTabMapa = elegirFraseSinRepetir([
+"Continúa explorando la región que desees, " + nombre + ".",
+"¡Elige una región del mapa " + nombre + ", para descubrir su historia!"
+]);
+binuDice(fraseTabMapa);
+} else if (textoBtn.includes("juegos")) {
+binuDice("¡Hora de jugar, " + nombre + "! Demuestra todo lo que aprendiste sobre las regiones de Oaxaca.");
+} else if (textoBtn.includes("aprender")) {
+binuDice("Lee con calma la historia de la Princesa Donají, " + nombre + ".");
+}
+});
+});
+}
+// PANTALLA 6: Narración de región (Guarda de qué región salió)
+else if (rutaActual.includes("leyendas.php") || rutaActual.includes("narracion")) {
+let nombreRegion = "esta región";
+if (rutaActual.includes("mixteca")) nombreRegion = "la Mixteca";
+else if (rutaActual.includes("istmo")) nombreRegion = "el Istmo";
+else if (rutaActual.includes("valles")) nombreRegion = "los Valles Centrales";
+else if (rutaActual.includes("costa")) nombreRegion = "la Costa";
+else if (rutaActual.includes("canada") || rutaActual.includes("cañada")) nombreRegion = "la Cañada";
+else if (rutaActual.includes("papaloapan")) nombreRegion = "la Cuenca del Papaloapan";
+else if (rutaActual.includes("norte") || rutaActual.includes("juarez")) nombreRegion = "la Sierra Norte";
+else if (rutaActual.includes("sur")) nombreRegion = "la Sierra Sur";
+sessionStorage.setItem("ultima_region_visitada", nombreRegion);
+sessionStorage.setItem("mapa_ya_visitado", "si");
+const fraseEntradaRegion = elegirFraseSinRepetir([
+"Pon mucha atención al video de " + nombreRegion + ", " + nombre + ", y luego abre el pergamino mágico.",
+"¡Bienvenido a " + nombreRegion + ", " + nombre + "! Observa el video y descubre su relato ancestral."
+]);
+binuDice(fraseEntradaRegion);
+const btnEntrar = document.getElementById("btn-entrar");
+if (btnEntrar) {
+btnEntrar.addEventListener("click", () => {
+binuDice("¡Mira el pergamino de " + nombreRegion + ", " + nombre + "! Lee con calma la historia ancestral.");
+});
+}
+}
+// PANTALLA 7: Juegos
+else if (rutaActual.includes("juegos")) {
+const fraseJuegos = elegirFraseSinRepetir([
+"¡Hora de jugar, " + nombre + "! Demuestra todo lo que aprendiste sobre las regiones de Oaxaca.",
+"¡Elige un juego, " + nombre + ", y pon a prueba tu memoria de explorador!"
+]);
+binuDice(fraseJuegos);
+}
+// Cualquier otra pantalla
+else {
+binuDice("¡Seguimos explorando Oaxaca, " + nombre + "!");
+}
+}
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", iniciarBinu);
+} else {
+iniciarBinu();
 }

@@ -226,8 +226,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
    
       <pointer-particles style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; min-height: 100vh; z-index: 1; pointer-events: none; display: block;"></pointer-particles>
-
-      <script src="js/particulas_index.js"></script>
     <div id="introScreen" class="intro-screen" <?php echo !empty($error) ? 'style="transform: translateY(-100%);"' : ''; ?>>
         <h1 class="title-main">Ocho Susurros</h1>
         <h2 class="subtitle-sub">Mitos y Leyendas de Oaxaca</h2>
