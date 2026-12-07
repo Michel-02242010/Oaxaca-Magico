@@ -5,7 +5,6 @@
     <title>Mitos y Leyendas</title>
     <!-- Vinculamos tu archivo CSS limpio -->
     <link rel="stylesheet" href="css/libro.css">
-    <link rel="stylesheet" href="css/binu.css">
 </head>
 <body>
 
@@ -97,6 +96,5 @@
 
      
     <script src="js/mito_leyenda.js"></script>
-    <script src="js/binu.js"></script>
-</body>
+   <script src="js/binu.js"></script>
 </html>
