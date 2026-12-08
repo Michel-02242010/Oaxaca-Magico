@@ -72,7 +72,7 @@
     function seleccionarJuego(numero) {
      
       const rutasJuegos = {
-        1: "../juegos/donaji_escape.html", 
+        1: "../juegos/donaji_escape.php", 
         2: "../juegos/donaji_espejos.php", 
         3: "../juegos/rompecabezas.php" 
       };

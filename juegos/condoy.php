@@ -472,7 +472,7 @@ to { opacity: 1; transform: translateY(0); }
 
         <div class="botones-fila">
             <button class="btn-codice" onclick="location.reload()">SIGUIENTE ENIGMA ➔</button>
-            <button class="btn-codice btn-secundario" onclick="location.href='../tarjetas_juegos/sierra_norte.php'">VOLVER A TARJETAS</button>
+            <button class="btn-codice btn-secundario" onclick="location.href='../tarjetas_juegos/sierra_norte.php'">VOLVER A JUEGOS</button>
         </div>
     </div>
 
