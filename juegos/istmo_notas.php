@@ -1126,7 +1126,7 @@ juegoActivo = true;
 };
 btnMapa.textContent = "VOLVER A JUEGOS";
 btnMapa.onclick = () => {
-location.href = '../tarjetas_juegos/istmo.php';
+location.href = '../tarjetas_juegos/itsmo.php';
 };
 dibujarEscenaIstmo();
 animarFondo();

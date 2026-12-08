@@ -661,8 +661,8 @@ pantGanador.style.display = 'none';
 crearTablero();
 };
 btnSalir.textContent = "VOLVER A JUEGOS";
-btnSalir.onclick = () => { location.href = '../tarjetas_juegos/istmo.php'; };
-btnVolver.onclick = () => { location.href = '../tarjetas_juegos/istmo.php'; };
+btnSalir.onclick = () => { location.href = '../tarjetas_juegos/itsmo.php'; };
+btnVolver.onclick = () => { location.href = '../tarjetas_juegos/itsmo.php'; };
 const pCtx = pFondo.getContext('2d');
 function ajustarFondo() {
 pFondo.width = window.innerWidth;
