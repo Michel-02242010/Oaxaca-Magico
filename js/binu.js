@@ -3,9 +3,9 @@ function iniciarBinu() {
     if (window.self !== window.top) return;
     if (document.getElementById("binu-contenedor")) return;
 
-    const rutaActual = decodeURIComponent(window.location.pathname).toLowerCase();
-    const esSubcarpetaMapa = rutaActual.includes("mapaplataforma");
-    const rutaBase = esSubcarpetaMapa ? "../../" : "";
+        const rutaActual = decodeURIComponent(window.location.pathname).toLowerCase();
+    const scriptActual = document.currentScript || document.querySelector('script[src*="binu.js"]');
+    const rutaBase = scriptActual ? scriptActual.src.replace(/js\/binu\.js.*$/i, "") : "";
     const rutaImagenBinu = rutaBase + "img_binu/binu.png";
 
     let vozSeleccionada = null;
@@ -48,7 +48,9 @@ function iniciarBinu() {
         "@keyframes moverBoca { 0% { height: 5px; width: 24px; } 100% { height: 19px; width: 20px; } }",
         "@keyframes flotarBinu { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }",
         "@keyframes saltoBinu { 0%, 100% { transform: translateY(0) rotate(0deg); } 30% { transform: translateY(-25px) rotate(-5deg); } 50% { transform: translateY(-15px) rotate(5deg); } 75% { transform: translateY(0) scaleY(0.9); } }",
-        ".binu-saltando { animation: saltoBinu 0.7s ease-in-out !important; }"
+        ".binu-saltando { animation: saltoBinu 0.7s ease-in-out !important; }",
+        "@media (max-width: 600px) { #binu-personaje { width: 170px; } #binu-globo { max-width: 220px; font-size: 13px; padding: 10px 12px; } #binu-globo::after { left: 65px; } }"
+
     ].join("\n");
     document.head.appendChild(estilos);
 
@@ -167,26 +169,77 @@ function iniciarBinu() {
     // 4. Lógica inteligente por pantalla y memoria de recorrido
     const nombre = obtenerNombre();
 
-    // PANTALLA 1: index.php (Bienvenida, Registro y Login)
-    if (rutaActual.endsWith("index.php") || rutaActual.endsWith("oaxaca-magico/") || rutaActual.endsWith("oaxaca-magico")) {
+        // PANTALLA 1: index.php (Bienvenida, Registro y Login)
+    if (document.getElementById("loginBox") || rutaActual.endsWith("index.php")) {
+
         sessionStorage.removeItem("binu_historial");
         sessionStorage.removeItem("ultima_region_visitada");
         sessionStorage.removeItem("mapa_ya_visitado");
 
-        binuDice("¡Hola! Soy Binu, tu guía por Oaxaca. Si estás listo ¡comencemos tu aventura!");
+        const errorEl = document.getElementById("mensaje-error-php");
+        const inputModo = document.getElementById("modo_login");
+        modoLoginDirecto = (inputModo && inputModo.value === "si");
+
+        // 1. Si hubo un error al enviar el formulario, Binu reacciona al error exacto
+        if (errorEl) {
+            const textoError = errorEl.textContent.toLowerCase();
+
+            if (textoError.includes("no existe")) {
+                binuDice(elegirFraseSinRepetir([
+                    "¡Ups! No encuentro ese nombre en mis pergaminos. Si aún no tienes una cuenta, dale clic al botón de arriba que dice No tengo una cuenta para crear una.",
+                    "¡Vaya! Ese usuario no está registrado todavía. Presiona el botón de arriba para registrarte y comenzar tu aventura."
+                ]));
+            } else if (textoError.includes("contraseña")) {
+                binuDice(elegirFraseSinRepetir([
+                    "¡Casi! Esa no es tu clave secreta. Inténtalo de nuevo o toca el ojito para revisar lo que escribiste.",
+                    "¡Mmm! La contraseña no coincide. Revisa bien tus letras o números y vuelve a intentarlo."
+                ]));
+            } else if (textoError.includes("ocupado")) {
+                binuDice(elegirFraseSinRepetir([
+                    "¡Ese nombre de explorador ya lo usa alguien más! Escribe otro nombre o toca Ya tengo una cuenta si eres tú.",
+                    "¡Ese usuario ya existe! Prueba agregando tu apellido o dale clic arriba si ya te habías registrado."
+                ]));
+            } else {
+                binuDice("¡Falta algún dato importante! Revisa que todos los espacios estén llenos para continuar.");
+            }
+        } else {
+            // 2. Entrada normal por primera vez
+            binuDice(elegirFraseSinRepetir([
+                "¡Hola! Soy Binu, tu guía por Oaxaca. Si estás listo, ¡comencemos tu aventura!",
+                "¡Qué alegría verte! Soy Binu y juntos descubriremos los mitos y leyendas de Oaxaca. ¡Presiona empezar!"
+            ]));
+        }
 
         const btnEmpezar = document.getElementById("btnEmpezar");
         if (btnEmpezar) {
             btnEmpezar.addEventListener("click", () => {
-                binuDice("¡Qué emoción! Escribe primero tu nombre para conocernos.");
+                binuDice(elegirFraseSinRepetir([
+                    "¡Qué emoción! Escribe primero tu nombre para conocernos.",
+                    "¡Vamos allá! Llena tus datos para crear tu pase de explorador."
+                ]));
             });
         }
 
         const btnProfaLogin = document.getElementById("btn-profa-login");
         if (btnProfaLogin) {
             btnProfaLogin.addEventListener("click", () => {
-                modoLoginDirecto = true;
-                binuDice("¡Bienvenido de vuelta! Escribe tu usuario y contraseña para ir directo al mapa.");
+                // Esperamos un instante para leer el nuevo valor de modo_login tras el clic
+                setTimeout(() => {
+                    const modoActual = document.getElementById("modo_login");
+                    modoLoginDirecto = (modoActual && modoActual.value === "si");
+
+                    if (modoLoginDirecto) {
+                        binuDice(elegirFraseSinRepetir([
+                            "¡Bienvenido de vuelta! Escribe tu usuario y contraseña para ir directo al mapa.",
+                            "¡Qué bueno verte otra vez! Ingresa tus datos para continuar tu viaje por Oaxaca."
+                        ]));
+                    } else {
+                        binuDice(elegirFraseSinRepetir([
+                            "¡Vamos a crear tu cuenta nueva! Escribe tu nombre, tu grupo y elige una clave secreta.",
+                            "¡Genial! Regístrate aquí con tu nombre y grupo para comenzar la aventura."
+                        ]));
+                    }
+                }, 50);
             });
         }
 
@@ -197,14 +250,24 @@ function iniciarBinu() {
                 if (nomEscrito !== "") {
                     localStorage.setItem("explorador_usuario", nomEscrito);
                     if (modoLoginDirecto) {
-                        binuDice("¡Qué alegría verte de nuevo " + nomEscrito + "! Ingresa tu clave secreta para entrar al mapa.");
+                        binuDice("¡Qué alegría verte de nuevo " + nomEscrito + "! Ahora escribe tu clave secreta.");
                     } else {
                         binuDice("¡Mucho gusto " + nomEscrito + "! Ahora escribe tu grupo y crea tu clave secreta.");
                     }
                 }
             });
         }
+
+        const inputGrupo = document.getElementById("txt-grupo");
+        if (inputGrupo) {
+            inputGrupo.addEventListener("change", () => {
+                if (inputGrupo.value.trim() !== "" && !modoLoginDirecto) {
+                    binuDice("¡Excelente grupo! Por último, inventa una clave secreta fácil de recordar.");
+                }
+            });
+        }
     }
+
     // PANTALLA 2: inter.php (Misión)
     else if (rutaActual.includes("inter.php")) {
         binuDice("¡Bienvenido " + nombre + "! Lee con atención el pergamino de tu primera misión, y continua explorando.");
@@ -264,39 +327,49 @@ binuDice("Lee con calma la historia de la Princesa Donají, " + nombre + ".");
 });
 });
 }
-// PANTALLA 6: Narración de región (Guarda de qué región salió)
-else if (rutaActual.includes("leyendas.php") || rutaActual.includes("narracion")) {
-let nombreRegion = "esta región";
-if (rutaActual.includes("mixteca")) nombreRegion = "la Mixteca";
-else if (rutaActual.includes("istmo")) nombreRegion = "el Istmo";
-else if (rutaActual.includes("valles")) nombreRegion = "los Valles Centrales";
-else if (rutaActual.includes("costa")) nombreRegion = "la Costa";
-else if (rutaActual.includes("canada") || rutaActual.includes("cañada")) nombreRegion = "la Cañada";
-else if (rutaActual.includes("papaloapan")) nombreRegion = "la Cuenca del Papaloapan";
-else if (rutaActual.includes("norte") || rutaActual.includes("juarez")) nombreRegion = "la Sierra Norte";
-else if (rutaActual.includes("sur")) nombreRegion = "la Sierra Sur";
-sessionStorage.setItem("ultima_region_visitada", nombreRegion);
-sessionStorage.setItem("mapa_ya_visitado", "si");
-const fraseEntradaRegion = elegirFraseSinRepetir([
-"Pon mucha atención al video de " + nombreRegion + ", " + nombre + ", y luego abre el pergamino mágico.",
-"¡Bienvenido a " + nombreRegion + ", " + nombre + "! Observa el video y descubre su relato ancestral."
-]);
-binuDice(fraseEntradaRegion);
-const btnEntrar = document.getElementById("btn-entrar");
-if (btnEntrar) {
-btnEntrar.addEventListener("click", () => {
-binuDice("¡Mira el pergamino de " + nombreRegion + ", " + nombre + "! Lee con calma la historia ancestral.");
-});
-}
-}
-// PANTALLA 7: Juegos
-else if (rutaActual.includes("juegos")) {
-const fraseJuegos = elegirFraseSinRepetir([
-"¡Hora de jugar, " + nombre + "! Demuestra todo lo que aprendiste sobre las regiones de Oaxaca.",
-"¡Elige un juego, " + nombre + ", y pon a prueba tu memoria de explorador!"
-]);
-binuDice(fraseJuegos);
-}
+    // PANTALLA 6: Narración / Pergamino de región (Binu NO aparece aquí, solo guarda la región)
+    else if (rutaActual.includes("leyendas.php") || rutaActual.includes("narracion") || rutaActual.includes("pergamino")) {
+        let nombreRegion = "esta región";
+        if (rutaActual.includes("mixteca")) nombreRegion = "la Mixteca";
+        else if (rutaActual.includes("istmo")) nombreRegion = "el Istmo";
+        else if (rutaActual.includes("valles")) nombreRegion = "los Valles Centrales";
+        else if (rutaActual.includes("costa")) nombreRegion = "la Costa";
+        else if (rutaActual.includes("canada") || rutaActual.includes("cañada")) nombreRegion = "la Cañada";
+        else if (rutaActual.includes("papaloapan")) nombreRegion = "la Cuenca del Papaloapan";
+        else if (rutaActual.includes("norte") || rutaActual.includes("juarez")) nombreRegion = "la Sierra Norte";
+        else if (rutaActual.includes("sur")) nombreRegion = "la Sierra Sur";
+
+        sessionStorage.setItem("ultima_region_visitada", nombreRegion);
+        sessionStorage.setItem("mapa_ya_visitado", "si");
+
+        // Ocultamos a Binu en el pergamino por si acaso estuviera incluido el script
+        contenedor.style.display = "none";
+        return;
+    }
+    // PANTALLA 7: Desafíos de la Región (Puntería Ancestral, Memoria del Códice, Sabiduría Oaxaqueña)
+    else if (rutaActual.includes("juego") || rutaActual.includes("desafio") || rutaActual.includes("reto") || document.body.innerText.includes("DESAFÍOS DE LA REGIÓN")) {
+        // Detectamos la región por la URL o por lo que guardó el pergamino anterior
+        let regionDesafio = sessionStorage.getItem("ultima_region_visitada") || "esta región";
+        if (rutaActual.includes("mixteca")) regionDesafio = "la Mixteca";
+        else if (rutaActual.includes("istmo")) regionDesafio = "el Istmo";
+        else if (rutaActual.includes("valles")) regionDesafio = "los Valles Centrales";
+        else if (rutaActual.includes("costa")) regionDesafio = "la Costa";
+        else if (rutaActual.includes("canada") || rutaActual.includes("cañada")) regionDesafio = "la Cañada";
+        else if (rutaActual.includes("papaloapan")) regionDesafio = "la Cuenca del Papaloapan";
+        else if (rutaActual.includes("norte") || rutaActual.includes("juarez")) regionDesafio = "la Sierra Norte";
+        else if (rutaActual.includes("sur")) regionDesafio = "la Sierra Sur";
+
+        sessionStorage.setItem("ultima_region_visitada", regionDesafio);
+        sessionStorage.setItem("mapa_ya_visitado", "si");
+
+        binuDice(elegirFraseSinRepetir([
+            "¡Llegamos a los desafíos de " + regionDesafio + ", " + nombre + "! Elige uno de los tres retos para poner a prueba tu sabiduría.",
+            "¡Hora de jugar, " + nombre + "! Demuestra todo lo que aprendiste sobre " + regionDesafio + " en Puntería Ancestral, Memoria o Sabiduría.",
+            "¡Excelente lectura, " + nombre + "! Ahora supera los tres desafíos de " + regionDesafio + " para convertirte en guardián de su leyenda.",
+            "¡Tú puedes, " + nombre + "! Escoge el Reto 1, 2 o 3 y demuestra tu dominio sobre los relatos de " + regionDesafio + "."
+        ]));
+    }
+
 // Cualquier otra pantalla
 else {
 binuDice("¡Seguimos explorando Oaxaca, " + nombre + "!");

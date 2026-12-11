@@ -132,8 +132,6 @@
   
 
   <script src="js/mito.js"></script>
-  <script>
-       // Como este archivo es exclusivo de Sierra Sur, fijamos la región directamente
       <script src="../MapaPlataforma/Narracion-Mixteca/js/mito.js"></script>
   <script>
     // Región fijada en Cañada
@@ -166,13 +164,10 @@
       }
     }
   </script>
-
   </script>
-
-  
    <pointer-particles ></pointer-particles>
       <script src="tarjeta_particulas.js"></script>
+     <script src="../js/binu.js?v=7"></script>
 
-</body>
 </html>
 

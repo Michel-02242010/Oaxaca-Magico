@@ -185,6 +185,6 @@
             }
         }
     </script>
-  <script src="js/binu.js?v=3"></script>
+  <script src="js/binu.js?v=4"></script>
 </body>
 </html>
