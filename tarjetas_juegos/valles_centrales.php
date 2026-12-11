@@ -54,7 +54,7 @@
 
   <script src="js/mito.js"></script>
   <script>
-    const region = "valles_centrales";
+    const region = "valles-centrales";
 
     if (typeof MITOS !== "undefined" && MITOS[region]) {
       document.getElementById("subtitulo-region").textContent =

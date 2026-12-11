@@ -149,7 +149,7 @@
 
     // Regresa al mapa principal
     document.getElementById("btn-ir-mapa").addEventListener("click", () => {
-      window.location.href = "../MapaPlataforma/OaxacaMagico/index.html";
+      window.location.href = "../MapaPlataforma/OaxacaMagico/index.html?region=papaloapan";
     });
 
     function seleccionarJuego(numero) {

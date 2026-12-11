@@ -2,11 +2,12 @@
   font-family: "FuenteTitulo";
   src: url("fuentes/titulo.otf") format("opentype");
 }
+
 @font-face {
   font-family: "FuenteTexto";
   src: url("fuentes/texto.otf") format("opentype");
 }
-     
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -17,7 +18,7 @@ body {
   min-height: 100vh;
   background: radial-gradient(circle at center, #5c3416 0%, #2c1608 70%, #1a0c04 100%);
   color: #f7e3b5;
-  font-family: "FuenteTexto";
+  font-family: "FuenteTexto", Georgia, serif;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -51,7 +52,7 @@ body {
 }
 
 .titulo-principal {
-  font-family: "FuenteTitulo";
+  font-family: "FuenteTitulo", Georgia, serif;
   font-weight: 400;
   font-size: clamp(2rem, 4.5vw, 3.4rem);
   color: #f6c86e;
@@ -67,39 +68,6 @@ body {
 }
 
 /* ---------- TARJETAS DE LOS 3 JUEGOS ---------- */
-.grid-juegos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.8rem;
-  margin-bottom: 2.8rem;
-}
-
-.marco-icono {
-
-  display: grid;
-  place-items: center;
-  font-size: 2rem;
- 
-}
-
-h2{
-  font-family: 'FuenteTitulo';
-   size: 3rem; ;
-}
-
-
-.nombre-reto {
-  font-size: 1.15rem;
-  color: #ffb84d;
-  margin-bottom: 0.8rem;
-}
-
-.descripcion {
-  line-height: 1.5;
-  margin-bottom: 1.6rem;
-  font-family: 'FuenteTexto';
-}
-
 .grid-juegos {
   display: flex;
   justify-content: center;
@@ -118,37 +86,32 @@ h2{
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem 1.2rem;
-  border-radius: 10px;
+  padding: 1.8rem 1.4rem;
+  border-radius: 12px;
   cursor: pointer;
 }
 
-
 .card::before {
-  content: '';
+  content: "";
   position: absolute;
-  inset: -5px; 
-  border-radius: 12px;
+  inset: -4px;
+  border-radius: 14px;
   background: linear-gradient(-45deg, #b85c14 0%, #40c9ff 100%);
-  z-index: -10;
+  z-index: -1;
   pointer-events: none;
   transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-
 .card::after {
   content: "";
-  z-index: -1;
   position: absolute;
   inset: 0;
-  background: linear-gradient(-45deg, #fc00ff 0%,  #c99238 100% );
-  transform: translate3d(0, 0, 0) scale(0.95);
+  background: linear-gradient(-45deg, #fc00ff 0%, #c99238 100%);
+  transform: scale(0.95);
   filter: blur(20px);
-}
-
-.card p:last-child {
-  color: #e81cff;
-  font-weight: 600;
+  z-index: -2;
+  pointer-events: none;
+  transition: filter 0.4s ease;
 }
 
 .card:hover::after {
@@ -156,10 +119,99 @@ h2{
 }
 
 .card:hover::before {
-  transform: rotate(180deg); /* Da media vuelta manteniendo el borde parejo */
+  transform: rotate(180deg);
 }
 
-/* ---------- BOTONES ESTILO OAXACA MÁGICO ---------- */
+.marco-icono {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid #c99238;
+  background: radial-gradient(circle, #6b3514 0%, #2b1206 100%);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.card h2 {
+  font-family: "FuenteTitulo", Georgia, serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: #f6c86e;
+  letter-spacing: 0.05em;
+}
+
+.nombre-reto {
+  font-size: 1.15rem;
+  color: #ffb84d;
+  margin-bottom: 0.4rem;
+}
+
+.descripcion {
+  font-family: "FuenteTexto", Georgia, serif;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #dec496;
+  margin-bottom: 1rem;
+}
+
+/* ---------- BOTÓN DENTRO DE LAS TARJETAS (.btn-2) ---------- */
+.btn-2 {
+  position: relative;
+  width: 215px;
+  height: 50px;
+  background-color: rgba(28, 13, 4, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffb84d;
+  font-family: "FuenteTexto", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-2::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 10px;
+  background: linear-gradient(-45deg, #b85c14 0%, #40c9ff 100%);
+  z-index: -1;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(-45deg, #fc00ff 0%, #c99238 100%);
+  transform: scale(0.92);
+  filter: blur(14px);
+  z-index: -2;
+  pointer-events: none;
+  transition: filter 0.4s ease;
+}
+
+.btn-2:hover::after {
+  filter: blur(22px);
+}
+
+.btn-2:hover::before {
+  transform: rotate(-180deg);
+}
+
+.btn-2:active {
+  transform: scale(0.95);
+}
+
+/* ---------- BOTONES INFERIORES ESTILO OAXACA MÁGICO ---------- */
 .barra-inferior {
   display: flex;
   gap: 1.2rem;
@@ -168,7 +220,7 @@ h2{
 }
 
 .btn-oaxaca {
-  font-family: "FuenteTexto";
+  font-family: "FuenteTexto", Georgia, serif;
   font-size: 1rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -195,91 +247,3 @@ h2{
   box-shadow: 0 6px 20px rgba(224, 180, 92, 0.45);
   filter: brightness(1.12);
 }
-/* From Uiverse.io by gharsh11032000 */ 
-.btn-2 {
-  position: relative;
-  width: 220px;
-  height: 55px;
-  background-color:  rgba(28, 13, 4, 0.94);
-  display: flex;
-  align-items: center;
-  color: #ffb84d;
-  font-family: "FuenteTexto";
-  font-size: 1.1rem;
-  flex-direction: column;
-  justify-content: center;
-  border: none;
-  padding: 12px;
-  gap: 12px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.btn-2::before {
-    content: '';
-  position: absolute;
-  inset: -4px; /* Hace que el borde de color sobresalga 4px parejos sin usar medidas fijas */
-  border-radius: 11px;
-  background: linear-gradient(-45deg, #b85c14 0%, #40c9ff 100%);
-  z-index: -10;
-  pointer-events: none;
-  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.btn-2::after {
-  content: "";
-  z-index: -1;
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(-45deg, #fc00ff 0%,  #c99238 100% );
-  transform: translate3d(0, 0, 0) scale(0.95);
-  filter: blur(20px);
-}
-
-.btn-2:hover::after {
-  filter: blur(30px);
-}
-
-.btn-2:hover::before {
-  transform: rotate(-180deg);
-}
-
-.btn-2:active::before {
-  scale: 0.7;
-}
-
-
-
-.btn-destacado {
-  background: linear-gradient(180deg, #b85c14 0%, #6e1f08 100%);
-  border-color: #f3c669;
-  color: #fff6dc;
-}
-
-
-
-/* From Uiverse.io by KSAplay */ 
-.btn {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 1em 2em;
-  font-size: 15px;
-  font-weight: bold;
-  border-width: 0;
-  border-radius: 1.5em;
-  text-transform: uppercase;
-  transition: .2s ease;
-}
-
-.text {
-  font-size: 1.2em;
-  color: white;
-  z-index: 1;
-}
-
-
-
-

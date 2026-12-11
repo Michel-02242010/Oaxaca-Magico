@@ -1,10 +1,10 @@
 @font-face {
   font-family: "FuenteTitulo";
-  src: url("../fonts/titulo.otf") format("opentype");
+  src: url("fuentes/titulo.otf") format("opentype");
 }
 @font-face {
   font-family: "FuenteTexto";
-  src: url("../fonts/texto.otf") format("opentype");
+  src: url("fuentes/texto.otf") format("opentype");
 }
 
 * {
@@ -66,107 +66,176 @@ body {
   letter-spacing: 0.04em;
 }
 
-/* ---------- TARJETAS DE LOS 3 JUEGOS ---------- */
-.grid-juegos {
+/* ---------- TARJETAS TIPO COMPUERTA CORREDIZA ---------- */
+.grid-compuertas {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.8rem;
   margin-bottom: 2.8rem;
 }
 
-.tarjeta-juego {
-  background: linear-gradient(180deg, rgba(46, 22, 9, 0.92) 0%, rgba(26, 11, 4, 0.96) 100%);
-  border: 2px solid #c99238;
-  border-radius: 14px;
+.tarjeta-compuerta {
+  position: relative;
+  height: 360px;
+  border-radius: 16px;
+  border: 2px dashed #c99238;
+  background:#38251B;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8), inset 0 0 25px rgba(246, 200, 110, 0.18);
+  cursor: pointer;
+}
+
+
+.interior-santuario {
+  position: absolute;
+  inset: 0;
   padding: 2rem 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), inset 0 0 18px rgba(201, 146, 56, 0.2);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  z-index: 1;
+  transform: scale(0.92);
+  opacity: 0;
+  transition: transform 0.45s ease 0.1s, opacity 0.4s ease 0.1s;
 }
 
-.tarjeta-juego:hover {
-  transform: translateY(-6px);
-  border-color: #f6c86e;
-  box-shadow: 0 14px 35px rgba(217, 119, 6, 0.35), inset 0 0 22px rgba(246, 200, 110, 0.3);
+.tarjeta-compuerta:hover .interior-santuario {
+  transform: scale(1);
+  opacity: 1;
+}
+
+
+.puerta {
+  position: absolute;
+  top: 0;
+  width: 50.5%;
+  height: 100%;
+  background:  #261005 ;
+  z-index: 2;
+  transition: transform 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.puerta.izquierda {
+  left: 0;
+  border-right: 1.5px dashed #c99238;
+  box-shadow: inset -10px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.puerta.derecha {
+  right: 0;
+  border-left: 1.5px dashed #c99238;
+  box-shadow: inset 10px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.tarjeta-compuerta:hover .puerta.izquierda {
+  transform: translateX(-100%);
+}
+
+.tarjeta-compuerta:hover .puerta.derecha {
+  transform: translateX(100%);
+}
+
+.medallon-central {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.tarjeta-compuerta:hover .medallon-central {
+  opacity: 0;
+  transform: scale(1.18);
 }
 
 .marco-icono {
-  width: 72px;
-  height: 72px;
+  width: 82px;
+  height: 82px;
   border-radius: 50%;
-  border: 2px solid #c99238;
+  border: 3px double #f6c86e;
   background: radial-gradient(circle, #6b3514 0%, #2b1206 100%);
   display: grid;
   place-items: center;
-  font-size: 2rem;
-  margin-bottom: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  font-size: 2.3rem;
+  margin-bottom: 0.9rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.85);
 }
 
-.tarjeta-juego h2 {
+.medallon-central h3,
+.interior-santuario h2 {
   font-family: "FuenteTitulo", Georgia, serif;
   font-weight: 400;
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   color: #f6c86e;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.3rem;
+  letter-spacing: 0.06em;
 }
 
 .nombre-reto {
   font-size: 1.15rem;
   color: #ffb84d;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.4rem;
 }
 
 .descripcion {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.5;
   color: #dec496;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.2rem;
 }
 
-/* ---------- BOTONES ESTILO OAXACA MÁGICO ---------- */
+/* ---------- BOTÓN CON DOBLE BARRIDO DIAGONAL (ADAPTADO A SIERRA NORTE) ---------- */
+.btn-destello-oax {
+  padding: 12px 32px;
+  background:#C69A68;
+  color: #261005;
+  font-family: "FuenteTexto", Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: bolder;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.75);
+  transition: all 0.2s ease-in-out 0.1s;
+}
+
+.btn-destello-oax span {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-destello-oax:hover {
+  background:#C69A68;
+  transform: scale(1.12) rotate(3deg);
+  box-shadow: 0 6px 22px rgba(246, 200, 110, 0.55);
+}
+
+.btn-destello-oax:active {
+  transform: scale(0.98) rotate(0deg);
+}
+
 .barra-inferior {
   display: flex;
-  gap: 1.2rem;
+  gap: 1.4rem;
   justify-content: center;
   flex-wrap: wrap;
 }
 
-.btn-oaxaca {
+.btn-destello-oax.btn-secundario {
+  background:#C69A68;
+   color: #261005;
   font-family: "FuenteTexto", Georgia, serif;
-  font-size: 1rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  border:none;
   padding: 0.75rem 1.8rem;
-  color: #f7e3b5;
-  background: linear-gradient(180deg, #4b230d 0%, #2b1206 100%);
-  border: 2px solid #c99238;
-  border-radius: 6px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.75), inset 0 0 8px rgba(212, 155, 53, 0.35);
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-.btn-oaxaca::before,
-.btn-oaxaca::after {
-  content: "❖";
-  color: #e0b45c;
-  font-size: 0.85em;
-  margin: 0 0.5rem;
-}
 
-.btn-oaxaca:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(224, 180, 92, 0.45);
-  filter: brightness(1.12);
-}
 
-.btn-destacado {
-  background: linear-gradient(180deg, #b85c14 0%, #6e1f08 100%);
-  border-color: #f3c669;
-  color: #fff6dc;
-}

@@ -1,12 +1,12 @@
 @font-face {
   font-family: "FuenteTitulo";
-  src: url("../fonts/titulo.otf") format("opentype");
-}
-@font-face {
-  font-family: "FuenteTexto";
-  src: url("../fonts/texto.otf") format("opentype");
+  src: url("fuentes/titulo.otf") format("opentype");
 }
 
+@font-face {
+  font-family: "FuenteTexto";
+  src: url("fuentes/texto.otf") format("opentype");
+}
 * {
   box-sizing: border-box;
   margin: 0;
@@ -69,47 +69,115 @@ body {
 /* ---------- TARJETAS DE LOS 3 JUEGOS ---------- */
 .grid-juegos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
   gap: 1.8rem;
   margin-bottom: 2.8rem;
 }
 
-.tarjeta-juego {
-  background: linear-gradient(180deg, rgba(46, 22, 9, 0.92) 0%, rgba(26, 11, 4, 0.96) 100%);
-  border: 2px solid #c99238;
-  border-radius: 14px;
-  padding: 2rem 1.5rem;
+.tarjeta-papa {
+  position: relative;
+  height: 350px;
+  background: linear-gradient(180deg, #6f481a 0%,#603e16 100%);
+  
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+  cursor: pointer;
+}
+
+/* Esquinas curvas superior derecha e inferior izquierda */
+.tarjeta-papa::before,
+.tarjeta-papa::after {
+  position: absolute;
+  content: "";
+  width: 22%;
+  height: 22%;
+  background: linear-gradient(135deg, #3d1b09 0%,rgba(26, 11, 4, 0.98) 100%);
+  transition: all 0.5s ease;
+  z-index: 1;
+}
+
+.tarjeta-papa::before {
+  top: 0;
+  right: 0;
+  border-radius: 0 13px 0 100%;
+}
+
+.tarjeta-papa::after {
+  bottom: 0;
+  left: 0;
+  border-radius: 0 100% 0 13px;
+
+}
+
+/* Al pasar el cursor, ambas esquinas se expanden y cubren toda la tarjeta */
+.tarjeta-papa:hover::before,
+.tarjeta-papa:hover::after {
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  border-color: #f6c86e;
+}
+
+/* Contenido inicial (ícono y título) */
+.vista-inicial {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+.tarjeta-papa:hover .vista-inicial {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+
+/* Contenido revelado al cubrirse la tarjeta */
+.vista-hover {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1.8rem 1.4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), inset 0 0 18px rgba(201, 146, 56, 0.2);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.35s ease 0.15s, transform 0.35s ease 0.15s;
 }
 
-.tarjeta-juego:hover {
-  transform: translateY(-6px);
-  border-color: #f6c86e;
-  box-shadow: 0 14px 35px rgba(217, 119, 6, 0.35), inset 0 0 22px rgba(246, 200, 110, 0.3);
+.tarjeta-papa:hover .vista-hover {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .marco-icono {
-  width: 72px;
-  height: 72px;
+  width: 78px;
+  height: 78px;
   border-radius: 50%;
   border: 2px solid #c99238;
   background: radial-gradient(circle, #6b3514 0%, #2b1206 100%);
   display: grid;
   place-items: center;
-  font-size: 2rem;
+  font-size: 2.2rem;
   margin-bottom: 1rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
 }
 
-.tarjeta-juego h2 {
+.tarjeta-papa h2 {
   font-family: "FuenteTitulo", Georgia, serif;
   font-weight: 400;
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   color: #f6c86e;
   letter-spacing: 0.05em;
   margin-bottom: 0.3rem;
@@ -118,14 +186,14 @@ body {
 .nombre-reto {
   font-size: 1.15rem;
   color: #ffb84d;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.6rem;
 }
 
 .descripcion {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.5;
-  color: #dec496;
-  margin-bottom: 1.6rem;
+  color: #f7e3b5;
+  margin-bottom: 1.2rem;
 }
 
 /* ---------- BOTONES ESTILO OAXACA MÁGICO ---------- */
@@ -169,4 +237,246 @@ body {
   background: linear-gradient(180deg, #b85c14 0%, #6e1f08 100%);
   border-color: #f3c669;
   color: #fff6dc;
+}
+
+
+/* ---------- BOTÓN CON EFECTO DE PINCELADA (TARJETAS PAPALOAPAN) ---------- */
+.btn-pincel-papa {
+  --line_color: #f6c86e;
+  --back_color: #b85c14;
+
+  position: relative;
+  z-index: 5;
+  width: 225px;
+  height: 52px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: "FuenteTexto", Georgia, serif;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff6dc;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  margin-bottom: 0.3rem;
+}
+
+.btn-pincel-papa .button__text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.btn-pincel-papa::before,
+.btn-pincel-papa::after,
+.btn-pincel-papa .button__text::before,
+.btn-pincel-papa .button__text::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line_color);
+  transition: all 0.5s ease;
+}
+
+.btn-pincel-papa::before {
+  top: 0;
+  left: 50px;
+  width: calc(100% - 52px * 2 - 14px);
+}
+
+.btn-pincel-papa::after {
+  top: 0;
+  right: 50px;
+  width: 8px;
+}
+
+.btn-pincel-papa .button__text::before {
+  bottom: 0;
+  right: 50px;
+  width: calc(100% - 52px * 2 - 14px);
+}
+
+.btn-pincel-papa .button__text::after {
+  bottom: 0;
+  left: 50px;
+  width: 8px;
+}
+
+.btn-pincel-papa .button__line {
+  position: absolute;
+  top: 0;
+  width: 52px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.btn-pincel-papa .button__line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 150%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 300px;
+  border: solid 3px var(--line_color);
+}
+
+.btn-pincel-papa .button__line:nth-child(1),
+.btn-pincel-papa .button__line:nth-child(1)::before {
+  left: 0;
+}
+
+.btn-pincel-papa .button__line:nth-child(2),
+.btn-pincel-papa .button__line:nth-child(2)::before {
+  right: 0;
+}
+
+.btn-pincel-papa:hover {
+  letter-spacing: 4px;
+}
+
+.btn-pincel-papa:hover::before,
+.btn-pincel-papa:hover .button__text::before {
+  width: 8px;
+}
+
+.btn-pincel-papa:hover::after,
+.btn-pincel-papa:hover .button__text::after {
+  width: calc(100% - 52px * 2 - 14px);
+}
+
+.btn-pincel-papa .button__drow1,
+.btn-pincel-papa .button__drow2 {
+  position: absolute;
+  z-index: -1;
+  border-radius: 16px;
+  transform-origin: 16px 16px;
+}
+
+.btn-pincel-papa .button__drow1 {
+  top: -16px;
+  left: 36px;
+  width: 30px;
+  height: 0;
+  transform: rotate(30deg);
+}
+
+.btn-pincel-papa .button__drow2 {
+  top: 40px;
+  left: 72px;
+  width: 30px;
+  height: 0;
+  transform: rotate(-127deg);
+}
+
+.btn-pincel-papa .button__drow1::before,
+.btn-pincel-papa .button__drow1::after,
+.btn-pincel-papa .button__drow2::before,
+.btn-pincel-papa .button__drow2::after {
+  content: "";
+  position: absolute;
+}
+
+.btn-pincel-papa .button__drow1::before {
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 30px;
+  border-radius: 16px;
+  transform-origin: 16px 16px;
+  transform: rotate(-60deg);
+}
+
+.btn-pincel-papa .button__drow1::after {
+  top: -10px;
+  left: 42px;
+  width: 0;
+  height: 30px;
+  border-radius: 16px;
+  transform-origin: 16px 16px;
+  transform: rotate(69deg);
+}
+
+.btn-pincel-papa .button__drow2::before {
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 30px;
+  border-radius: 16px;
+  transform-origin: 16px 16px;
+  transform: rotate(-146deg);
+}
+
+.btn-pincel-papa .button__drow2::after {
+  bottom: 24px;
+  left: -38px;
+  width: 0;
+  height: 30px;
+  border-radius: 16px;
+  transform-origin: 16px 16px;
+  transform: rotate(-262deg);
+}
+
+.btn-pincel-papa .button__drow1,
+.btn-pincel-papa .button__drow1::before,
+.btn-pincel-papa .button__drow1::after,
+.btn-pincel-papa .button__drow2,
+.btn-pincel-papa .button__drow2::before,
+.btn-pincel-papa .button__drow2::after {
+  background: var(--back_color);
+}
+
+.btn-pincel-papa:hover .button__drow1 {
+  animation: drow1Papa ease-in 0.06s forwards;
+}
+
+.btn-pincel-papa:hover .button__drow1::before {
+  animation: drow2Papa linear 0.08s 0.06s forwards;
+}
+
+.btn-pincel-papa:hover .button__drow1::after {
+  animation: drow3Papa linear 0.03s 0.14s forwards;
+}
+
+.btn-pincel-papa:hover .button__drow2 {
+  animation: drow4Papa linear 0.06s 0.2s forwards;
+}
+
+.btn-pincel-papa:hover .button__drow2::before {
+  animation: drow3Papa linear 0.03s 0.26s forwards;
+}
+
+.btn-pincel-papa:hover .button__drow2::after {
+  animation: drow5Papa linear 0.06s 0.32s forwards;
+}
+
+@keyframes drow1Papa {
+  0% { height: 0; }
+  100% { height: 92px; }
+}
+
+@keyframes drow2Papa {
+  0% { width: 0; opacity: 0; }
+  10% { opacity: 0; }
+  11% { opacity: 1; }
+  100% { width: 112px; }
+}
+
+@keyframes drow3Papa {
+  0% { width: 0; }
+  100% { width: 75px; }
+}
+
+@keyframes drow4Papa {
+  0% { height: 0; }
+  100% { height: 110px; }
+}
+
+@keyframes drow5Papa {
+  0% { width: 0; }
+  100% { width: 115px; }
 }

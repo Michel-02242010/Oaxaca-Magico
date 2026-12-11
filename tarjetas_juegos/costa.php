@@ -50,7 +50,6 @@
       <button id="btn-ir-mapa" class="btn-oaxaca">Ir a mapa</button>
     </footer>
   </main>
-
   <script src="js/mito.js"></script>
   <script>
        
@@ -83,7 +82,36 @@
       }
     }
 
+document.addEventListener("DOMContentLoaded", () => {
+    const tarjetas = document.querySelectorAll(".tarjeta-juego");
+    const maxTilt = 11;
+
+    tarjetas.forEach((tarjeta) => {
+        tarjeta.addEventListener("pointermove", (e) => {
+            const rect = tarjeta.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+
+            const rx = (0.5 - py) * maxTilt * 2;
+            const ry = (px - 0.5) * maxTilt * 2;
+            const x = px * 100;
+            const y = py * 100;
+
+            tarjeta.style.setProperty("--mouse-x", `${x}%`);
+            tarjeta.style.setProperty("--mouse-y", `${y}%`);
+            tarjeta.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-14px) scale(1.05)`;
+        });
+
+        tarjeta.addEventListener("pointerleave", () => {
+            tarjeta.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)";
+        });
+    });
+});
+
+
   </script>
+
+  
 
 </body>
 </html>

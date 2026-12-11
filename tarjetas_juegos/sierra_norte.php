@@ -15,44 +15,82 @@
       <p id="subtitulo-region" class="subtitulo">Elige un reto para poner a prueba tu sabiduría</p>
     </header>
 
-    <section class="grid-juegos">
+    <section class="grid-compuertas">
       <!-- JUEGO 1 -->
-      <article class="tarjeta-juego">
-        <div class="marco-icono">🏹</div>
-        <h2>JUEGO 1</h2>
-        <p class="nombre-reto">Puntería Ancestral</p>
-        <p class="descripcion">Demuestra tu destreza y precisión en este primer desafío de la leyenda.</p>
-        <button class="btn-oaxaca btn-destacado" onclick="seleccionarJuego(1)">Jugar Reto I</button>
+      <article class="tarjeta-compuerta">
+        <div class="interior-santuario">
+          <h2>JUEGO 1</h2>
+          <p class="nombre-reto">Puntería Ancestral</p>
+          <p class="descripcion">Demuestra tu destreza y precisión en este primer desafío de la leyenda.</p>
+         <button class="btn-destello-oax" onclick="seleccionarJuego(1)">
+  <span>Jugar Reto I</span>
+</button>
+        </div>
+
+        <div class="puerta izquierda"></div>
+        <div class="puerta derecha"></div>
+
+        <div class="medallon-central">
+          <div class="marco-icono">🏹</div>
+          <h3>JUEGO 1</h3>
+        </div>
       </article>
 
       <!-- JUEGO 2 -->
-      <article class="tarjeta-juego">
-        <div class="marco-icono">📜</div>
-        <h2>JUEGO 2</h2>
-        <p class="nombre-reto">Memoria del Códice</p>
-        <p class="descripcion">Ordena los sucesos y secretos ocultos dentro del pergamino sagrado.</p>
-        <button class="btn-oaxaca btn-destacado" onclick="seleccionarJuego(2)">Jugar Reto II</button>
+      <article class="tarjeta-compuerta">
+        <div class="interior-santuario">
+          <h2>JUEGO 2</h2>
+          <p class="nombre-reto">Memoria del Códice</p>
+          <p class="descripcion">Ordena los sucesos y secretos ocultos dentro del pergamino sagrado.</p>
+        <button class="btn-destello-oax" onclick="seleccionarJuego(2)">
+  <span>Jugar Reto II</span>
+</button>
+        </div>
+
+        <div class="puerta izquierda"></div>
+        <div class="puerta derecha"></div>
+
+        <div class="medallon-central">
+          <div class="marco-icono">📜</div>
+          <h3>JUEGO 2</h3>
+        </div>
       </article>
 
       <!-- JUEGO 3 -->
-      <article class="tarjeta-juego">
-        <div class="marco-icono">🔥</div>
-        <h2>JUEGO 3</h2>
-        <p class="nombre-reto">Sabiduría Oaxaqueña</p>
-        <p class="descripcion">Responde los enigmas de los guardianes para completar tu misión.</p>
-        <button class="btn-oaxaca btn-destacado" onclick="seleccionarJuego(3)">Jugar Reto III</button>
+      <article class="tarjeta-compuerta">
+        <div class="interior-santuario">
+          <h2>JUEGO 3</h2>
+          <p class="nombre-reto">Sabiduría Oaxaqueña</p>
+          <p class="descripcion">Responde los enigmas de los guardianes para completar tu misión.</p>
+          <button class="btn-destello-oax" onclick="seleccionarJuego(3)">
+  <span>Jugar Reto III</span>
+</button>
+        </div>
+
+        <div class="puerta izquierda"></div>
+        <div class="puerta derecha"></div>
+
+        <div class="medallon-central">
+          <div class="marco-icono">🔥</div>
+          <h3>JUEGO 3</h3>
+        </div>
       </article>
     </section>
 
-    <footer class="barra-inferior">
-      <button id="btn-regresar-mito" class="btn-oaxaca">Volver al pergamino</button>
-      <button id="btn-ir-mapa" class="btn-oaxaca">Ir a mapa</button>
+       <footer class="barra-inferior">
+      <button id="btn-regresar-mito" class="btn-destello-oax btn-secundario">
+        <span> Volver al pergamino </span>
+      </button>
+      <button id="btn-ir-mapa" class="btn-destello-oax btn-secundario">
+        <span> Ir a mapa </span>
+      </button>
     </footer>
+
   </main>
 
   <script src="js/mito.js"></script>
   <script>
-   const region = "sierra_norte";
+   const region = "sierra-norte";
 
     if (typeof MITOS !== "undefined" && MITOS[region]) {
       document.getElementById("subtitulo-region").textContent =
@@ -68,7 +106,6 @@
     });
 
     function seleccionarJuego(numero) {
-     
       const rutasJuegos = {
         1: "../juegos/condoy.php", 
         2: "../juegos/mixe_orografia.php", 
@@ -83,4 +120,3 @@
 
 </body>
 </html>
-
