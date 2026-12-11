@@ -117,6 +117,6 @@
       }
     }
   </script>
-
+<script src="../js/binu.js?v=7"></script>
 </body>
 </html>
