@@ -96,8 +96,8 @@
   </script>
 
    <pointer-particles ></pointer-particles>
-  
       <script src="tarjeta_particulas.js"></script>
+      <script src="../js/binu.js?v=7"></script>
 </body>
 </html>
 
