@@ -387,7 +387,7 @@ from { opacity: 0; transform: scale(0.96); }
 to { opacity: 1; transform: scale(1); }
 }
 </style></head><body><script>
-const nombreJugador = "";
+const nombreJugador = <?php echo json_encode($_SESSION['usuario'] ?? 'Jugador'); ?>;
 function crearEl(tag, clase, texto, padre) {
 const el = document.createElement(tag);
 if (clase) el.className = clase;
