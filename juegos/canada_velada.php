@@ -6,346 +6,558 @@ $nombre = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] : "Expl
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Ritual: Velada de Alianzas - Edición Retro Craft</title>
+    <title>Velada de Alianzas - Desafío de La Cañada</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Cinzel:wght@700&family=VT323&display=swap" rel="stylesheet">
-    
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        body { 
-            background: #5c94fc; /* Azul Cielo Clásico de Super Mario Bros */
-            color: #ffffff; 
-            font-family: 'VT323', monospace; 
-            font-size: 24px;
-            text-align: center; 
+        * { box-sizing: border-box; user-select: none; }
+        body {
+            background: radial-gradient(circle at center, #2c1608 0%, #110702 100%);
+            color: #f3e5d0;
+            font-family: 'Montserrat', sans-serif;
             margin: 0; padding: 15px;
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
             overflow: hidden;
-            user-select: none;
         }
-
-        /* 🕹️ OVERLAY DE BIENVENIDA ESTILO MENU DE SELECCIÓN */
-        .overlay-gamer {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: #000000;
-            display: flex; justify-content: center; align-items: center;
-            z-index: 9999;
-            transition: all 0.4s ease;
-        }
-
-        .contenedor-instrucciones {
-            background: #4c4c4c; /* Estilo bloque de piedra lisa / menú de inventario */
-            border: 6px dashed #ffffff;
-            box-shadow: 0 0 0 6px #4c4c4c, 0 15px 0 rgba(0,0,0,0.4);
-            padding: 45px; border-radius: 4px; /* Bordes rectos estilo píxel */
-            max-width: 850px; width: 95%; text-align: center;
-            box-sizing: border-box;
-        }
-
-        .titulo-arcade {
-            font-family: 'VT323', monospace;
-            color: #ffcc00;
-            text-shadow: 4px 4px 0px #000;
-            font-size: 42px; margin-bottom: 12px;
-        }
-
-        .subtitulo-arcade { color: #5c94fc; font-size: 26px; margin-bottom: 35px; text-shadow: 2px 2px 0px #000; }
-
-        .bloque-pasos {
-            text-align: left;
-            background: rgba(0, 0, 0, 0.4);
-            padding: 25px; border-radius: 4px;
-            border-left: 6px solid #ffcc00; margin-bottom: 35px;
-        }
-
-        .bloque-pasos h3 { color: #fcb444; font-size: 24px; margin-top: 0; margin-bottom: 15px; text-shadow: 2px 2px 0px #000; }
-        .bloque-pasos li { margin-bottom: 15px; line-height: 1.6; font-size: 22px; color: #fff; list-style: none;}
-
-        .btn-comenzar {
-            background: #ffcc00; color: #000; border: 4px solid #ffffff;
-            padding: 12px 40px; font-family: 'VT323', monospace;
-            font-size: 26px; font-weight: bold; border-radius: 4px;
-            cursor: pointer; box-shadow: 0 6px 0 #cc9900;
-        }
-
-        .btn-comenzar:hover { background: #ffffff; color: #ffcc00; border-color: #ffcc00; }
-        .ocultar-pantalla { opacity: 0; transform: scale(1.1); pointer-events: none; }
-
-        /* 🎮 INTERFAZ PRINCIPAL MULTICOLOR */
-        .container { max-width: 1000px; margin: 0 auto; }
-        h2 { 
-            font-family: 'VT323', monospace;
-            color: #ffffff; 
-            text-shadow: 4px 4px 0px #000; 
-            font-size: 40px; margin: 10px 0 15px 0;
-            letter-spacing: 2px;
-        }
-        p { color: #fff; font-size: 24px; margin-bottom: 25px; text-shadow: 2px 2px 0px #000; }
-        
-        /* CANVAS CON FONDO AZUL SUBTERRÁNEO MÁGICO */
-        canvas { 
-            background: #181030; 
-            border: 6px solid #ffffff; 
-            border-radius: 4px; /* Aspecto pixel blocks */
-            box-shadow: 0 15px 0 rgba(0,0,0,0.3);
-            display: block; margin: 0 auto;
-        }
-
-        /* 🚨 FLASH DE DAÑO ROJO INTENSO */
-        .glitch-flash { animation: flashRed 0.2s ease-out 2; }
-        @keyframes flashRed {
-            0%, 100% { background: #5c94fc; }
-            50% { background: #b81414; }
-        }
-
-        /* 🏆 POPUPS MÍSTICOS ESTILO GAME OVER / LEVEL CLEAR */
-        .game-notification {
+        #bg-brasas {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.9); z-index: 10000;
+            pointer-events: none; z-index: 0;
+        }
+        @keyframes auraDorada {
+            0%, 100% { box-shadow: 0 20px 55px rgba(0,0,0,0.9), 0 0 20px rgba(216, 155, 72, 0.15), inset 0 0 30px rgba(184, 125, 59, 0.15); }
+            50% { box-shadow: 0 20px 60px rgba(0,0,0,0.95), 0 0 35px rgba(240, 178, 93, 0.35), inset 0 0 40px rgba(216, 155, 72, 0.25); }
+        }
+        @keyframes entradaModal {
+            from { opacity: 0; transform: scale(0.88) translateY(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .marco-principal {
+            position: relative; z-index: 2;
+            background: linear-gradient(160deg, rgba(38, 19, 8, 0.96) 0%, rgba(20, 9, 3, 0.98) 100%);
+            border: 2px solid #c98a3e;
+            border-radius: 16px;
+            padding: 22px 30px;
+            max-width: 890px; width: 95%;
+            animation: auraDorada 4s infinite ease-in-out;
+            text-align: center;
+        }
+        .marco-principal::before, .marco-principal::after {
+            content: "❖";
+            position: absolute;
+            color: #f0b25d;
+            font-size: 18px;
+            text-shadow: 0 0 8px #d89b48;
+        }
+        .marco-principal::before { top: 8px; left: 12px; }
+        .marco-principal::after { top: 8px; right: 12px; }
+        .titulo-dorado {
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(180deg, #ffe0a3 0%, #d89b48 55%, #9e651e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 2.5px;
+            margin: 0 0 6px 0;
+            text-transform: uppercase;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.8));
+        }
+        .subtitulo-crema {
+            color: #e6d5be;
+            font-size: 14.5px;
+            margin: 0 0 14px 0;
+        }
+        canvas#canvasVelada {
+            background: radial-gradient(circle, #1e0f06 0%, #0b0401 100%);
+            border: 2px solid #8c5822;
+            border-radius: 12px;
+            display: block;
+            margin: 0 auto;
+            box-shadow: inset 0 0 40px #000, 0 5px 15px rgba(0,0,0,0.7);
+            cursor: none;
+        }
+        .btn-ancestral {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #6e3b16 0%, #3b1d08 100%);
+            color: #fff3de;
+            border: 1.5px solid #d89b48;
+            border-bottom: 4px solid #241003;
+            padding: 12px 28px;
+            font-family: 'Cinzel', serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-transform: uppercase;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 224, 163, 0.4);
+        }
+        .btn-ancestral::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -120%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 230, 170, 0.45), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.55s ease;
+        }
+        .btn-ancestral:hover {
+            background: linear-gradient(180deg, #8c4c1d 0%, #4f270b 100%);
+            border-color: #ffe0a3;
+            box-shadow: 0 8px 22px rgba(216, 155, 72, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+            transform: translateY(-3px);
+        }
+        .btn-ancestral:hover::after { left: 160%; }
+        .btn-ancestral:active {
+            transform: translateY(1px);
+            border-bottom-width: 2px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.8);
+        }
+        .overlay-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(8, 3, 1, 0.88);
+            backdrop-filter: blur(6px);
             display: flex; justify-content: center; align-items: center;
-            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            z-index: 100; transition: opacity 0.3s ease;
         }
-        .game-notification.active { opacity: 1; pointer-events: auto; }
-        .noti-box {
-            background: #4c4c4c;
-            padding: 40px; border-radius: 4px; max-width: 650px; width: 90%;
-            text-align: center; border: 4px solid #fff;
+        .oculto { opacity: 0; pointer-events: none; }
+        .tarjeta-modal {
+            position: relative;
+            background: linear-gradient(145deg, #301709 0%, #160903 100%);
+            border: 2px solid #d89b48;
+            border-radius: 16px;
+            padding: 32px 35px;
+            max-width: 580px; width: 92%;
+            text-align: center;
+            box-shadow: 0 25px 60px #000, 0 0 30px rgba(216, 155, 72, 0.25), inset 0 0 25px rgba(216, 155, 72, 0.15);
+            animation: entradaModal 0.35s ease-out;
         }
-        .noti-box.success { border-color: #5c0; box-shadow: 0 0 25px #5c0; color: #5c0; }
-        .noti-box.fail { border-color: #f33; box-shadow: 0 0 25px #f33; color: #f33; }
-        .noti-box p { color: #fff; font-size: 24px; line-height: 1.6; margin: 25px 0; }
-        
-        .btn-noti {
-            padding: 10px 30px; font-family: 'VT323', monospace; font-size: 24px;
-            font-weight: bold; background: #000; color: #fff; border: 3px solid white;
-            border-radius: 4px; cursor: pointer;
+        .tarjeta-modal::before {
+            content: "";
+            position: absolute;
+            top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 1px solid rgba(216, 155, 72, 0.25);
+            border-radius: 11px;
+            pointer-events: none;
+        }
+        .lista-reglas {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(201, 138, 62, 0.35);
+            border-left: 4px solid #d89b48;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 18px 0;
+            font-size: 14px;
+            line-height: 1.65;
+            color: #e6d5be;
+        }
+        .lista-reglas li { margin-bottom: 8px; }
+        .btn-opcion {
+            position: relative;
+            overflow: hidden;
+            display: block; width: 100%;
+            background: linear-gradient(90deg, rgba(66, 34, 12, 0.85) 0%, rgba(36, 17, 5, 0.9) 100%);
+            border: 1.5px solid #9c662b;
+            border-left: 5px solid #d89b48;
+            color: #f3e5d0;
+            padding: 14px 18px;
+            margin: 12px 0;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: left;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .btn-opcion:hover {
+            background: linear-gradient(90deg, #753d16 0%, #47220a 100%);
+            border-color: #ffe0a3;
+            transform: translateX(6px) scale(1.01);
+            box-shadow: 0 6px 18px rgba(216, 155, 72, 0.3);
+        }
+        .barra-inferior {
+            display: flex; justify-content: center; gap: 18px; margin-top: 16px;
         }
     </style>
 </head>
 <body>
 
-<!-- 🕹️ PANTALLA DE INICIO -->
-<div id="pantalla-inicio" class="overlay-gamer">
-    <div class="contenedor-instrucciones">
-        <h1 class="titulo-arcade">🧱 RITUAL: Velada Retro Craft</h1>
-        <h2 class="subtitulo-arcade">¡Hola, Aventurero <?php echo htmlspecialchars($nombre); ?>!</h2>
-        
-        <div class="bloque-pasos">
-            <h3>🎮 REGLAS DE LA ARENA:</h3>
+<canvas id="bg-brasas"></canvas>
+
+<!-- MODAL INICIO -->
+<div id="modal-inicio" class="overlay-modal">
+    <div class="tarjeta-modal">
+        <div style="font-size: 40px; margin-bottom: 6px; filter: drop-shadow(0 0 10px #d89b48);">🏔️</div>
+        <h2 class="titulo-dorado" style="font-size: 25px;">EL RITUAL DE CHIKÓN TOKOSHO</h2>
+        <p class="subtitulo-crema">Bienvenido a la Sierra de La Cañada, <strong><?php echo htmlspecialchars($nombre); ?></strong></p>
+        <div class="lista-reglas">
             <ul>
-                <li><span style="color:#ffcc00">🌟 FASE 1:</span> Une los ítems tradicionales arrastrando el cursor: <span style="color:#5c94fc">VELAS 🕯️</span> ➡️ <span style="color:#ff00ff">CACAO 🫘</span> ➡️ <span style="color:#fcb444">AGUARDIENTE 🍾</span>.</li>
-                <li><span style="color:#ffcc00">🔥 FASE 2:</span> ¡Los bloques flotarán! Mueve tu **Orbe de Diamante 💎** con el mouse para recolectar los 3 fragmentos sagrados antes de que se desvanezcan.</li>
-                <li><span style="color:#ff3366; font-weight:bold;">💣 PELIGRO TNT:</span> ¡Evita a toda costa los **Bloques de Celular TNT 📱**! Si chocas contra sus ondas expansivas rojas, perderás de inmediato.</li>
+                <li><strong>🔥 Misión de Acción:</strong> Mueve tu <strong>Llama Espiritual</strong> con el mouse para atrapar las ofrendas flotantes.</li>
+                <li><strong>📜 Orden Sagrado:</strong> Atrapa primero la que brilla en oro: <strong>1. Vela ➔ 2. Cacao ➔ 3. Copal ➔ 4. Vasija</strong>.</li>
+                <li><strong>💀 Cuidado con las Sombras:</strong> Esquiva los espíritus oscuros que patrullan el altar.</li>
+                <li><strong>🎓 Aprende Jugando:</strong> Cada ofrenda desbloquea un secreto de <em>Chikón Tokosho</em> (el Dueño del Cerro). ¡Contesta bien para ganar un <strong>Escudo Protector</strong>!</li>
             </ul>
         </div>
-        <button id="btn-comenzar" class="btn-comenzar">¡SPOWN JUEGO!</button>
+        <button class="btn-ancestral" onclick="comenzarPartida()">¡ENTRAR AL ALTAR!</button>
     </div>
 </div>
 
-<!-- 🏆 POPUPS DE CONTROL -->
-<div id="popup-juego" class="game-notification">
-    <div id="popup-contenido" class="noti-box">
-        <h2 id="popup-titulo" style="font-size: 32px; margin: 0; text-shadow: 2px 2px #000;"></h2>
-        <p id="popup-mensaje"></p>
-        <button class="btn-noti" onclick="cerrarNotificacion()">CONTINUAR</button>
+<!-- MODAL TRIVIA -->
+<div id="modal-trivia" class="overlay-modal oculto">
+    <div class="tarjeta-modal">
+        <div style="font-size: 36px; margin-bottom: 5px; filter: drop-shadow(0 0 10px #d89b48);">📜</div>
+        <h2 class="titulo-dorado" style="font-size: 22px;">SABIDURÍA DE LA CAÑADA</h2>
+        <p id="texto-pregunta" style="font-size: 15.5px; color: #fff; margin: 16px 0; line-height: 1.5;"></p>
+        <div id="contenedor-opciones"></div>
     </div>
 </div>
 
-<div class="container">
-    <h2>🧱 RITUAL: Velada de Alianzas (Edición Color Block)</h2>
-    <p id="instruccionesFase">Fase 1: Conecta los elementos arrastrando el mouse: <span style="color:#ffcc00">VELAS ➡️ CACAO ➡️ AGUARDIENTE</span></p>
-    
-    <canvas id="canvasVelada" width="850" height="500"></canvas>
+<!-- MODAL FINAL -->
+<div id="modal-final" class="overlay-modal oculto">
+    <div class="tarjeta-modal">
+        <div id="icono-final" style="font-size: 46px; margin-bottom: 8px; filter: drop-shadow(0 0 12px #d89b48);">🏆</div>
+        <h2 id="titulo-final" class="titulo-dorado" style="font-size: 24px;"></h2>
+        <p id="cuerpo-final" style="font-size: 15px; color: #e6d5be; margin: 16px 0; line-height: 1.6;"></p>
+        <button class="btn-ancestral" onclick="reiniciarJuego()">JUGAR DE NUEVO</button>
+    </div>
 </div>
 
+<!-- CONTENEDOR PRINCIPAL -->
+<div class="marco-principal">
+    <h1 class="titulo-dorado">DESAFÍO I: VELADA DE ALIANZAS</h1>
+    <p id="guia-objetivo" class="subtitulo-crema">Objetivo actual: Atrapa <strong style="color:#f0b25d;">1. LA VELA SAGRADA</strong> esquivando las sombras</p>
+    <canvas id="canvasVelada" width="800" height="420"></canvas>
+        <div class="barra-inferior">
+        <button class="btn-ancestral" onclick="reiniciarJuego()">REINICIAR RETO</button>
+        <button class="btn-ancestral" onclick="window.location.href='../tarjetas_juegos/canada.php'">VOLVER A JUEGOS</button>
+
+    </div>
+</div>
 <script>
-const cvs = document.getElementById("canvasVelada"), ctx = cvs.getContext("2d");
-let trazando = false, puntosRuta = [], pasoActual = 0;
-let faseJuego = 1; 
-let fragmentosRecolectados = 0;
-
-// Configuración de Bloques/Altares (Formatos Cuadrados y Bloques Estilo Minecraft/Mario)
-const altares = [
-    { x: 150, y: 250, r: 55, txt: "Velas 🕯️", id: 0, color: "#fcb444" },
-    { x: 425, y: 130, r: 55, txt: "Cacao 🫘", id: 1, color: "#ff77a8" },
-    { x: 700, y: 250, r: 55, txt: "Aguardiente 🍾", id: 2, color: "#5c94fc" },
-    { x: 425, y: 380, r: 50, txt: "📱 TNT", id: 99, color: "#ff3333" }
+// 1. FONDO DE BRASAS ANIMADAS
+const bgCanvas = document.getElementById('bg-brasas');
+const bgCtx = bgCanvas.getContext('2d');
+let brasas = new Array();
+function ajustarFondo() {
+bgCanvas.width = window.innerWidth;
+bgCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', ajustarFondo);
+ajustarFondo();
+for (let i = 0; i < 45; i++) {
+brasas.push({
+x: Math.random() * bgCanvas.width,
+y: Math.random() * bgCanvas.height,
+r: Math.random() * 2.5 + 1,
+vx: (Math.random() - 0.5) * 0.6,
+vy: -Math.random() * 0.8 - 0.3,
+alpha: Math.random()
+});
+}
+function animarBrasas() {
+bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+for (let i = 0; i < brasas.length; i++) {
+let b = brasas[i];
+b.x += b.vx;
+b.y += b.vy;
+if (b.y < 0) {
+b.y = bgCanvas.height;
+b.x = Math.random() * bgCanvas.width;
+}
+bgCtx.beginPath();
+bgCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+bgCtx.fillStyle = "rgba(235, 145, 52, " + b.alpha + ")";
+bgCtx.fill();
+}
+requestAnimationFrame(animarBrasas);
+}
+animarBrasas();
+// 2. MOTOR DEL JUEGO DE ACCIÓN Y APRENDIZAJE
+const cvs = document.getElementById("canvasVelada");
+const ctx = cvs.getContext("2d");
+let jugando = false;
+let vidas = 3;
+let sabiduria = 0;
+let escudoActivo = false;
+let invulnerable = false;
+let pasoOfrenda = 0;
+const jugador = { x: 400, y: 210, r: 16 };
+let estelaJugador = new Array();
+let particulas = new Array();
+let enemigos = new Array();
+const ofrendas = [
+{
+id: 0, nombre: "1. VELA", icono: "🕯️", x: 150, y: 120, r: 28, vx: 1.8, vy: 1.4, atrapada: false,
+pregunta: "En los relatos de Huautla de Jiménez (La Cañada), ¿quién es Chikón Tokosho?",
+opciones: ["El Dueño o Señor del Cerro, guardián sagrado de la naturaleza y las cuevas", "Un pirata que navegaba por los ríos de Oaxaca"],
+correcta: 0
+},
+{
+id: 1, nombre: "2. CACAO", icono: "🌰", x: 650, y: 120, r: 28, vx: -1.7, vy: 1.6, atrapada: false,
+pregunta: "¿Por qué se ofrecen semillas de CACAO en las veladas al Dueño del Cerro?",
+opciones: ["Porque simbolizan la riqueza de la tierra, respeto y petición de permiso", "Porque sirven para pintar las piedras del camino"],
+correcta: 0
+},
+{
+id: 2, nombre: "3. COPAL", icono: "🔥", x: 150, y: 310, r: 28, vx: 1.9, vy: -1.5, atrapada: false,
+pregunta: "¿Qué función tiene el humo del COPAL durante una velada tradicional mazateca?",
+opciones: ["Purificar el espacio y elevar las oraciones hacia los ancestros", "Ahuyentar a los pájaros del maíz"],
+correcta: 0
+},
+{
+id: 3, nombre: "4. VASIJA", icono: "🏺", x: 650, y: 310, r: 28, vx: -2.0, vy: -1.5, atrapada: false,
+pregunta: "Según la leyenda, ¿qué ocurre si alguien entra al cerro con avaricia y sin pedir permiso?",
+opciones: ["Chikón Tokosho lo encanta y queda atrapado dentro de la montaña", "Encuentra un cofre lleno de monedas de oro"],
+correcta: 0
+}
 ];
-
-let orbeJugador = { x: 425, y: 250, r: 16, color: "#00ffff" }; // Orbe de Diamante Celeste
-let fragmentosEspirituales = [];
-let enemigosCelulares = [];
-
-// Bloques de nubes decorativas estilo plataformas de juego
-let particulas = [];
-for (let i = 0; i < 20; i++) {
-    particulas.push({ x: Math.random() * cvs.width, y: Math.random() * cvs.height, w: Math.random() * 40 + 20, h: 10, speed: Math.random() * 0.3 + 0.1 });
+function comenzarPartida() {
+document.getElementById("modal-inicio").classList.add("oculto");
+reiniciarJuego();
 }
-
-document.getElementById('btn-comenzar').addEventListener('click', function() {
-    document.getElementById('pantalla-inicio').classList.add('ocultar-pantalla');
-});
-
-function lanzarNotificacion(titulo, mensaje, tipo) {
-    const popup = document.getElementById('popup-juego');
-    const contenido = document.getElementById('popup-contenido');
-    document.getElementById('popup-titulo').innerText = titulo;
-    document.getElementById('popup-mensaje').innerText = mensaje;
-    contenido.className = "noti-box " + (tipo === 'success' ? 'success' : 'fail');
-    popup.classList.add('active');
+function reiniciarJuego() {
+document.getElementById("modal-final").classList.add("oculto");
+document.getElementById("modal-trivia").classList.add("oculto");
+vidas = 3;
+sabiduria = 0;
+pasoOfrenda = 0;
+escudoActivo = false;
+invulnerable = false;
+particulas = new Array();
+estelaJugador = new Array();
+for (let i = 0; i < ofrendas.length; i++) {
+ofrendas[i].atrapada = false;
+ofrendas[i].x = (i % 2 === 0) ? 140 : 660;
+ofrendas[i].y = (i < 2) ? 110 : 320;
 }
-
-function cerrarNotificacion() {
-    document.getElementById('popup-juego').classList.remove('active');
-    if (faseJuego === 2 && fragmentosRecolectados === 0) {
-        puntosRuta = [];
-    } else {
-        reiniciarJuegoTotal();
-    }
+enemigos = [
+{ x: 400, y: 80, r: 22, vx: 3.2, vy: 2.4 },
+{ x: 400, y: 340, r: 22, vx: -3.0, vy: -2.6 },
+{ x: 250, y: 210, r: 20, vx: 2.5, vy: -2.8 }
+];
+actualizarGuia();
+jugando = true;
 }
-
-function reiniciarJuegoTotal() {
-    trazando = false; puntosRuta = []; pasoActual = 0; faseJuego = 1;
-    fragmentosRecolectados = 0; fragmentosEspirituales = []; enemigosCelulares = [];
-    document.getElementById("instruccionesFase").innerHTML = 'Fase 1: Conecta los elementos arrastrando el mouse: <span style="color:#ffcc00">VELAS ➡️ CACAO ➡️ AGUARDIENTE</span>';
+function actualizarGuia() {
+if (pasoOfrenda < ofrendas.length) {
+document.getElementById("guia-objetivo").innerHTML =
+"Siguiente objetivo: Atrapa " + ofrendas[pasoOfrenda].nombre + " " + ofrendas[pasoOfrenda].icono + " (evita las sombras)";
 }
-
-function iniciarFaseArcade() {
-    faseJuego = 2;
-    fragmentosRecolectados = 0;
-    document.getElementById("instruccionesFase").innerHTML = '🔥 <span style="color:#ffcc00">¡FASE DE ACCIÓN!</span> Absorbe los bloques flotantes y mantente lejos de los celulares TNT.';
-
-    altares.forEach(a => {
-        if (a.id !== 99) {
-            fragmentosEspirituales.push({
-                x: a.x, y: a.y, r: 28, txt: a.txt, color: a.color,
-                vX: (Math.random() * 2 + 1.5) * (Math.random() > 0.5 ? 1 : -1),
-                vY: (Math.random() * 2 + 1.5) * (Math.random() > 0.5 ? 1 : -1)
-            });
-        }
-    });
-
-    for (let i = 0; i < 2; i++) {
-        enemigosCelulares.push({
-x: 425, y: 380 + (i * 20), r: 26, txt: "📱 TNT", color: "#ff3333",
-vX: (Math.random() * 3 + 2) * (Math.random() > 0.5 ? 1 : -1),
-vY: (Math.random() * 3 + 2) * (Math.random() > 0.5 ? 1 : -1)
+}
+function crearChispas(x, y, color, cantidad) {
+for (let i = 0; i < cantidad; i++) {
+particulas.push({
+x: x, y: y,
+vx: (Math.random() - 0.5) * 7,
+vy: (Math.random() - 0.5) * 7,
+vida: 35,
+color: color
 });
 }
 }
-cvs.onmousedown = (e) => {
-if (faseJuego !== 1) return;
-let rect = cvs.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
-if (Math.hypot(mx - altares[0].x, my - altares[0].y) < altares[0].r && pasoActual === 0) {
-trazando = true; puntosRuta = [{x: mx, y: my}];
+function abrirPregunta(ofrenda) {
+jugando = false;
+document.getElementById("texto-pregunta").innerText = ofrenda.pregunta;
+const cont = document.getElementById("contenedor-opciones");
+cont.innerHTML = "";
+for (let i = 0; i < ofrenda.opciones.length; i++) {
+const btn = document.createElement("button");
+btn.className = "btn-opcion";
+btn.innerText = ofrenda.opciones[i];
+btn.onclick = function() {
+document.getElementById("modal-trivia").classList.add("oculto");
+if (i === ofrenda.correcta) {
+sabiduria += 25;
+escudoActivo = true;
+crearChispas(jugador.x, jugador.y, "#40e0d0", 25);
+} else {
+sabiduria += 5;
+}
+if (pasoOfrenda >= ofrendas.length) {
+mostrarFinal(true);
+} else {
+actualizarGuia();
+invulnerable = true;
+setTimeout(function() { invulnerable = false; }, 1000);
+jugando = true;
 }
 };
-cvs.onmousemove = (e) => {
-let rect = cvs.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
-if (faseJuego === 1) {
-if (!trazando) return;
-puntosRuta.push({x: mx, y: my});
-altares.forEach(a => {
-if (Math.hypot(mx - a.x, my - a.y) < a.r) {
-if (a.id === 99) {
-document.body.classList.add('glitch-flash');
-setTimeout(() => document.body.classList.remove('glitch-flash'), 500);
-lanzarNotificacion("💣 ¡BOOM! DETONADO 💣", "Chocaste con el Bloque Celular Corrupto. ¡El rezo fue saboteado!", "fail");
-} else if (a.id === 1 && pasoActual === 0) {
-pasoActual = 1;
-} else if (a.id === 2 && pasoActual === 1) {
-trazando = false;
-lanzarNotificacion("🌟 ¡STAGE CLEAR! 🌟", "¡Conexiones hechas! Prepárate para el modo recolección a toda velocidad.", "success");
-iniciarFaseArcade();
+cont.appendChild(btn);
 }
+document.getElementById("modal-trivia").classList.remove("oculto");
 }
-});
-} else if (faseJuego === 2) {
-orbeJugador.x = mx; orbeJugador.y = my;
+function mostrarFinal(victoria) {
+jugando = false;
+const icono = document.getElementById("icono-final");
+const titulo = document.getElementById("titulo-final");
+const cuerpo = document.getElementById("cuerpo-final");
+if (victoria) {
+icono.innerText = "👑";
+titulo.innerText = "¡VELADA COMPLETADA CON HONOR!";
+cuerpo.innerText = "Has ofrendado correctamente a Chikón Tokosho y aprendido los secretos sagrados de La Cañada.\n\nSabiduría Ancestral obtenida: " + sabiduria + " PTS";
+} else {
+icono.innerText = "🌑";
+titulo.innerText = "ESPÍRITU DISPERSADO";
+cuerpo.innerText = "Las sombras del cerro apagaron tu llama antes de terminar la velada. ¡Inténtalo de nuevo y demuestra tu destreza!";
 }
+document.getElementById("modal-final").classList.remove("oculto");
+}
+cvs.onmousemove = function(e) {
+const rect = cvs.getBoundingClientRect();
+jugador.x = e.clientX - rect.left;
+jugador.y = e.clientY - rect.top;
 };
-cvs.onmouseup = () => { if (faseJuego === 1) { trazando = false; if(pasoActual < 2) puntosRuta = []; } };
-// Dibuja cuadros con bordes pixelados en lugar de círculos lisos aburridos
-function dibujarBloquePixel(x, y, r, color, txt, esMalo = false) {
+function dibujarCirculoRitual(x, y, r, icono, etiqueta, estado) {
 ctx.save();
-let size = r * 2;
-// Sombra de bloque 2D sólida clásica de Mario/Minecraft
-ctx.fillStyle = "rgba(0,0,0,0.3)";
-ctx.fillRect(x - r + 6, y - r + 6, size, size);
-// Bloque principal
-ctx.fillStyle = color;
-ctx.fillRect(x - r, y - r, size, size);
-// Bordes internos de relieve pixelado
-ctx.strokeStyle = esMalo ? "#7a0000" : "#ffffff";
-ctx.lineWidth = 4;
-ctx.strokeRect(x - r + 2, y - r + 2, size - 4, size - 4);
+let colorBorde = "#6e471b";
+let colorFondo = "#1c0e06";
+let brillo = 0;
+if (estado === "activo") {
+colorBorde = "#f0b25d";
+colorFondo = "#361c0a";
+brillo = 18;
+} else if (estado === "peligro") {
+colorBorde = "#d93838";
+colorFondo = "#2e0808";
+brillo = 12;
+}
+if (brillo > 0) {
+ctx.shadowBlur = brillo;
+ctx.shadowColor = colorBorde;
+}
+ctx.beginPath();
+ctx.arc(x, y, r, 0, Math.PI * 2);
+ctx.fillStyle = colorFondo;
+ctx.fill();
+ctx.lineWidth = (estado === "activo") ? 3 : 1.5;
+ctx.strokeStyle = colorBorde;
+ctx.stroke();
+ctx.shadowBlur = 0;
+ctx.font = (r * 0.75) + "px Arial";
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+ctx.fillText(icono, x, y);
+if (etiqueta) {
+ctx.fillStyle = (estado === "activo") ? "#f0b25d" : "#8c6d4f";
+ctx.font = "bold 11px 'Cinzel', serif";
+ctx.fillText(etiqueta, x, y + r + 14);
+}
 ctx.restore();
-ctx.fillStyle = "#ffffff"; ctx.font = "20px 'VT323'"; ctx.textAlign = "center";
-ctx.fillText(txt, x, y + 6);
 }
-function dibujar() {
+function loopJuego() {
 ctx.clearRect(0, 0, cvs.width, cvs.height);
-// Renderizado de plataformas/bloques nubes flotantes de fondo
-particulas.forEach(p => {
-p.x -= p.speed; if (p.x < -p.w) p.x = cvs.width;
-ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
-ctx.fillRect(p.x, p.y, p.w, p.h);
-});
-if (faseJuego === 1) {
-// --- MODO FASE 1: CONEXIÓN EN BLOQUES ---
-altares.forEach(a => {
-dibujarBloquePixel(a.x, a.y, a.r, a.color, a.txt, a.id === 99);
-});
-// Hilo de energía láser de Diamante
-if (puntosRuta.length > 1) {
 ctx.save();
-ctx.strokeStyle = "#00ffff"; ctx.lineWidth = 6; ctx.lineCap = "square";
-ctx.beginPath(); ctx.moveTo(puntosRuta[0].x, puntosRuta[0].y);
-for (let i = 1; i < puntosRuta.length; i++) { ctx.lineTo(puntosRuta[i].x, puntosRuta[i].y); }
+ctx.beginPath();
+ctx.arc(400, 210, 140, 0, Math.PI * 2);
+ctx.strokeStyle = "rgba(184, 125, 59, 0.12)";
+ctx.lineWidth = 2;
 ctx.stroke();
 ctx.restore();
+if (jugando) {
+estelaJugador.push({ x: jugador.x, y: jugador.y, r: jugador.r * 0.7 });
+if (estelaJugador.length > 10) estelaJugador.shift();
+for (let i = 0; i < ofrendas.length; i++) {
+let o = ofrendas[i];
+if (o.atrapada) continue;
+o.x += o.vx;
+o.y += o.vy;
+if (o.x - o.r < 15 || o.x + o.r > cvs.width - 15) o.vx *= -1;
+if (o.y - o.r < 45 || o.y + o.r > cvs.height - 25) o.vy *= -1;
+if (o.id === pasoOfrenda && Math.hypot(jugador.x - o.x, jugador.y - o.y) < jugador.r + o.r) {
+o.atrapada = true;
+pasoOfrenda++;
+crearChispas(o.x, o.y, "#f0b25d", 25);
+abrirPregunta(o);
 }
-} else if (faseJuego === 2) {
-// --- MODO FASE 2: ACCIÓN ARCADE ---
-fragmentosEspirituales.forEach((f, index) => {
-f.x += f.vX; f.y += f.vY;
-if (f.x - f.r < 0 || f.x + f.r > cvs.width) f.vX *= -1;
-if (f.y - f.r < 0 || f.y + f.r > cvs.height) f.vY *= -1;
-dibujarBloquePixel(f.x, f.y, f.r, f.color, f.txt.split(" ")[1]);
-if (Math.hypot(orbeJugador.x - f.x, orbeJugador.y - f.y) < orbeJugador.r + f.r) {
-fragmentosEspirituales.splice(index, 1);
-fragmentosRecolectados++;
-if (fragmentosRecolectados === 3) {
-lanzarNotificacion("👑 ¡VICTORIA TOTAL! 👑", "¡Nivel Superado! Conseguiste todos los bloques de la alianza sin detonar las amenazas.", "success");
+}
+for (let i = 0; i < enemigos.length; i++) {
+let en = enemigos[i];
+en.x += en.vx;
+en.y += en.vy;
+if (en.x - en.r < 10 || en.x + en.r > cvs.width - 10) en.vx *= -1;
+if (en.y - en.r < 45 || en.y + en.r > cvs.height - 10) en.vy *= -1;
+if (!invulnerable && Math.hypot(jugador.x - en.x, jugador.y - en.y) < jugador.r + en.r - 4) {
+if (escudoActivo) {
+escudoActivo = false;
+invulnerable = true;
+crearChispas(jugador.x, jugador.y, "#40e0d0", 20);
+setTimeout(function() { invulnerable = false; }, 1200);
+} else {
+vidas--;
+invulnerable = true;
+crearChispas(jugador.x, jugador.y, "#ff4d4d", 25);
+if (vidas <= 0) {
+mostrarFinal(false);
+} else {
+setTimeout(function() { invulnerable = false; }, 1400);
 }
 }
-});
-enemigosCelulares.forEach(e => {
-e.x += e.vX; e.y += e.vY;
-if (e.x - e.r < 0 || e.x + e.r > cvs.width) e.vX *= -1;
-if (e.y - e.r < 0 || e.y + e.r > cvs.height) e.vY *= -1;
-// Bloque de celular enemigo parpadea en rojo/negro simulando TNT a punto de estallar
-let tntColor = (Math.floor(Date.now() / 200) % 2 === 0) ? "#ff3333" : "#000000";
-dibujarBloquePixel(e.x, e.y, e.r, tntColor, "💥 TNT", true);
-if (Math.hypot(orbeJugador.x - e.x, orbeJugador.y - e.y) < orbeJugador.r + e.r) {
-document.body.classList.add('glitch-flash');
-setTimeout(() => document.body.classList.remove('glitch-flash'), 500);
-lanzarNotificacion("💥 ¡GAME OVER! 💥", "¡El Bloque TNT explotó cerca de ti! Reajusta tus reflejos tácticos.", "fail");
 }
-});
-// Orbe Cuadrado de Diamante del Jugador
+}
+}
+for (let i = 0; i < estelaJugador.length; i++) {
+let st = estelaJugador[i];
+ctx.beginPath();
+ctx.arc(st.x, st.y, st.r * (i / estelaJugador.length), 0, Math.PI * 2);
+ctx.fillStyle = escudoActivo ? "rgba(64, 224, 208, 0.25)" : "rgba(240, 178, 93, 0.25)";
+ctx.fill();
+}
+for (let i = 0; i < ofrendas.length; i++) {
+let o = ofrendas[i];
+if (o.atrapada) continue;
+let estado = (o.id === pasoOfrenda) ? "activo" : "inactivo";
+dibujarCirculoRitual(o.x, o.y, o.r, o.icono, o.nombre, estado);
+}
+for (let i = 0; i < enemigos.length; i++) {
+let en = enemigos[i];
+dibujarCirculoRitual(en.x, en.y, en.r, "💀", "", "peligro");
+}
+if (!invulnerable || Math.floor(Date.now() / 90) % 2 === 0) {
 ctx.save();
-ctx.fillStyle = orbeJugador.color;
-ctx.fillRect(orbeJugador.x - orbeJugador.r, orbeJugador.y - orbeJugador.r, orbeJugador.r * 2, orbeJugador.r * 2);
-ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
-ctx.strokeRect(orbeJugador.x - orbeJugador.r, orbeJugador.y - orbeJugador.r, orbeJugador.r * 2, orbeJugador.r * 2);
+if (escudoActivo) {
+ctx.beginPath();
+ctx.arc(jugador.x, jugador.y, jugador.r + 8, 0, Math.PI * 2);
+ctx.strokeStyle = "#40e0d0";
+ctx.lineWidth = 2.5;
+ctx.stroke();
+}
+dibujarCirculoRitual(jugador.x, jugador.y, jugador.r, "🔥", "", "activo");
 ctx.restore();
-ctx.fillStyle = "#ffffff"; ctx.font = "28px 'VT323'"; ctx.textAlign = "left";
-ctx.fillText("BLOQUES RECOLECTADOS: " + fragmentosRecolectados + "/3", 30, 45);
 }
-requestAnimationFrame(dibujar);
+for (let i = particulas.length - 1; i >= 0; i--) {
+let p = particulas[i];
+p.x += p.vx;
+p.y += p.vy;
+p.vida--;
+ctx.fillStyle = p.color;
+ctx.globalAlpha = p.vida / 35;
+ctx.fillRect(p.x, p.y, 4, 4);
+ctx.globalAlpha = 1;
+if (p.vida <= 0) particulas.splice(i, 1);
 }
-dibujar();
+ctx.fillStyle = "#d89b48";
+ctx.font = "bold 14px 'Cinzel', serif";
+ctx.textAlign = "left";
+ctx.fillText("OFRENDAS: " + pasoOfrenda + " / 4   |   SABIDURÍA: " + sabiduria + " PTS", 20, 28);
+ctx.textAlign = "right";
+let textoVidas = "";
+for (let v = 0; v < 3; v++) {
+textoVidas += (v < vidas) ? "🔥 " : "🌑 ";
+}
+if (escudoActivo) textoVidas += " [🛡️ ESCUDO]";
+ctx.fillText(textoVidas, cvs.width - 20, 28);
+requestAnimationFrame(loopJuego);
+}
+loopJuego();
+
+
 </script>
 </body>
 </html>

@@ -206,11 +206,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     position: relative;
     z-index: 2;
 }
+#escenarioDinamico {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.login-box {
+    background: rgba(24, 11, 5, 0.52) !important;
+    backdrop-filter: blur(18px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(135%) !important;
+    border: 1.5px solid rgba(254, 206, 121, 0.45) !important;
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(254, 206, 121, 0.08) !important;
+}
 
 
   </style>
 </head>
 <body>
+    <canvas id="escenarioDinamico"></canvas>
+
+    
      <pointer-particles style="position: absolute; 
  top: 0;
   left: 0;
@@ -344,7 +364,395 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }, 400);
         });
     </script>
-    <script src="js/binu.js?v=4"></script>
+  <script src="js/binu.js?v=3"></script>
+  <script>
+const canvas = document.getElementById('escenarioDinamico');
+const ctx = canvas.getContext('2d');
+let w, h, t = 0, mouse = { x: 0, y: 0 };
+
+let pantallaActual = <?php echo !empty($error) ? "'faroles'" : "'paisaje'"; ?>;
+
+function ajustar() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', ajustar);
+window.addEventListener('mousemove', e => {
+    mouse.x = (e.clientX / w - 0.5) * 30;
+    mouse.y = (e.clientY / h - 0.5) * 25;
+});
+ajustar();
+
+const btnEmp = document.getElementById('btnEmpezar');
+if (btnEmp) btnEmp.addEventListener('click', () => { pantallaActual = 'faroles'; });
+
+const btnCuenta = document.getElementById('btn-profa-login');
+if (btnCuenta) btnCuenta.addEventListener('click', () => { pantallaActual = 'portal'; });
+
+// --- FUNCIONES AUXILIARES DE OAXACA ---
+function dibujarAgave(x, y, escala) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(escala, escala);
+    ctx.fillStyle = '#070201';
+    for (let i = -3; i <= 3; i++) {
+        ctx.save();
+        ctx.rotate(i * 0.25);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(-8, -45, 0, -90 + Math.abs(i) * 10);
+        ctx.quadraticCurveTo(8, -45, 0, 0);
+        ctx.fill();
+        ctx.restore();
+    }
+    ctx.restore();
+}
+
+// --- PANTALLA 1: PAISAJE NOCTURNO MÁGICO DE OAXACA ---
+let fugaces = [];
+const estrellasFijas = Array.from({ length: 35 }, () => ({
+    x: Math.random(),
+    y: Math.random() * 0.55,
+    r: 0.7 + Math.random() * 1.1,
+    fase: Math.random() * Math.PI * 2
+}));
+
+const espiritusOaxaca = Array.from({ length: 12 }, (_, i) => ({
+    x: Math.random(),
+    y: 0.5 + Math.random() * 0.4,
+    vy: 0.0004 + Math.random() * 0.0005,
+    tam: 8 + Math.random() * 9,
+    tipo: i % 2, // 0: rombo textil, 1: mariposa espiritual
+    fase: Math.random() * Math.PI * 2
+}));
+
+function dibujarPaisaje() {
+    // 1. Cielo nocturno con calidez en el horizonte
+    const cielo = ctx.createLinearGradient(0, 0, 0, h);
+    cielo.addColorStop(0, '#070201');
+    cielo.addColorStop(0.5, '#261005');
+    cielo.addColorStop(0.82, '#4A1E0A');
+    cielo.addColorStop(1, '#0C0401');
+    ctx.fillStyle = cielo;
+    ctx.fillRect(0, 0, w, h);
+
+    // 2. Estrellas fijas titilando en lo alto
+    estrellasFijas.forEach(e => {
+        const brillo = 0.25 + Math.sin(t * 2.5 + e.fase) * 0.2;
+        ctx.fillStyle = `rgba(255, 248, 220, ${brillo})`;
+        ctx.beginPath();
+        ctx.arc(e.x * w - mouse.x * 0.15, e.y * h - mouse.y * 0.15, e.r, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    // 3. Luna elegante con halo dorado y anillo místico
+    const lx = w * 0.81 - mouse.x * 0.3;
+    const ly = h * 0.22 - mouse.y * 0.3;
+    const halo = ctx.createRadialGradient(lx, ly, 15, lx, ly, 170);
+    halo.addColorStop(0, 'rgba(254, 206, 121, 0.42)');
+    halo.addColorStop(0.45, 'rgba(190, 75, 22, 0.16)');
+    halo.addColorStop(1, 'transparent');
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(lx, ly, 170, 0, Math.PI * 2); ctx.fill();
+
+    ctx.strokeStyle = 'rgba(254, 206, 121, 0.18)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(lx, ly, 52, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.save();
+    ctx.shadowColor = '#FECE79';
+    ctx.shadowBlur = 28;
+    const gradLuna = ctx.createRadialGradient(lx - 10, ly - 10, 4, lx, ly, 36);
+    gradLuna.addColorStop(0, '#FFFDF9');
+    gradLuna.addColorStop(0.65, '#FECE79');
+    gradLuna.addColorStop(1, '#C97A22');
+    ctx.fillStyle = gradLuna;
+    ctx.beginPath(); ctx.arc(lx, ly, 36, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // 4. Lluvia suave de estrellas fugaces
+    if (fugaces.length < 3 && Math.random() < 0.035) {
+        fugaces.push({
+            x: Math.random() * w * 0.75,
+            y: Math.random() * h * 0.25,
+            vx: 9 + Math.random() * 5,
+            vy: 3.5 + Math.random() * 2,
+            len: 0,
+            maxLen: 160 + Math.random() * 80,
+            alpha: 1
+        });
+    }
+
+    for (let i = fugaces.length - 1; i >= 0; i--) {
+        const f = fugaces[i];
+        const colaX = f.x - f.vx * (f.len / 12);
+        const colaY = f.y - f.vy * (f.len / 12);
+
+        const grad = ctx.createLinearGradient(colaX, colaY, f.x, f.y);
+        grad.addColorStop(0, 'transparent');
+        grad.addColorStop(0.7, `rgba(254, 206, 121, ${f.alpha * 0.6})`);
+        grad.addColorStop(1, `rgba(255, 252, 235, ${f.alpha})`);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(colaX, colaY);
+        ctx.lineTo(f.x, f.y);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        f.x += f.vx;
+        f.y += f.vy;
+        f.len = Math.min(f.maxLen, f.len + 14);
+        f.alpha -= 0.015;
+
+        if (f.alpha <= 0 || f.x > w + 100 || f.y > h * 0.65) {
+            fugaces.splice(i, 1);
+        }
+    }
+
+    // 5. Símbolos oaxaqueños (rombos y mariposas) elevándose desde el valle
+    espiritusOaxaca.forEach(s => {
+        s.y -= s.vy;
+        if (s.y < 0.15) {
+            s.y = 0.82;
+            s.x = 0.1 + Math.random() * 0.8;
+        }
+        const progreso = 1 - ((s.y - 0.15) / 0.67);
+        const alpha = Math.sin(Math.max(0, Math.min(1, progreso)) * Math.PI) * 0.38;
+        if (alpha > 0.01) {
+            ctx.save();
+            ctx.translate(s.x * w + Math.sin(t * 1.5 + s.fase) * 16, s.y * h);
+            ctx.strokeStyle = `rgba(254, 206, 121, ${alpha})`;
+            ctx.fillStyle = `rgba(254, 206, 121, ${alpha * 0.35})`;
+            ctx.lineWidth = 1.2;
+
+            if (s.tipo === 0) {
+                ctx.rotate(Math.PI / 4);
+                ctx.strokeRect(-s.tam / 2, -s.tam / 2, s.tam, s.tam);
+            } else {
+                const aleteo = Math.sin(t * 5 + s.fase) * 0.3 + 0.8;
+                ctx.scale(aleteo, 1);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(-s.tam, -s.tam * 0.8, -s.tam * 0.7, s.tam * 0.4);
+                ctx.quadraticCurveTo(-s.tam * 0.3, s.tam * 0.8, 0, s.tam * 0.2);
+                ctx.quadraticCurveTo(s.tam * 0.3, s.tam * 0.8, s.tam * 0.7, s.tam * 0.4);
+                ctx.quadraticCurveTo(s.tam, -s.tam * 0.8, 0, 0);
+                ctx.fill();
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+    });
+
+    // 6. Montañas lejanas con filo iluminado
+    const yFondo = h * 0.72;
+    ctx.fillStyle = '#240E05';
+    ctx.beginPath();
+    ctx.moveTo(0, h); ctx.lineTo(0, yFondo);
+    ctx.lineTo(w * 0.22 - mouse.x * 0.3, yFondo - 90);
+    ctx.lineTo(w * 0.48 - mouse.x * 0.3, yFondo - 20);
+    ctx.lineTo(w * 0.76 - mouse.x * 0.3, yFondo - 110);
+    ctx.lineTo(w, yFondo - 30);
+    ctx.lineTo(w, h); ctx.fill();
+    ctx.strokeStyle = 'rgba(254, 185, 95, 0.16)';
+    ctx.lineWidth = 1.2; ctx.stroke();
+
+    // 7. Neblina dorada suave entre las cordilleras
+    const niebla = ctx.createLinearGradient(0, yFondo - 40, 0, h * 0.85);
+    niebla.addColorStop(0, 'transparent');
+    niebla.addColorStop(0.5, 'rgba(254, 195, 110, 0.09)');
+    niebla.addColorStop(1, 'transparent');
+    ctx.fillStyle = niebla;
+    ctx.fillRect(0, yFondo - 40, w, h * 0.25);
+
+    // 8. Haz de luz mística sobre la pirámide
+    const tx = w * 0.25 - mouse.x * 0.6, yLej = h * 0.80;
+    const haz = ctx.createLinearGradient(tx, yLej - 220, tx, yLej);
+    haz.addColorStop(0, 'transparent');
+    haz.addColorStop(1, `rgba(254, 206, 121, ${0.14 + Math.sin(t * 2) * 0.04})`);
+    ctx.fillStyle = haz;
+    ctx.beginPath();
+    ctx.moveTo(tx - 18, yLej - 220); ctx.lineTo(tx + 18, yLej - 220);
+    ctx.lineTo(tx + 80, yLej); ctx.lineTo(tx - 80, yLej);
+    ctx.fill();
+
+    // 9. Cerro medio + Pirámide Zapoteca con antorchas
+    ctx.fillStyle = '#160802';
+    ctx.beginPath();
+    ctx.moveTo(0, h); ctx.lineTo(0, yLej);
+    ctx.quadraticCurveTo(w * 0.30 - mouse.x * 0.6, yLej - 75, w * 0.68 - mouse.x * 0.6, yLej - 15);
+    ctx.lineTo(w, yLej - 40); ctx.lineTo(w, h); ctx.fill();
+    ctx.strokeStyle = 'rgba(254, 195, 110, 0.18)';
+    ctx.lineWidth = 1.2; ctx.stroke();
+
+    const ty = yLej - 34;
+    ctx.fillStyle = '#0D0401';
+    ctx.beginPath();
+    ctx.moveTo(tx - 85, ty); ctx.lineTo(tx - 62, ty - 25); ctx.lineTo(tx - 45, ty - 48);
+    ctx.lineTo(tx + 45, ty - 48); ctx.lineTo(tx + 62, ty - 25); ctx.lineTo(tx + 85, ty);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(254, 206, 121, 0.25)';
+    ctx.lineWidth = 1; ctx.stroke();
+
+    ctx.fillStyle = '#0D0401';
+    ctx.fillRect(tx - 26, ty - 68, 52, 20);
+    ctx.fillStyle = 'rgba(254, 206, 121, 0.85)';
+    ctx.fillRect(tx - 5, ty - 62, 10, 14);
+
+    const fuego = 0.6 + Math.sin(t * 10) * 0.3;
+    ctx.fillStyle = `rgba(255, 190, 70, ${fuego})`;
+    ctx.beginPath();
+    ctx.arc(tx - 32, ty - 52, 3, 0, Math.PI * 2);
+    ctx.arc(tx + 32, ty - 52, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 10. Cerro cercano + Magueyes de Oaxaca
+    const yCer = h * 0.88;
+    ctx.fillStyle = '#080301';
+    ctx.beginPath();
+    ctx.moveTo(0, h); ctx.lineTo(0, yCer + 10);
+    ctx.quadraticCurveTo(w * 0.5 - mouse.x * 1.1, yCer - 30, w, yCer - 55);
+    ctx.lineTo(w, h); ctx.fill();
+    ctx.strokeStyle = 'rgba(254, 206, 121, 0.32)';
+    ctx.lineWidth = 1.8; ctx.stroke();
+
+    dibujarAgave(w * 0.08 - mouse.x * 1.3, yCer + 18, 1.15);
+    dibujarAgave(w * 0.14 - mouse.x * 1.3, yCer + 26, 0.75);
+    dibujarAgave(w * 0.91 - mouse.x * 1.3, yCer - 38, 1.25);
+}
+
+// --- PANTALLA 2: FAROLES REALISTAS CON LLAMA INTERIOR Y PROFUNDIDAD 3D ---
+const faroles = Array.from({ length: 24 }, () => {
+    const z = 0.35 + Math.random() * 0.65;
+    return {
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        z, vy: 0.28 + z * 0.45,
+        fase: Math.random() * Math.PI * 2,
+        tono: Math.random() > 0.35 ? '254, 190, 85' : '235, 105, 45'
+    };
+});
+
+function dibujarFaroles() {
+
+const fondo = ctx.createRadialGradient(w * 0.5, h * 0.6, 50, w * 0.5, h * 0.5, w * 0.8);
+fondo.addColorStop(0, '#2B1206');
+fondo.addColorStop(0.6, '#140702');
+fondo.addColorStop(1, '#080301');
+ctx.fillStyle = fondo;
+ctx.fillRect(0, 0, w, h);
+faroles.sort((a, b) => a.z - b.z);
+faroles.forEach(f => {
+f.y -= f.vy;
+if (f.y < -60) { f.y = h + 60; f.x = Math.random() * w; }
+const ancho = 26 * f.z;
+const alto = 36 * f.z;
+const x = f.x + Math.sin(t + f.fase) * 18 * f.z - mouse.x * f.z;
+const y = f.y - mouse.y * f.z;
+const parpadeo = 0.85 + Math.sin(t * 6 + f.fase) * 0.15;
+ctx.save();
+ctx.translate(x, y);
+ctx.rotate(Math.sin(t * 1.2 + f.fase) * 0.06);
+// Halo de luz cálida alrededor del farol
+const aura = ctx.createRadialGradient(0, 0, ancho * 0.2, 0, 0, alto * 1.8);
+aura.addColorStop(0, `rgba(${f.tono}, ${0.28 * f.z * parpadeo})`);
+aura.addColorStop(1, 'transparent');
+ctx.fillStyle = aura;
+ctx.beginPath(); ctx.arc(0, 0, alto * 1.8, 0, Math.PI * 2); ctx.fill();
+// Cuerpo de papel traslúcido iluminado desde la base hacia arriba
+const grad = ctx.createLinearGradient(0, -alto / 2, 0, alto / 2);
+grad.addColorStop(0, `rgba(140, 45, 15, ${0.75 * f.z})`);
+grad.addColorStop(0.65, `rgba(${f.tono}, ${0.85 * f.z * parpadeo})`);
+grad.addColorStop(1, `rgba(255, 250, 220, ${0.95 * f.z * parpadeo})`);
+ctx.fillStyle = grad;
+ctx.beginPath();
+ctx.moveTo(-ancho * 0.38, -alto / 2);
+ctx.lineTo(ancho * 0.38, -alto / 2);
+ctx.lineTo(ancho * 0.5, alto * 0.25);
+ctx.lineTo(ancho * 0.32, alto / 2);
+ctx.lineTo(-ancho * 0.32, alto / 2);
+ctx.lineTo(-ancho * 0.5, alto * 0.25);
+ctx.closePath();
+ctx.fill();
+// Pequeña llama blanca brillante en la base del farol
+ctx.fillStyle = `rgba(255, 255, 240, ${0.92 * f.z})`;
+ctx.beginPath();
+ctx.arc(0, alto * 0.38, ancho * 0.14, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
+});
+// Silueta sutil de tejados coloniales e iglesia en la parte baja
+const yPueblo = h * 0.90;
+ctx.fillStyle = '#090301';
+ctx.beginPath();
+ctx.moveTo(0, h); ctx.lineTo(0, yPueblo);
+ctx.lineTo(w * 0.12, yPueblo); ctx.lineTo(w * 0.18, yPueblo - 25); ctx.lineTo(w * 0.24, yPueblo);
+ctx.lineTo(w * 0.72, yPueblo);
+ctx.arc(w * 0.78, yPueblo, 35, Math.PI, 0);
+ctx.lineTo(w * 0.84, yPueblo - 45); ctx.lineTo(w * 0.86, yPueblo - 60); ctx.lineTo(w * 0.88, yPueblo - 45);
+ctx.lineTo(w * 0.88, yPueblo); ctx.lineTo(w, yPueblo + 10);
+ctx.lineTo(w, h); ctx.fill();
+}
+// --- PANTALLA 3: PORTAL ANCESTRAL DE OCHO SUSURROS ---
+function dibujarPortal() {
+const cx = w / 2 + mouse.x * 0.5;
+const cy = h / 2 + mouse.y * 0.5;
+const radioBase = Math.min(w, h) * 0.46;
+const fondo = ctx.createRadialGradient(cx, cy, 30, cx, cy, radioBase * 1.8);
+fondo.addColorStop(0, '#3B190A');
+fondo.addColorStop(0.55, '#170903');
+fondo.addColorStop(1, '#070201');
+ctx.fillStyle = fondo;
+ctx.fillRect(0, 0, w, h);
+// Estrella geométrica de 8 puntas girando detrás del formulario
+ctx.save();
+ctx.translate(cx, cy);
+ctx.rotate(t * 0.18);
+ctx.strokeStyle = 'rgba(254, 206, 121, 0.16)';
+ctx.lineWidth = 1.5;
+for (let k = 0; k < 2; k++) {
+ctx.rotate((k * Math.PI) / 4);
+ctx.strokeRect(-radioBase * 0.68, -radioBase * 0.68, radioBase * 1.36, radioBase * 1.36);
+}
+ctx.restore();
+// Tres aros calendáricos con grecas girando en sentidos opuestos
+[1.08, 0.82, 0.56].forEach((mult, idx) => {
+const r = radioBase * mult;
+const dir = idx % 2 === 0 ? 1 : -1;
+ctx.save();
+ctx.translate(cx, cy);
+ctx.rotate(t * 0.25 * dir);
+ctx.strokeStyle = `rgba(254, 206, 121, ${0.16 + idx * 0.06})`;
+ctx.lineWidth = 1.5;
+ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+const marcas = 20;
+for (let i = 0; i < marcas; i++) {
+const a = (i * Math.PI * 2) / marcas;
+ctx.beginPath();
+ctx.moveTo(Math.cos(a) * (r - 7), Math.sin(a) * (r - 7));
+ctx.lineTo(Math.cos(a) * (r + 7), Math.sin(a) * (r + 7));
+ctx.stroke();
+}
+ctx.restore();
+});
+}
+function bucleEscenarios() {
+t += 0.012;
+ctx.clearRect(0, 0, w, h);
+if (pantallaActual === 'paisaje') dibujarPaisaje();
+else if (pantallaActual === 'faroles') dibujarFaroles();
+else dibujarPortal();
+requestAnimationFrame(bucleEscenarios);
+}
+bucleEscenarios();
+</script>
+
 </body>
 </html>
  
