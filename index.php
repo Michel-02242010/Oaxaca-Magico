@@ -427,23 +427,41 @@ const espiritusOaxaca = Array.from({ length: 12 }, (_, i) => ({
 }));
 
 function dibujarPaisaje() {
-    const cielo = ctx.createLinearGradient(0, 0, 0, h);
-    cielo.addColorStop(0, '#070201'); cielo.addColorStop(0.5, '#261005'); cielo.addColorStop(0.82, '#4A1E0A'); cielo.addColorStop(1, '#0C0401');
-    ctx.fillStyle = cielo; ctx.fillRect(0, 0, w, h);
+    // 1. Cielo profundo con nebulosa mágica en tonos de la plataforma
+    const cielo = ctx.createLinearGradient(0, 0, 0, h * 0.65);
+    cielo.addColorStop(0, '#070201');
+    cielo.addColorStop(0.5, '#2A1005');
+    cielo.addColorStop(1, '#5E270C');
+    ctx.fillStyle = cielo;
+    ctx.fillRect(0, 0, w, h * 0.65);
 
-    // Estrellas, Luna/Sol y Estrellas fugaces (INTACTO)
+    // Nubes de nebulosa/polvo estelar suave en el cielo
+    [[0.25, 0.22, 220], [0.55, 0.35, 260], [0.80, 0.25, 200]].forEach(([nx, ny, nr], i) => {
+        const cx = w * nx + Math.sin(t * 0.25 + i) * 20 - mouse.x * 0.15;
+        const cy = h * ny - mouse.y * 0.15;
+        const gNeb = ctx.createRadialGradient(cx, cy, 10, cx, cy, nr);
+        gNeb.addColorStop(0, 'rgba(254, 185, 95, 0.14)');
+        gNeb.addColorStop(0.5, 'rgba(160, 60, 20, 0.08)');
+        gNeb.addColorStop(1, 'transparent');
+        ctx.fillStyle = gNeb;
+        ctx.beginPath(); ctx.ellipse(cx, cy, nr, nr * 0.45, -0.2, 0, 6.28); ctx.fill();
+    });
+
+    // Estrellas, Luna/Sol y Fugaces (INTACTO)
     estrellasFijas.forEach(e => {
-        ctx.fillStyle = `rgba(255, 248, 220, ${0.25 + Math.sin(t * 2.5 + e.fase) * 0.2})`;
+        ctx.fillStyle = `rgba(255, 248, 220, ${0.3 + Math.sin(t * 2.5 + e.fase) * 0.3})`;
         ctx.beginPath(); ctx.arc(e.x * w - mouse.x * 0.15, e.y * h - mouse.y * 0.15, e.r, 0, 6.28); ctx.fill();
     });
 
     const lx = w * 0.81 - mouse.x * 0.3, ly = h * 0.22 - mouse.y * 0.3;
-    const halo = ctx.createRadialGradient(lx, ly, 15, lx, ly, 170);
-    halo.addColorStop(0, 'rgba(254, 206, 121, 0.42)'); halo.addColorStop(0.45, 'rgba(190, 75, 22, 0.16)'); halo.addColorStop(1, 'transparent');
-    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(lx, ly, 170, 0, 6.28); ctx.fill();
-    ctx.strokeStyle = 'rgba(254, 206, 121, 0.18)'; ctx.beginPath(); ctx.arc(lx, ly, 52, 0, 6.28); ctx.stroke();
+    const halo = ctx.createRadialGradient(lx, ly, 15, lx, ly, 210);
+    halo.addColorStop(0, 'rgba(254, 206, 121, 0.48)');
+    halo.addColorStop(0.45, 'rgba(190, 75, 22, 0.2)');
+    halo.addColorStop(1, 'transparent');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(lx, ly, 210, 0, 6.28); ctx.fill();
+    ctx.strokeStyle = 'rgba(254, 206, 121, 0.25)'; ctx.beginPath(); ctx.arc(lx, ly, 52, 0, 6.28); ctx.stroke();
 
-    ctx.save(); ctx.shadowColor = '#FECE79'; ctx.shadowBlur = 28;
+    ctx.save(); ctx.shadowColor = '#FECE79'; ctx.shadowBlur = 32;
     const gradLuna = ctx.createRadialGradient(lx - 10, ly - 10, 4, lx, ly, 36);
     gradLuna.addColorStop(0, '#FFFDF9'); gradLuna.addColorStop(0.65, '#FECE79'); gradLuna.addColorStop(1, '#C97A22');
     ctx.fillStyle = gradLuna; ctx.beginPath(); ctx.arc(lx, ly, 36, 0, 6.28); ctx.fill(); ctx.restore();
@@ -458,107 +476,89 @@ function dibujarPaisaje() {
         if (f.alpha <= 0 || f.x > w + 100) fugaces.splice(i, 1);
     });
 
-    // Bandada de aves nocturnas volando en el cielo medio
-    ctx.strokeStyle = 'rgba(254, 206, 121, 0.35)'; ctx.lineWidth = 1.4;
-    for (let b = 0; b < 5; b++) {
-        const bx = ((w * 0.4 + b * 28 + t * 28) % (w + 120)) - 60 - mouse.x * 0.2;
-        const by = h * 0.34 + Math.sin(b * 1.4) * 18 + Math.cos(t * 2 + b) * 6;
-        const ala = Math.sin(t * 8 + b) * 5;
-        ctx.beginPath(); ctx.moveTo(bx - 7, by - ala); ctx.quadraticCurveTo(bx - 3, by - 4, bx, by);
-        ctx.quadraticCurveTo(bx + 3, by - 4, bx + 7, by - ala); ctx.stroke();
+    // 2. Rayos de luz mágica diagonales bajando desde la luna hacia el valle
+    const rayo = ctx.createLinearGradient(lx, ly, w * 0.35, h * 0.75);
+    rayo.addColorStop(0, 'rgba(254, 206, 121, 0.16)');
+    rayo.addColorStop(1, 'transparent');
+    ctx.fillStyle = rayo;
+    ctx.beginPath(); ctx.moveTo(lx - 30, ly); ctx.lineTo(lx + 40, ly);
+    ctx.lineTo(w * 0.65, h * 0.75); ctx.lineTo(w * 0.15, h * 0.75); ctx.fill();
+
+    // 3. Montañas suaves en el horizonte + Arcos de ruinas encantadas entre la niebla
+    const yHorizonte = h * 0.62;
+    ctx.fillStyle = '#240D04';
+    ctx.beginPath(); ctx.moveTo(0, yHorizonte);
+    ctx.bezierCurveTo(w * 0.2, yHorizonte - 85, w * 0.38, yHorizonte - 20, w * 0.55, yHorizonte - 65);
+    ctx.bezierCurveTo(w * 0.72, yHorizonte - 105, w * 0.88, yHorizonte - 45, w, yHorizonte - 70);
+    ctx.lineTo(w, yHorizonte); ctx.fill();
+
+    // Arcos antiguos difuminados en la bruma (como la primera imagen de Pinterest)
+    ctx.fillStyle = 'rgba(22, 8, 3, 0.75)';
+    for (let r = 0; r < 4; r++) {
+        const rx = w * 0.14 + r * 54 - mouse.x * 0.35;
+        const ry = yHorizonte - 48 + r * 4;
+        ctx.fillRect(rx, ry, 10, 50);
+        ctx.beginPath(); ctx.arc(rx + 27, ry + 8, 22, Math.PI, 0); ctx.lineWidth = 8;
+        ctx.strokeStyle = 'rgba(22, 8, 3, 0.75)'; ctx.stroke();
     }
 
-    // Símbolos oaxaqueños flotantes
-    espiritusOaxaca.forEach(s => {
-        s.y = s.y < 0.15 ? 0.82 : s.y - s.vy;
-        const a = Math.sin(Math.max(0, Math.min(1, 1 - (s.y - 0.15) / 0.67)) * Math.PI) * 0.38;
-        if (a > 0.01) {
-            ctx.save(); ctx.translate(s.x * w + Math.sin(t * 1.5 + s.fase) * 16, s.y * h);
-            ctx.strokeStyle = `rgba(254, 206, 121, ${a})`; ctx.fillStyle = `rgba(254, 206, 121, ${a * 0.35})`;
-            if (s.tipo === 0) { ctx.rotate(0.785); ctx.strokeRect(-s.tam / 2, -s.tam / 2, s.tam, s.tam); }
-            else {
-                ctx.scale(Math.sin(t * 5 + s.fase) * 0.3 + 0.8, 1); ctx.beginPath(); ctx.moveTo(0, 0);
-                ctx.quadraticCurveTo(-s.tam, -s.tam * 0.8, -s.tam * 0.7, s.tam * 0.4); ctx.quadraticCurveTo(0, s.tam * 0.5, s.tam * 0.7, s.tam * 0.4);
-                ctx.quadraticCurveTo(s.tam, -s.tam * 0.8, 0, 0); ctx.fill(); ctx.stroke();
-            }
-            ctx.restore();
+    // 4. LAGO MÁGICO REFLEJANTE EN LA MITAD INFERIOR (estilo imagen de nenúfares)
+    const lago = ctx.createLinearGradient(0, yHorizonte, 0, h);
+    lago.addColorStop(0, '#4A1E0A');
+    lago.addColorStop(0.35, '#260E04');
+    lago.addColorStop(1, '#090301');
+    ctx.fillStyle = lago;
+    ctx.fillRect(0, yHorizonte, w, h - yHorizonte);
+
+    // Reflejo brillante de la luna danzando sobre el agua
+    for (let wv = 0; wv < 18; wv++) {
+        const wy = yHorizonte + 12 + wv * ((h - yHorizonte) / 18);
+        const anchoReflejo = 18 + wv * 4 + Math.sin(t * 3 + wv) * 12;
+        ctx.fillStyle = `rgba(254, 206, 121, ${0.22 - wv * 0.009})`;
+        ctx.beginPath();
+        ctx.ellipse(lx + Math.sin(t * 2 + wv) * 14, wy, anchoReflejo, 2.2, 0, 0, 6.28);
+        ctx.fill();
+    }
+
+    // 5. Niebla luminosa flotando sobre el agua
+    const bruma = ctx.createLinearGradient(0, yHorizonte - 25, 0, yHorizonte + 45);
+    bruma.addColorStop(0, 'transparent');
+    bruma.addColorStop(0.5, 'rgba(254, 195, 110, 0.25)');
+    bruma.addColorStop(1, 'transparent');
+    ctx.fillStyle = bruma;
+    ctx.fillRect(0, yHorizonte - 25, w, 70);
+
+    // 6. Flores luminosas (cempasúchil / nenúfares mágicos) flotando en el lago
+    for (let f = 0; f < 16; f++) {
+        const fx = ((w * 0.065 * f + 30) % (w - 40)) - mouse.x * (0.4 + (f % 3) * 0.25);
+        const fy = yHorizonte + 28 + ((f * 23) % (h - yHorizonte - 45)) - mouse.y * 0.3;
+        const esc = 0.5 + ((fy - yHorizonte) / (h - yHorizonte)) * 0.8; // Perspectiva: más grandes cerca
+        const pulso = 0.6 + Math.sin(t * 3 + f) * 0.3;
+
+        // Halo de luz de la flor sobre el agua
+        const gFlor = ctx.createRadialGradient(fx, fy, 1, fx, fy, 24 * esc);
+        gFlor.addColorStop(0, `rgba(254, 206, 121, ${0.45 * pulso})`);
+        gFlor.addColorStop(1, 'transparent');
+        ctx.fillStyle = gFlor; ctx.beginPath(); ctx.arc(fx, fy, 24 * esc, 0, 6.28); ctx.fill();
+
+        // Pétalos brillantes
+        ctx.fillStyle = `rgba(255, 185, 70, ${0.85 * pulso})`;
+        for (let p = 0; p < 5; p++) {
+            const ang = (p * 1.256) + t * 0.2;
+            ctx.beginPath();
+            ctx.ellipse(fx + Math.cos(ang) * 5 * esc, fy + Math.sin(ang) * 3 * esc, 5 * esc, 2.5 * esc, ang, 0, 6.28);
+            ctx.fill();
         }
-    });
-
-    // 1. Cordillera alta + Bosque de pinos en silueta
-    const yF = h * 0.62;
-    ctx.fillStyle = '#281006'; ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(0, yF);
-    ctx.lineTo(w * 0.16 - mouse.x * 0.25, yF - 110); ctx.lineTo(w * 0.36 - mouse.x * 0.25, yF - 35);
-    ctx.lineTo(w * 0.54 - mouse.x * 0.25, yF - 85); ctx.lineTo(w * 0.78 - mouse.x * 0.25, yF - 135);
-    ctx.lineTo(w, yF - 40); ctx.lineTo(w, h); ctx.fill();
-    ctx.strokeStyle = 'rgba(254, 185, 95, 0.25)'; ctx.stroke();
-
-    // Acueducto colonial con luz cálida
-    const ax = w * 0.55 - mouse.x * 0.35, ay = yF - 12;
-    ctx.fillStyle = '#1B0A03'; ctx.fillRect(ax, ay - 26, 175, 30); ctx.fillStyle = '#6E2E10';
-    for (let a = 0; a < 8; a++) { ctx.beginPath(); ctx.arc(ax + 12 + a * 21, ay - 6, 7, Math.PI, 0); ctx.lineTo(ax + 19 + a * 21, ay + 4); ctx.lineTo(ax + 5 + a * 21, ay + 4); ctx.fill(); }
-
-    // 2. Cerro medio con BOSQUE DE PINOS + Pueblito iluminado + Pirámide
-    const yL = h * 0.74;
-    ctx.fillStyle = '#180903'; ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(0, yL);
-    ctx.quadraticCurveTo(w * 0.32 - mouse.x * 0.6, yL - 80, w * 0.70 - mouse.x * 0.6, yL - 15); ctx.lineTo(w, yL - 45); ctx.lineTo(w, h); ctx.fill();
-
-    // Pinos en la ladera media para romper la línea lisa
-    ctx.fillStyle = '#110602';
-    for (let p = 0; p < 18; p++) {
-        const px2 = (w * 0.04) + p * (w * 0.055) - mouse.x * 0.55;
-        const py2 = yL - 25 - Math.sin(p * 0.4) * 28;
-        ctx.beginPath(); ctx.moveTo(px2, py2 - 26); ctx.lineTo(px2 - 9, py2 + 6); ctx.lineTo(px2 + 9, py2 + 6); ctx.fill();
+        ctx.fillStyle = '#FFFDF5'; ctx.beginPath(); ctx.arc(fx, fy, 2.2 * esc, 0, 6.28); ctx.fill();
     }
 
-    // Pueblito iluminado en la loma
-    const px = w * 0.44 - mouse.x * 0.5, py = yL - 38;
-    ctx.fillStyle = '#0D0401'; ctx.fillRect(px - 50, py - 16, 105, 24); ctx.fillRect(px - 8, py - 38, 18, 40);
-    ctx.beginPath(); ctx.arc(px + 1, py - 38, 9, Math.PI, 0); ctx.fill();
-    [[-40, -10], [-25, -7], [-12, -11], [16, -8], [30, -10], [44, -7], [-2, -26]].forEach(([dx, dy], idx) => {
-        ctx.fillStyle = `rgba(254, 206, 121, ${0.65 + Math.sin(t * 4 + idx) * 0.3})`; ctx.fillRect(px + dx, py + dy, 4, 6);
-    });
-
-    // Río luminoso y puente
-    const gRio = ctx.createLinearGradient(w * 0.55, yL - 10, w * 0.85, h * 0.88);
-    gRio.addColorStop(0, 'rgba(254, 206, 121, 0.14)'); gRio.addColorStop(0.5, `rgba(254, 206, 121, ${0.36 + Math.sin(t * 2.5) * 0.06})`); gRio.addColorStop(1, 'rgba(254, 206, 121, 0.1)');
-    ctx.fillStyle = gRio; ctx.beginPath(); ctx.moveTo(w * 0.62 - mouse.x * 0.55, yL - 12);
-    ctx.bezierCurveTo(w * 0.72 - mouse.x * 0.55, yL + 15, w * 0.52 - mouse.x * 0.55, yL + 35, w * 0.78 - mouse.x * 0.55, h * 0.89);
-    ctx.lineTo(w * 0.86 - mouse.x * 0.55, h * 0.89); ctx.bezierCurveTo(w * 0.60 - mouse.x * 0.55, yL + 35, w * 0.78 - mouse.x * 0.55, yL + 15, w * 0.65 - mouse.x * 0.55, yL - 12); ctx.fill();
-
-    // Pirámide con haz de luz
-    const tx = w * 0.24 - mouse.x * 0.6, ty = yL - 36;
-    const haz = ctx.createLinearGradient(tx, ty - 180, tx, ty);
-    haz.addColorStop(0, 'transparent'); haz.addColorStop(1, `rgba(254, 206, 121, ${0.22 + Math.sin(t * 2) * 0.05})`);
-    ctx.fillStyle = haz; ctx.beginPath(); ctx.moveTo(tx - 18, ty - 180); ctx.lineTo(tx + 18, ty - 180); ctx.lineTo(tx + 85, ty); ctx.lineTo(tx - 85, ty); ctx.fill();
-
-    ctx.fillStyle = '#0D0401'; ctx.beginPath();
-    ctx.moveTo(tx - 85, ty); ctx.lineTo(tx - 62, ty - 25); ctx.lineTo(tx - 45, ty - 48); ctx.lineTo(tx + 45, ty - 48); ctx.lineTo(tx + 62, ty - 25); ctx.lineTo(tx + 85, ty); ctx.fill();
-    ctx.fillRect(tx - 26, ty - 68, 52, 20); ctx.fillStyle = '#FECE79'; ctx.fillRect(tx - 5, ty - 62, 10, 14);
-
-    // 3. Primer plano: Cerro + Camino de antorchas + Árbol gigante enmarcado + Luciérnagas
-    const yC = h * 0.85; ctx.fillStyle = '#080301'; ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(0, yC + 10);
-    ctx.quadraticCurveTo(w * 0.5 - mouse.x * 1.1, yC - 30, w, yC - 55); ctx.lineTo(w, h); ctx.fill();
-    ctx.strokeStyle = 'rgba(254, 206, 121, 0.42)'; ctx.lineWidth = 2; ctx.stroke();
-
-    // Camino iluminado con antorchas hacia la pirámide
-    ctx.strokeStyle = 'rgba(254, 206, 121, 0.18)'; ctx.lineWidth = 14; ctx.beginPath();
-    ctx.moveTo(w * 0.38 - mouse.x * 1.1, h); ctx.quadraticCurveTo(w * 0.34 - mouse.x * 0.9, yC - 10, tx, ty + 5); ctx.stroke();
-
-    // Árbol ancestral grande en el borde derecho con ramas colgantes
-    const rx = w * 0.96 - mouse.x * 1.2;
-    ctx.fillStyle = '#050200'; ctx.fillRect(rx - 22, h * 0.35, 45, h * 0.65);
-    ctx.beginPath(); ctx.moveTo(rx, h * 0.42); ctx.quadraticCurveTo(w * 0.82, h * 0.32, w * 0.72, h * 0.40);
-    ctx.lineTo(w * 0.74, h * 0.43); ctx.quadraticCurveTo(w * 0.84, h * 0.37, rx, h * 0.48); ctx.fill();
-
-    dibujarAgave(w * 0.09 - mouse.x * 1.3, yC + 18, 1.15); dibujarAgave(w * 0.15 - mouse.x * 1.3, yC + 26, 0.75); dibujarAgave(w * 0.88 - mouse.x * 1.3, yC - 32, 1.25);
-
-    // Luciérnagas doradas flotando por toda la parte baja y media
-    for (let i = 0; i < 22; i++) {
-        const lx2 = ((w * 0.045 * i + Math.sin(t * 1.2 + i) * 40) % w) - mouse.x * 1.25;
-        const ly2 = yC - 25 + Math.cos(t * 1.8 + i * 2) * 45 - mouse.y * 0.5;
-        ctx.fillStyle = `rgba(254, 206, 121, ${0.45 + Math.sin(t * 5 + i) * 0.45})`;
-        ctx.beginPath(); ctx.arc(lx2, ly2, 2.2, 0, 6.28); ctx.fill();
+    // 7. Luciérnagas doradas flotando desde el lago hacia el cielo
+    for (let i = 0; i < 28; i++) {
+        const lx2 = ((w * 0.036 * i + Math.sin(t * 1.1 + i) * 45) % w) - mouse.x * 0.9;
+        const ly2 = ((h * 0.95 - (t * 15 + i * 32) % (h * 0.85))) - mouse.y * 0.6;
+        const br = 0.45 + Math.sin(t * 4.5 + i * 1.3) * 0.45;
+        ctx.fillStyle = `rgba(254, 206, 121, ${br * 0.28})`; ctx.beginPath(); ctx.arc(lx2, ly2, 6, 0, 6.28); ctx.fill();
+        ctx.fillStyle = `rgba(255, 252, 215, ${br})`; ctx.beginPath(); ctx.arc(lx2, ly2, 1.8, 0, 6.28); ctx.fill();
     }
 }
 // --- PANTALLA 2: SANTUARIO DE VELADORAS Y MARGEN DORADO ---
