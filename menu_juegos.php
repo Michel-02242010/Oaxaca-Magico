@@ -99,6 +99,6 @@
         </div>
         <button onclick="window.open('juegos/flechador.php', '_blank')">Jugar 🎮</button>
     </div>
-
+    <script src="js/binu.js?v=4"></script>
 </body>
 </html>

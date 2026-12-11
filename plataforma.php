@@ -106,6 +106,6 @@ $nombre_alumno = isset($_SESSION['alumno_nombre']) ? $_SESSION['alumno_nombre'] 
             else { tab('aprender', 'sonido/coldplay.mp3'); }
         });
     </script>
-    <script src="js/binu.js?v=3"></script>
+    <script src="js/binu.js?v=4"></script>
 </body>
 </html>

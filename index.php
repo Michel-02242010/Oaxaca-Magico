@@ -4,49 +4,56 @@ if (file_exists("conexion.php")) {
     include("conexion.php");
 }
 $error = "";
+$modo_actual = isset($_POST['modo_login']) ? $_POST['modo_login'] : 'no';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $u = trim($_POST['usuario']);
     $g = isset($_POST['Grupo']) ? trim($_POST['Grupo']) : '';
     $p = $_POST['contrasena'];
 
-    if (isset($conexion) && !empty($u) && !empty($p)) {
+    if (!isset($conexion)) {
+        $error = "¡Error de conexión con la base de datos!";
+    } elseif (empty($u) || empty($p)) {
+        $error = "¡Por favor llena todos los campos!";
+    } else {
         $u_sql = mysqli_real_escape_string($conexion, $u);
         $res = mysqli_query($conexion, "SELECT * FROM usuarios WHERE usuario = '$u_sql'");
 
-        if (mysqli_num_rows($res) == 1) {
-            // El usuario YA existe -> Inicia sesión
-            $f = mysqli_fetch_assoc($res);
-            if ($p == $f['contrasena']) {
-                $_SESSION['alumno_id'] = $f['id'];
-                $_SESSION['alumno_nombre'] = $f['nombre_alumno'];
-
-                if (isset($_POST['ir_al_mapa']) && $_POST['ir_al_mapa'] === 'si') {
+        if ($modo_actual === 'si') {
+            // ================= MODO INICIAR SESIÓN =================
+            if (mysqli_num_rows($res) == 1) {
+                $f = mysqli_fetch_assoc($res);
+                if ($p === $f['contrasena']) {
+                    $_SESSION['alumno_id'] = $f['id'];
+                    $_SESSION['alumno_nombre'] = $f['nombre_alumno'];
                     header("Location: MapaPlataforma/OaxacaMagico/index.html");
+                    exit();
                 } else {
-                    header("Location: inter.php");
+                    $error = "¡Contraseña incorrecta!";
                 }
-                exit();
             } else {
-                $error = "¡Contraseña incorrecta!";
+                $error = "¡Ese usuario no existe! Verifica tu nombre o regístrate.";
             }
         } else {
-            // El usuario NO existe -> Se registra como nuevo
-            $ins = mysqli_query($conexion, "INSERT INTO usuarios (nombre_alumno, usuario, contrasena, puntos_totales) VALUES ('$u_sql', '$u_sql', '$p', 0)");
-            if ($ins) {
-                $_SESSION['alumno_id'] = mysqli_insert_id($conexion);
-                $_SESSION['alumno_nombre'] = $u;
-                header("Location: inter.php");
-                exit();
+            // ================= MODO REGISTRO =================
+            if (empty($g)) {
+                $error = "¡Por favor escribe tu grupo!";
+            } elseif (mysqli_num_rows($res) > 0) {
+                $error = "¡Ese nombre de usuario ya está ocupado! Elige otro o inicia sesión.";
             } else {
-                $error = "¡Error al registrar el alumno!";
+                $g_sql = mysqli_real_escape_string($conexion, $g);
+                // Nota: Si tu tabla tiene columna 'grupo', agrégala aquí
+                $ins = mysqli_query($conexion, "INSERT INTO usuarios (nombre_alumno, usuario, contrasena, puntos_totales) VALUES ('$u_sql', '$u_sql', '$p', 0)");
+                if ($ins) {
+                    $_SESSION['alumno_id'] = mysqli_insert_id($conexion);
+                    $_SESSION['alumno_nombre'] = $u;
+                    header("Location: inter.php");
+                    exit();
+                } else {
+                    $error = "¡Error al registrar el alumno!";
+                }
             }
         }
-    } else {
-        // Si no hay conexión a BD pero llenó el formulario
-        $_SESSION['alumno_nombre'] = $u;
-        header("Location: inter.php");
-        exit();
     }
 }
 ?>
@@ -215,13 +222,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   display: block;"></pointer-particles>
   
       <script src="js/particulas_index.js"></script>
-
-<button type="button" onclick="irAlLoginDirecto()" id="btn-profa-login" class="boton-uiverse-rpg" style="display: <?php echo !empty($error) ? 'block' : 'none'; ?>;"
-">
-    <span> 🏰 YA TENGO UNA CUENTA 🗺️</span>
+<!-- BOTÓN SUPERIOR DERECHO -->
+<button type="button" onclick="alternarModo()" id="btn-profa-login" class="boton-uiverse-rpg" style="display: <?php echo !empty($error) ? 'block' : 'none'; ?>;">
+    <span id="texto-btn-modo">🏰 YA TENGO UNA CUENTA 🗺️</span>
 </button>
-
-
     <audio id="musica" src="rojo.mp3" loop></audio>
 
    
@@ -237,78 +241,87 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <div id="loginBox" class="login-box <?php echo !empty($error) ? 'mostrar' : ''; ?>">
         <h1>¡Hola, <span>Amig@</span>!</h1><p>Escribe tus datos para comenzar la aventura.</p>
-        <?php if(!empty($error)): ?><p style="color:#FF8A8A; font-weight:700; margin:0 0 15px;"><?php echo $error; ?></p><?php endif; ?>
-       <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" onsubmit="guardarUsuarioMistico()">
+        <?php if(!empty($error)): ?><p id="mensaje-error-php" style="color:#FF8A8A; font-weight:700; margin:0 0 15px;"><?php echo $error; ?></p><?php endif; ?>
+                           <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" onsubmit="guardarUsuarioMistico()">
+            <input type="hidden" name="modo_login" id="modo_login" value="<?php echo $modo_actual; ?>">
             <label class="lbl-datos">Nombre:</label>
             <input type="text" name="usuario" placeholder="Escribe tu usuario aquí" required autocomplete="off">
+            
             <div id="contenedor-grupo">
-    <label class="lbl-datos" id="lbl-grupo">Grupo:</label>
-    <input type="text" name="Grupo" id="txt-grupo" placeholder="Escribe tu grupo" required autocomplete="off">
-</div>
+                <label class="lbl-datos" id="lbl-grupo">Grupo:</label>
+                <input type="text" name="Grupo" id="txt-grupo" placeholder="Escribe tu grupo" required autocomplete="off">
+            </div>
+
             <label class="lbl-datos">Contraseña:</label>
-<div class="password-contenedor" style="position: relative; width: 100%;">
-    <input type="password" name="contrasena" id="txt-contrasena" placeholder="Escribe tu clave secreta" required style="width: 100%; padding-right: 45px; box-sizing: border-box;">
-    <span id="btn-ojo" onclick="togglePassword()" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; display: flex; align-items: center;">
-        <!-- Icono del ojito blanco brillante -->
-        <svg id="svg-ojo" xmlns="http://w3.org" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px; transition: 0.2s;">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-        </svg>
-    </span>
-</div>
+            <div class="password-contenedor" style="position: relative; width: 100%;">
+                <input type="password" name="contrasena" id="txt-contrasena" placeholder="Escribe tu clave secreta" required style="width: 100%; padding-right: 45px; box-sizing: border-box;">
+                <span id="btn-ojo" onclick="togglePassword()" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; display: flex; align-items: center;">
+                    <svg id="svg-ojo" xmlns="http://w3.org" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px; transition: 0.2s;">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </span>
+            </div>
+
             <button class="btn-jugar" type="submit">INGRESAR</button>
         </form>
+
         <script>
-function irAlLoginDirecto() {
-    const contenedorGrupo = document.getElementById('contenedor-grupo');
-    const txtGrupo = document.getElementById('txt-grupo');
-    const btnEnviar = document.querySelector('.btn-jugar');
-    const tituloCaja = document.querySelector('#loginBox h1');
+        let enModoLogin = <?php echo ($modo_actual === 'si') ? 'true' : 'false'; ?>;
 
-    // Creamos la marca oculta para avisarle a PHP que vaya al mapa
-    let checkMapa = document.querySelector('input[name="ir_al_mapa"]');
-    if (!checkMapa) {
-        checkMapa = document.createElement('input');
-        checkMapa.type = 'hidden';
-        checkMapa.name = 'ir_al_mapa';
-        document.querySelector('form').appendChild(checkMapa);
-    }
+        function aplicarVistaModo() {
+            const contenedorGrupo = document.getElementById('contenedor-grupo');
+            const txtGrupo = document.getElementById('txt-grupo');
+            const btnEnviar = document.querySelector('.btn-jugar');
+            const tituloCaja = document.querySelector('#loginBox h1');
+            const textoBtnModo = document.getElementById('texto-btn-modo');
+            const inputModo = document.getElementById('modo_login');
 
-    // Modificamos la interfaz para el niño con cuenta
-    if (contenedorGrupo) contenedorGrupo.style.display = 'none';
-    if (txtGrupo) txtGrupo.removeAttribute('required');
-    if (tituloCaja) tituloCaja.innerHTML = "¡Inicia <span>Sesión</span>!";
-    if (btnEnviar) btnEnviar.innerText = "INGRESAR AL MAPA ➔";
-    
-    checkMapa.value = 'si'; // Activa la redirección directa a plataforma.php
-
-    // Si la pantalla negra inicial estaba activa, la saltamos automáticamente
-    const introScreen = document.getElementById('introScreen');
-    const loginBox = document.getElementById('loginBox');
-    if (introScreen) introScreen.style.transform = 'translateY(-100%)';
-    if (loginBox) loginBox.classList.add('mostrar');
-}
-
-function togglePassword() {
-    const inputPass = document.getElementById('txt-contrasena');
-    const svgOjo = document.getElementById('svg-ojo');
-    
-    if (inputPass.type === 'password') {
-        inputPass.type = 'text';
-        // Código visual para el ojo abierto/activado (puedes cambiarle el color a tu dorado #FECE79 si quieres que resalte al mostrar)
-        svgOjo.setAttribute('stroke', '#FECE79');
-        svgOjo.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
-    } else {
-        inputPass.type = 'password';
-        // Vuelve a estar oculto y en color blanco
-        svgOjo.setAttribute('stroke', '#FFFFFF');
-        svgOjo.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
-    }
+            if (enModoLogin) {
+                // Vista: INICIAR SESIÓN
+                contenedorGrupo.style.display = 'none';
+                txtGrupo.removeAttribute('required');
+                tituloCaja.innerHTML = "¡Inicia <span>Sesión</span>!";
+                btnEnviar.innerText = "INGRESAR AL MAPA ➔";
+                textoBtnModo.innerHTML = "📜 NO TENGO UNA CUENTA 🗺️";
+                if (inputModo) inputModo.value = 'si';
+            } else {
+                // Vista: REGISTRO
+                contenedorGrupo.style.display = 'block';
+                txtGrupo.setAttribute('required', 'required');
+                tituloCaja.innerHTML = "¡Hola, <span>Amig@</span>!";
+                btnEnviar.innerText = "INGRESAR";
+                textoBtnModo.innerHTML = "🏰 YA TENGO UNA CUENTA 🗺️";
+                if (inputModo) inputModo.value = 'no';
+            }
         }
+
+        function alternarModo() {
+            enModoLogin = !enModoLogin;
+            aplicarVistaModo();
+        }
+
+        function togglePassword() {
+            const inputPass = document.getElementById('txt-contrasena');
+            const svgOjo = document.getElementById('svg-ojo');
+            
+            if (inputPass.type === 'password') {
+                inputPass.type = 'text';
+                svgOjo.setAttribute('stroke', '#FECE79');
+                svgOjo.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+            } else {
+                inputPass.type = 'password';
+                svgOjo.setAttribute('stroke', '#FFFFFF');
+                svgOjo.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+            }
+        }
+
+        // Mantiene la vista correcta si hubo un error al enviar el formulario
+        window.addEventListener('DOMContentLoaded', aplicarVistaModo);
         </script>
     </div>
+
     <script>
-        
         // Esta función memoriza el nombre del niño si decide iniciar sesión manualmente
         function guardarUsuarioMistico() {
             const inputUsuario = document.querySelector('input[name="usuario"]');
@@ -317,18 +330,21 @@ function togglePassword() {
             }
         }
 
-        <?php if (!empty($error)): ?> document.getElementById('introScreen').style.transform = 'translateY(-100%)'; document.getElementById('loginBox').classList.add('mostrar'); <?php endif; ?>
-               document.getElementById('btnEmpezar').addEventListener('click', function() {
+        <?php if (!empty($error)): ?>
+            document.getElementById('introScreen').style.transform = 'translateY(-100%)';
+            document.getElementById('loginBox').classList.add('mostrar');
+        <?php endif; ?>
+
+        document.getElementById('btnEmpezar').addEventListener('click', function() {
             document.getElementById('musica').play().catch(() => {});
             document.getElementById('introScreen').style.transform = 'translateY(-100%)';
             setTimeout(() => { 
                 document.getElementById('loginBox').classList.add('mostrar'); 
-                // 🌟 Despierta el botón morado solo aquí en la pantalla café
                 document.getElementById('btn-profa-login').style.display = 'block';
             }, 400);
         });
-
     </script>
-  <script src="js/binu.js?v=3"></script>
+    <script src="js/binu.js?v=4"></script>
 </body>
 </html>
+ 

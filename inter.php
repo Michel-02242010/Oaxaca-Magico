@@ -37,6 +37,6 @@ $nombre_alumno = $_SESSION['alumno_nombre'] ?? "Explorador";
 
     <!-- Script movido al final para evitar errores de carga en el DOM -->
     <script src="js/particulas_inter.js"></script>
-     <script src="js/binu.js?v=3"></script>
+     <script src="js/binu.js?v=4"></script>
 </body>
 </html>
