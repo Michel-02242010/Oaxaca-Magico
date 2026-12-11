@@ -11,6 +11,7 @@
 </head>
 
 <body>
+    <canvas id="fondoMapaMagico" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; pointer-events:none;"></canvas>
 <!-- Humo mágico (video) -->
 <div class="humo-video-contenedor" aria-hidden="true">
     <video class="humo-video" id="humo-a" autoplay muted playsinline>
@@ -42,5 +43,116 @@
 
     </main>
     <script src="../../js/binu.js"></script>
+    <script>
+const cvs = document.getElementById('fondoMapaMagico'), c = cvs.getContext('2d');
+let ancho, alto, tiempo = 0;
+
+const redimensionar = () => { ancho = cvs.width = window.innerWidth; alto = cvs.height = window.innerHeight; };
+window.addEventListener('resize', redimensionar);
+redimensionar();
+
+// Partículas de polvo dorado flotando
+const polvo = Array.from({ length: 50 }, () => ({
+    x: Math.random() * ancho,
+    y: Math.random() * alto,
+    r: 0.8 + Math.random() * 2,
+    vy: -0.2 - Math.random() * 0.4,
+    fase: Math.random() * 6.28
+}));
+
+// Nodos representando las 8 regiones de Oaxaca conectadas como constelación
+const nodosRegiones = Array.from({ length: 8 }, (_, i) => ({
+    ang: (i * Math.PI) / 4,
+    dist: 0.28 + (i % 2) * 0.08,
+    fase: i * 0.8
+}));
+
+function animarFondoMapa() {
+    tiempo += 0.01;
+    const cx = ancho / 2, cy = alto / 2;
+    const radioMax = Math.min(ancho, alto) * 0.42;
+
+    // 1. Fondo profundo tipo pergamino nocturno
+    const grad = c.createRadialGradient(cx, cy, 20, cx, cy, Math.max(ancho, alto) * 0.75);
+    grad.addColorStop(0, '#3D1908');
+    grad.addColorStop(0.55, '#1A0803');
+    grad.addColorStop(1, '#060201');
+    c.fillStyle = grad;
+    c.fillRect(0, 0, ancho, alto);
+
+    // 2. Nebulosa dorada suave en el centro
+    const aura = c.createRadialGradient(cx, cy, 10, cx, cy, radioMax * 1.1);
+    aura.addColorStop(0, `rgba(254, 206, 121, ${0.14 + Math.sin(tiempo * 2) * 0.04})`);
+    aura.addColorStop(1, 'transparent');
+    c.fillStyle = aura;
+    c.fillRect(0, 0, ancho, alto);
+
+    // 3. Rosa de los vientos de 8 puntas (por las 8 regiones de Oaxaca) girando lento
+    c.save();
+    c.translate(cx, cy);
+    c.rotate(tiempo * 0.12);
+
+    // Anillos de navegación antiguos
+    [0.55, 0.85, 1.05].forEach((escala, idx) => {
+        c.strokeStyle = `rgba(254, 206, 121, ${0.12 + idx * 0.05})`;
+        c.lineWidth = idx === 1 ? 1.5 : 1;
+        c.beginPath();
+        c.arc(0, 0, radioMax * escala, 0, 6.28);
+        c.stroke();
+    });
+
+    // Estrella de 8 puntas afiladas
+    for (let i = 0; i < 8; i++) {
+        c.save();
+        c.rotate((i * Math.PI) / 4);
+        const largo = i % 2 === 0 ? radioMax * 0.95 : radioMax * 0.65;
+        c.fillStyle = i % 2 === 0 ? 'rgba(254, 206, 121, 0.14)' : 'rgba(230, 120, 40, 0.10)';
+        c.beginPath();
+        c.moveTo(0, -largo);
+        c.lineTo(14, 0);
+        c.lineTo(0, largo);
+        c.lineTo(-14, 0);
+        c.closePath();
+        c.fill();
+        c.restore();
+    }
+    c.restore();
+
+    // 4. Constelación de las 8 regiones conectadas con líneas de luz
+    const puntos = nodosRegiones.map(n => {
+        const angActual = n.ang + tiempo * 0.18;
+        const rActual = radioMax * (n.dist * 2.4) + Math.sin(tiempo * 2 + n.fase) * 8;
+        return { x: cx + Math.cos(angActual) * rActual, y: cy + Math.sin(angActual) * rActual };
+    });
+
+    c.strokeStyle = 'rgba(254, 206, 121, 0.22)';
+    c.lineWidth = 1;
+    c.beginPath();
+    puntos.forEach((p, idx) => idx === 0 ? c.moveTo(p.x, p.y) : c.lineTo(p.x, p.y));
+    c.closePath();
+    c.stroke();
+
+    // Orbes brillantes en cada una de las 8 regiones
+    puntos.forEach((p, idx) => {
+        const pulso = 0.6 + Math.sin(tiempo * 4 + idx) * 0.4;
+        c.fillStyle = `rgba(254, 206, 121, ${0.3 * pulso})`;
+        c.beginPath(); c.arc(p.x, p.y, 10, 0, 6.28); c.fill();
+        c.fillStyle = '#FFFDF5';
+        c.beginPath(); c.arc(p.x, p.y, 2.5, 0, 6.28); c.fill();
+    });
+
+    // 5. Polvo estelar dorado ascendiendo
+    polvo.forEach(p => {
+        p.y += p.vy;
+        if (p.y < -10) { p.y = alto + 10; p.x = Math.random() * ancho; }
+        const brillo = 0.35 + Math.sin(tiempo * 3 + p.fase) * 0.35;
+        c.fillStyle = `rgba(254, 206, 121, ${brillo})`;
+        c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.28); c.fill();
+    });
+
+    requestAnimationFrame(animarFondoMapa);
+}
+animarFondoMapa();
+</script>
 </body>
 </html>
